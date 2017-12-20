@@ -1,0 +1,77 @@
+body {
+	font-size: 14px;
+	font-family: Arial;
+}
+
+
+img {
+	padding: 5px 0px;
+}
+
+img.logo {
+	width: auto;
+	height: 4em;
+}
+
+.headline {
+	height:4em;
+	width: 100%;
+	position:fixed;
+	top: 0;
+	background-color: #ffffff;
+}
+
+.main {
+	margin-top: 5em;
+}
+
+.jump_target::before {
+	content:"";
+	display: block;
+	height: 4em;
+	margin: -4em 0 0;
+}
+
+a:link, a:visited {
+	 color: blue;
+}
+
+a:hover {
+	 color: green; 
+}
+
+h1 {}
+
+h2 {
+	margin-top: 10px;
+	border-top: 1px solid #000;
+	padding-top: 5px;
+}
+
+ul li {
+	list-style-type: disc;
+	margin-bottom: 5px;
+}
+
+ul.table_of_contents {
+	padding-left: 5px;
+}
+
+ul.table_of_contents li, .none li {
+	list-style-type: none;
+	margin-bottom: 5px;
+}
+
+ol.table_of_contents{
+	padding-left: 15px;
+}
+
+ol.numbered li{
+	list-style-type: lower-roman;
+	margin-bottom: 5px;
+}
+
+.command {
+	font-family: "Times New Roman", Georgia, Serif;
+	font-style: italic;
+}
