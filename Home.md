@@ -1,7 +1,7 @@
 <div class="headline">![](img/logo.png)</div>
 
 <div class="main">
-
+![2.1 Docker Icon](img/2.1.1.png)
 # Splunk Data Fabric Integration Sandbox Tutorial
 
 ## Table of Contents
