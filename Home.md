@@ -652,7 +652,7 @@ mysql -u root -p
 Enter password: splunk123
 ```
 ```Ruby
-show databases;
+mysql> SHOW databases;
 mysql> USE world;
 mysql> SHOW tables;
 mysql> SELECT * FROM city;
