@@ -182,7 +182,7 @@ Step 3: Confirm the data in the file system
 ![3.3 Hadoop File Structure](img/3.3.1.png)
 *   Option 2 -Use NameNode Web Interface
 
-[http://localhost:50070/](http://localhost:50070/) <br>
+[http://localhost:50070/](http://localhost:50070) <br>
 Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz
 
 Extra Step:
@@ -218,25 +218,25 @@ Output: /usr/bin/java
 
 *   NameNode Port Value (File System)
 
-    <div>Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf) and look for the value of “fs.defaultFS”
+Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+Look for the value of “fs.defaultFS”
 
 <div>Output: hdfs://localhost:8020</div>
 
 *   Yarn Resource Manager Address
-
-    <div>Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf) and look for the value of “yarn.resourcemanager.address”</div>
-
+Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<b>
+Look for the value of “yarn.resourcemanager.address”</div>
     <div>Output: DF01:8032</div>
 
 *   Yarn Resource Manager Scheduler Address
 
-    <div>Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf) and look for the value of “yarn.resourcemanager.scheduler.address”</div>
-
+Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+Look for the value of “yarn.resourcemanager.scheduler.address”</div>
     <div>Output: DF01:8030</div>
 
 Step 2: Configure Splunk Provider for Hadoop
 
-*   Start Splunk (refer to Section 2.2) --> Browse to Splunk Web ([http://localhost:8000/](http://localhost:8000/)) --> Settings --> Virtual indexes --> Providers --> New Provider
+*   Start Splunk (refer to Section 2.2) --> Browse to Splunk Web [http://localhost:8000/](http://localhost:8000/)<br> --> Settings --> Virtual indexes --> Providers --> New Provider
 *   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.
 
 ![3.4 Splunk Provider for Hadoop Settings](img/3.4.1.png)
