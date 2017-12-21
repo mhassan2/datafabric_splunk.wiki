@@ -145,7 +145,7 @@ Hadoop Distributed File System
 /opt/hadoop-2.9.0/sbin/start-dfs.sh     [recommended method /etc/init.d/hadoop start]
 ```
 *   Stop NameNode daemon and DataNode daemon
-```
+```ruby
 /opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
 ```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
@@ -153,11 +153,11 @@ Hadoop Distributed File System
 YARN
 
 *   Start ResourceManager daemon and NodeManager daemon
-```
+```ruby
 /opt/hadoop-2.9.0/sbin/start-yarn.sh    [recommended method /etc/init.d/yarn start]
 ```
 *   Stop ResourceManager daemon and NodeManager daemon
-```
+```ruby
 /opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
 ```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
@@ -171,11 +171,11 @@ Note: As mention in Section 1.3, the data in this tutorial have been loaded in H
 Step 1: Copy the Data (Hunkdata.json.gz) into the container
 
 *   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
-```
+```ruby
    scp Hunkdata.json.gz root@localhost:/opt
 ```
 Step 2: Put the data set into HDFS using the -put command:
-```
+```ruby
     /opt/hadoop-2.9.0/bin/hdfs dfs -put /opt/Hunkdata.json.gz /user/root/data
 ```
 Note: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
@@ -184,7 +184,7 @@ Note: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. F
 Step 3: Confirm the data in the file system
 
 *   Option 1 -Use Terminal
-```
+```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/data
 ```
 ![3.3 Hadoop File Structure](img/3.3.1.png)
@@ -196,11 +196,11 @@ Extra Step:
 
 *   If you encounter errors like “Cannot delete xxx (file) Name node is in safe mode.” when trying to remove directory or file, please run the following command to turn off safe mode.
 *   open a terminal and SSH into the container:
-```
+```ruby
 ssh -p 2122 root@127.0.0.1
 password: (enter splunk123)
 ```
-```
+```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
 ```
 <a class="jump_target" name="3.4"></a>
@@ -210,7 +210,7 @@ password: (enter splunk123)
 Step 1: Collect the setting output of the following variables
 
 *   Java Home
-```
+```rubh
    which java
 ```
     <div>Output: /usr/bin/java</div>
