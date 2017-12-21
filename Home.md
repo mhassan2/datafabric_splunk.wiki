@@ -19,10 +19,11 @@ In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kaf
 
 ### 1.1 Prerequisites
 
-*   Downloaded and Installed Splunk Data Fabric Integration Sandbox.
-*   Data Set Used: pre-loaded tutorial data sets.
-*   In this tutorial, the sandbox is to be installed on Docker container virtual machine (container) without GUI (graphical user interface), getting connected remotely using SSH.
-*   The operating system of this container is CentOS Linux 7.
+*   Install Docker according to your operation system instructions.
+*   Follow instructions on this github repo to expand size of docker storage.
+*   Datasets Used: pre-loaded tutorial datasets.
+*   In this tutorial, the sandbox is to be installed on Docker container without GUI (graphical user interface), getting connected remotely using SSH.
+*   The operating system of this container is Debian Jessie.
 *   The IP address of this container is configured to be “127.0.0.1” and password required for all process in this tutorial is preset to be “splunk123” for root user.
 
 <a class="jump_target" name="1.2"></a>
@@ -54,16 +55,16 @@ Step 1: Download and Install [Docker](https://store.docker.com/) on your host op
 *   Select the Docker Image
 ![2.1 Docker Icon](img/2.1.1.png)
 
-*   Click Docker --> Preferences --> Advanced to modify the CPU and Memory used by the container as below:
+*   Click Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:
 ![2.1 Docker Advanced Settings](img/2.1.2.png)
 
-Step 2: Download and Install Splunk Data Fabric Integration Sandbox
+Step 2: Pull docker image for Splunk Data Fabric Integration.
 
-*   Open a terminal on your host machine, To download the image and run the container type the below command (~10 minutes to download and run):
+*   Open a terminal on your host machine, To download the image and run the container type the below command (~5 minutes for the first pull):
 
 <div class="command">docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000 -p 8088:8088 -p 9090:9090 -p 50070:50070 -p 8042:8042 -p 19888:19888 -e NIFI="NO" -e KAFKA="NO" -e ZK="NO" splunknbox/splunk_datafabric</div>
 
-*   That process takes around 10 minutes and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
+*   That process takes around 5 minutes (100MB intenet connection) and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
 *   Explanation of the docker run command:
 
     <div class="command">Splunk port: 8000</div>
@@ -78,7 +79,7 @@ Step 2: Download and Install Splunk Data Fabric Integration Sandbox
 
 *   open a terminal and SSH into the container:
 
-<div class="command">$ ssh root@127.0.0.1 -p 2122</div>
+<div class="command">$ ssh -p 2122 root@localhost</div>
 
 <div class="command">password: (enter splunk123)</div>
 
@@ -151,11 +152,11 @@ Hadoop Distributed File System
 
     <div class="command">[root@localhost bin]# cd /opt/hadoop-2.9.0</div>
 
-    <div class="command">[root@localhost hadoop-2.9.0]# sbin/start-dfs.sh</div>
+    <div class="command">[root@DF01~#:/opt/hadoop-2.9.0/sbin/start-dfs.sh</div>
 
 *   Stop NameNode daemon and DataNode daemon
 
-    <div class="command">[root@localhost hadoop-2.9.0]# sbin/stop-dfs.sh</div>
+    <div class="command">[root@DF01~#: /opt/hadoop-2.9.0/sbin/stop-dfs.sh</div>
 
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
 
