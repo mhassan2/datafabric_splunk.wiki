@@ -104,16 +104,16 @@ docker exec -ti DF01 /bin/bash
 ### 2.2 How to Start / Stop Splunk
 
 *   Start Splunk
-```Ruby
-/opt/splunk/bin/splunk start    [recommend instead /etc/init.d/splunk stop]
+```Java
+/opt/splunk/bin/splunk start    [recommended instead /etc/init.d/splunk stop]
 ```
 *   Stop Splunk
 ```Ruby
-/opt/splunk/bin/splunk start    [recommend method /etc/init.d/splunk start]
+/opt/splunk/bin/splunk start    [recommended method /etc/init.d/splunk start]
 ```
 *   Check Splunk Status
 ```Ruby
-/opt/splunk/bin/splunk start    [recommend method /etc/init.d/splunk status]
+/opt/splunk/bin/splunk start    [recommended method /etc/init.d/splunk status]
 ```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
@@ -142,11 +142,11 @@ Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
 ```
-/opt/hadoop-2.9.0/sbin/start-dfs.sh     [recommend method /etc/init.d/hadoop start]
+/opt/hadoop-2.9.0/sbin/start-dfs.sh     [recommended method /etc/init.d/hadoop start]
 ```
 *   Stop NameNode daemon and DataNode daemon
 ```
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommend method /etc/init.d/hadoop stop]
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
 ```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
 
@@ -154,11 +154,11 @@ YARN
 
 *   Start ResourceManager daemon and NodeManager daemon
 ```
-/opt/hadoop-2.9.0/sbin/start-yarn.sh    [recommend method /etc/init.d/yarn start]
+/opt/hadoop-2.9.0/sbin/start-yarn.sh    [recommended method /etc/init.d/yarn start]
 ```
 *   Stop ResourceManager daemon and NodeManager daemon
 ```
-/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommend method /etc/init.d/yarn stop]
+/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
 ```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
 
@@ -347,8 +347,8 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 ```
-/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommend method /etc/init.d/yarn stop]
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommend method /etc/init.d/hadoop stop]
+/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
 ```
 <a class="jump_target" name="4."></a>
 
@@ -479,8 +479,8 @@ Step 4: Re-inspection
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 ```
-/opt/hadoop-2.9.0]/sbin/stop-yarn.sh        [recommend method /etc/init.d/yarn stop]
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh          [recommend method /etc/init.d/hadoop stop]
+/opt/hadoop-2.9.0]/sbin/stop-yarn.sh        [recommended method /etc/init.d/yarn stop]
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh          [recommended method /etc/init.d/hadoop stop]
 ```
 <a class="jump_target" name="5."></a>
 
@@ -587,8 +587,8 @@ Step 5: Verify the Archived Data are Searchable
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 ```
-/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommend method /etc/init.d/yarn stop]
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommend method /etc/init.d/hadoop stop]
+/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
 ```
 <a class="jump_target" name="6."></a>
 
@@ -624,7 +624,7 @@ ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 
 *   To get familiar with the Sample Data, please run the following commands after SSH into container:
 ```
-systemctl start mysql       [recommend method /etc/init.d/mysql start]
+systemctl start mysql       [recommended method /etc/init.d/mysql start]
 mysql -u root -p
 Enter password: splunk123</div>
 ```
@@ -640,13 +640,13 @@ mysql> exit;
 <div>To stop MySQL server, run</div>
 
 ```
-systemctl stop mysql    [recommend method /etc/init.d/mysql stop]
+systemctl stop mysql    [recommended method /etc/init.d/mysql stop]
 ```
 
 <div>To check the status of MySQL server, run</div>
 
 ```
-systemctl status mysql      [recommend method /etc/init.d/mysql status]
+systemctl status mysql      [recommended method /etc/init.d/mysql status]
 ```
 <a class="jump_target" name="6.3"></a>
 
@@ -654,7 +654,7 @@ systemctl status mysql      [recommend method /etc/init.d/mysql status]
 
 *   Make sure MySQL is running by this command:
 ```
-systemctl start mysql       [recommend method /etc/init.d/mysql start]
+systemctl start mysql       [recommended method /etc/init.d/mysql start]
 ```
 Step 1: General Settings
 
@@ -1272,7 +1272,7 @@ Step 3: View the data output on Kafka Consumer (Terminal on the bottom right bel
 
 ![8.7 Final Layout of Terminals](img/8.7.1.png)
 
-*   Note: The consumer should keep running until we kill it explicitly using “Control + C”. It is highly recommended to stop it shortly after to examine the data.
+*   Note: The consumer should keep running until we kill it explicitly using “Control + C”. It is highly recommendeded to stop it shortly after to examine the data.
 
 <a class="jump_target" name="9."></a>
 
