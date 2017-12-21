@@ -50,53 +50,46 @@ All the sample data have been loaded into the container in this tutorial accordi
 
 ### 2.1 SSH into container
 
-Step 1: Download and Install [Docker](https://store.docker.com/) on your host operating system
-
-*   Select the Docker Image
-
-![2.1.1.png](wiki/img/2.1.1.png)
-
-*   Click Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:<br>
+Step 1: Download and Install on your host operating system
+    Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+    OSX: https://docs.docker.com/docker-for-mac/install/
+*   Click on the Docker icon (OSX)
+*   Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:<br>
 ![2.1.2.png](wiki/img/2.1.2.png)
 
-Step 2: Pull docker image for Splunk Data Fabric Integration.
+Step 2: Data Fabric Integration project can be found here [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk).
 
-*   Open a terminal on your host machine, To download the image and run the container type the below command (~5 minutes for the first pull):
+*   Open a terminal on your host machine (ie. docker-host), To download the image and run the container type the below command (~5 minutes for the first pull):
 ```go
 docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 -p 9090:9090 -p 50070:50070 -p 8042:8042 -p 19888:19888 -e NIFI="NO" -e KAFKA="NO" -e ZK="NO" splunknbox/splunk_datafabric
 ```
 
 *   That process takes around 5 minutes (100MB intenet connection) and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
-*   Explanation of the docker run command:
 
+*   Explanation of ports used in docker run command:
     <div class="command">Splunk port: 8000</div>
     <div class="command">Hadoop Yarn port: 8088</div>
     <div class="command">Hadoop HDFS port: 50070</div>
     <div class="command">Nifi port: 9090</div>
     <div class="command">To prevent a service from staring set the var to "NO": -e NIFI="NO" -e KAFKA="NO" -e ZK="NO"</div>
 
-*   open a terminal and SSH into the container:
+*   Login into the container using terminal and SSH :
 ```Go
 ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
 
-*   Note you can also login into the container using:
+*   Alternativly you can also login into the container using:
 ```Ruby
 docker exec -ti DF01 /bin/bash
 ```
-*   Ddocker commands reference:
+*   Some docker reference commands:
 
     <div class="command">stop container: docker stop DF01</div>
-
     <div class="command">start container: docker start DF01</div>
-
     <div class="command">delete container: docker rm -f DF01</div>
-
     <div class="command">see all images: docker images</div>
-
     <div class="command">delete image: docker rmi splunknbox/splunk_datafabric</div>
-
     <div class="command">see all containers: docker ps –a</div>
 
 <a class="jump_target" name="2.2"></a>
@@ -119,7 +112,6 @@ docker exec -ti DF01 /bin/bash
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
 
 <div class="command">Username: admin</div>
-
 <div class="command">Password: splunk123</div>
 
 Note: Even though it says “The Splunk web interface is at http://DF01:8000” after you start Splunkd, that IP address is for accessing Splunk Web inside the container. To access Splunk Web on host machine browser, please use [http://localhost:8000/](http://localhost:8000/).
