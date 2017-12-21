@@ -1,4 +1,3 @@
-<span style="color:#FF0000"> This text will be red </span>
 <div class="headline">![](img/logo.png)</div>
 
 <div class="main">
@@ -11,8 +10,10 @@
 
 In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, RDBMS, Kafka and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!
 
-<div style="font-size:12pt;color:green;">Everything in this container is pre-configured and all repositories are pre-loaded with sample dataset. The exercises described below are for the purpose of demonstration</div>
- {{Color|green|Text}}
+diff
+```
+Everything in this container is pre-configured and all repositories are pre-loaded with sample dataset. The exercises described below are for the purpose of demonstration
+```
 
 <a class="jump_target" name="1.1"></a>
 
