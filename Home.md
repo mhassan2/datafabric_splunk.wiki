@@ -888,6 +888,7 @@ Step 3: Create a Topic
 /opt/tkafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
 ```
 <div>To view the topics that we have created, we can run the list topic command:</div>
+
 ```Ruby
 /opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
