@@ -54,6 +54,7 @@ Step 1: Download and Install [Docker](https://store.docker.com/) on your host op
 
 *   Select the Docker Image
 
+![logo.png](wiki/img/2.1.1.png)
 ![2.1 Docker Icon](img/2.1.1.png)
 
 *   Click Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:
