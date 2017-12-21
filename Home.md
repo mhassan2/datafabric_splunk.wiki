@@ -56,7 +56,7 @@ Step 1: Download and Install [Docker](https://store.docker.com/) on your host op
 
 ![2.1.1.png](wiki/img/2.1.1.png)
 
-*   Click Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:
+*   Click Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:<br>
 ![2.1.2.png](wiki/img/2.1.2.png)
 
 Step 2: Pull docker image for Splunk Data Fabric Integration.
