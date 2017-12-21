@@ -909,8 +909,8 @@ Step 4: Send Some Messages
 ```Ruby
 /opttkafka_2.11-0.11.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
 ```
-\>\> This is splunkkafka message 1
-\>\> This is splunkkafka message 2
+\>\> This is splunkkafka message 1<br>
+\>\> This is splunkkafka message 2<br>
 
 Step 5: Start a Consumer
 
@@ -920,11 +920,12 @@ Step 5: Start a Consumer
 kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
 ```
 
->This is splunkkafka message 1
->This is splunkkafka message 2
+\>This is splunkkafka message 1<br>
+\>This is splunkkafka message 2<br>
 
 *   Note: If you have each of the above commands running in a different terminal then you should now be able to type messages into the producer terminal and see them appear in the consumer terminal. The final layout should be similar to:
-![7.2 Final Layout of Terminals](img/7.2.1.png)
+![7.2 Final Layout of Terminals]
+(img/7.2.1.png)
 
 <a class="jump_target" name="7.3"></a>
 
