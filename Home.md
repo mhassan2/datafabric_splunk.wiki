@@ -21,9 +21,9 @@ In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kaf
 
 *   Downloaded and Installed Splunk Data Fabric Integration Sandbox.
 *   Data Set Used: pre-loaded tutorial data sets.
-*   In this tutorial, the sandbox is to be installed on Docker container virtual machine (VM) without GUI (graphical user interface), getting connected remotely using SSH.
-*   The operating system of this VM is CentOS Linux 7.
-*   The IP address of this VM is configured to be “127.0.0.1” and password required for all process in this tutorial is preset to be “splunk123” for root user.
+*   In this tutorial, the sandbox is to be installed on Docker container virtual machine (container) without GUI (graphical user interface), getting connected remotely using SSH.
+*   The operating system of this container is CentOS Linux 7.
+*   The IP address of this container is configured to be “127.0.0.1” and password required for all process in this tutorial is preset to be “splunk123” for root user.
 
 <a class="jump_target" name="1.2"></a>
 
@@ -39,7 +39,7 @@ In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kaf
 
 ### 1.3 Note
 
-All the sample data have been loaded into the VM in this tutorial according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.
+All the sample data have been loaded into the container in this tutorial according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.
 
 <a class="jump_target" name="2."></a>
 
@@ -47,7 +47,7 @@ All the sample data have been loaded into the VM in this tutorial according to t
 
 <a class="jump_target" name="2.1"></a>
 
-### 2.1 SSH into VM
+### 2.1 SSH into container
 
 Step 1: Download and Install [Docker](https://store.docker.com/) on your host operating system
 
@@ -76,13 +76,13 @@ Step 2: Download and Install Splunk Data Fabric Integration Sandbox
 
     <div class="command">To prevent a service from staring set the var to "NO": -e NIFI="NO" -e KAFKA="NO" -e ZK="NO"</div>
 
-*   open a terminal and SSH into the VM:
+*   open a terminal and SSH into the container:
 
 <div class="command">$ ssh root@127.0.0.1 -p 2122</div>
 
 <div class="command">password: (enter splunk123)</div>
 
-*   Or Open a terminal on your host machine, Log into the VM:
+*   Or Open a terminal on your host machine, Log into the container:
 
     <div class="command">docker exec -ti DF01 /bin/bash</div>
 
@@ -129,7 +129,7 @@ Option 2:
 
 <div class="command">Password: splunk123</div>
 
-Note: Even though it says “The Splunk web interface is at http://DF01:8000” after you start Splunkd, that IP address is for accessing Splunk Web inside the VM. To access Splunk Web on host machine browser, please use [http://localhost:8000/](http://localhost:8000/).
+Note: Even though it says “The Splunk web interface is at http://DF01:8000” after you start Splunkd, that IP address is for accessing Splunk Web inside the container. To access Splunk Web on host machine browser, please use [http://localhost:8000/](http://localhost:8000/).
 
 <a class="jump_target" name="3."></a>
 
@@ -177,7 +177,7 @@ YARN
 
 Note: As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps.
 
-Step 1: Copy the Data (Hunkdata.json.gz) into the VM
+Step 1: Copy the Data (Hunkdata.json.gz) into the container
 
 *   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
 
@@ -204,7 +204,7 @@ Step 3: Confirm the data in the file system
 Extra Step:
 
 *   If you encounter errors like “Cannot delete xxx (file) Name node is in safe mode.” when trying to remove directory or file, please run the following command to turn off safe mode.
-*   open a terminal and SSH into the VM:
+*   open a terminal and SSH into the container:
 
 <div class="command">$ ssh root@127.0.0.1 -p 2122</div>
 
@@ -301,7 +301,7 @@ Error Workaround If you encounter the following error Name Node is in Safe Mode:
 ![3.5 Possible Error when Running MapReduce Job](img/3.5.1.png)
 
 *   Please run the following command to turn off safe mode.
-*   open a terminal and SSH into the VM:
+*   open a terminal and SSH into the container:
 
 <div class="command">$ ssh root@127.0.0.1 -p 2122</div>
 
@@ -353,7 +353,7 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 *   [root@localhost hadoop-2.9.0]# sbin/start-dfs.sh
 *   [root@localhost hadoop-2.9.0]# sbin/start.yarn.sh
 
-Note: Please DO NOT POWER OFF the VM without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the VM (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 
 *   [root@localhost hadoop-2.9.0]# sbin/stop-yarn.sh
 *   [root@localhost hadoop-2.9.0]# sbin/stop-dfs.sh
@@ -484,7 +484,7 @@ Step 4: Re-inspection
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED
     Look for jobs started with “SPLK_”, which are based on our first two searches. However, any additional search based on Report Acceleration SHOULD NOT generate any NEW jobs.
 
-Note: Please DO NOT POWER OFF the VM without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the VM (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 
 *   [root@localhost hadoop-2.9.0]# sbin/stop-yarn.sh
 *   [root@localhost hadoop-2.9.0]# sbin/stop-dfs.sh
@@ -503,7 +503,7 @@ This section will enable you to archive indexed data from Splunk to HDFS to meet
 
 ### 5.2 How to Load and Index Data into Splunk
 
-Step 1: Copy the Data (accesscombined.json) into the VM
+Step 1: Copy the Data (accesscombined.json) into the container
 
 *   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
 
@@ -592,7 +592,7 @@ Step 5: Verify the Archived Data are Searchable
             Permissions: All Apps
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
 
-Note: Please DO NOT POWER OFF the VM without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the VM (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 
 *   [root@localhost hadoop-2.9.0]# sbin/stop-yarn.sh
 *   [root@localhost hadoop-2.9.0]# sbin/stop-dfs.sh
@@ -625,12 +625,12 @@ This section will enable you to Query MySQL database using Splunk DB Connect. We
 
 *   The sample MySQL database (world database) comes from the following link:
     [https://dev.mysql.com/doc/index-other.html](https://dev.mysql.com/doc/index-other.html)
-*   We have imported the above sample data into MySQL instance on the VM. For instruction of loading data into MySQL, please refer to the following link:
+*   We have imported the above sample data into MySQL instance on the container. For instruction of loading data into MySQL, please refer to the following link:
     [https://dev.mysql.com/doc/world-setup/en/world-setup-installation.html](https://dev.mysql.com/doc/world-setup/en/world-setup-installation.html)
 *   The World Database Schema is as follows:
 ![6.2 The World Database Schema](img/6.2.1.png)
 
-*   To get familiar with the Sample Data, please run the following commands after SSH into VM:
+*   To get familiar with the Sample Data, please run the following commands after SSH into container:
 
     <div class="command">[root@localhost opt]# systemctl start mysql</div>
 
@@ -856,7 +856,7 @@ Step 1: Start ZooKeeper Server
 
 Step 2: Start Kafka Server
 
-*   Open ANOTHER Terminal/Shell and SSH into VM
+*   Open ANOTHER Terminal/Shell and SSH into container
 
     <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
 
@@ -864,7 +864,7 @@ Step 2: Start Kafka Server
 
 Step 3: Create a Topic
 
-*   Open ANOTHER Terminal/Shell and SSH into VM
+*   Open ANOTHER Terminal/Shell and SSH into container
 
     <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
 
@@ -877,7 +877,7 @@ Step 3: Create a Topic
 Step 4: Send Some Messages
 
 *   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.
-*   Open ANOTHER Terminal/Shell and SSH into VM
+*   Open ANOTHER Terminal/Shell and SSH into container
 
     <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
 
@@ -890,7 +890,7 @@ Step 4: Send Some Messages
 Step 5: Start a Consumer
 
 *   Kafka also has a command line consumer that will dump out messages to standard output.
-*   Open ANOTHER Terminal/Shell and SSH into VM
+*   Open ANOTHER Terminal/Shell and SSH into container
 
     <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
 
@@ -909,7 +909,7 @@ Step 5: Start a Consumer
 
 Step 1: Download and Install Splunk Add-on for Kafka
 
-*   In this VM, we have downloaded and installed this add-on, you can download the add-on from [here](https://splunkbase.splunk.com/app/2935/).
+*   In this container, we have downloaded and installed this add-on, you can download the add-on from [here](https://splunkbase.splunk.com/app/2935/).
 *   To install it: Open another terminal on your host machine, change directory to the folder where you store your .tgz file, then run the following command:
 
     <div class="command">$ scp splunk-add-on-for-kafka_110.tgz@localhost:/opt/splunk/etc/apps</div>
@@ -1173,7 +1173,7 @@ On Nifi UI
 *   TailFile
     Right Click TailFile Processor --> Configure --> Properties
     File(s) to Tail: /opt/nifi-1.4.0/splunk_sample_data/access1.log
-    Note: This is the path where we store the TailFile in our VM file system.
+    Note: This is the path where we store the TailFile in our container file system.
 *   SplitText
     Right Click SplitText Processor --> Configure --> Properties
     Line Split Count: 1
