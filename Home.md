@@ -414,7 +414,7 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 Step 3: Validate Performance Improvement
 
 *   Run Search:
-```Ruby
+```Go
 index=avrodata | top limit=20 ip
 Time range picker: All time
 ```
@@ -441,7 +441,7 @@ Time range picker: Since 8/1/17
 Step 1: Run and Inspect a Search
 
 *   Run Search:
-```Ruby
+```Go
 index=orders | stats avg(items{}.price) by items{}.category
 Time range picker: All time
 ```
@@ -535,12 +535,18 @@ Step 3: Index the Raw Data
 Step 4: Examine the Indexer
 
 *   Settings --> Indexes --> splunkaccesscombine
-*   Run search: index=splunkaccesscombine, time range picker “All time”
-*   Run search: index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
-*   Select Visualization: Column Chart
-*   Save As Report: Top 5 Status Type - Splunk
-            Permissions: All Apps
 
+Run search:
+```Go
+index=splunkaccesscombine, time range picker “All time”
+```
+Run search:
+```Go
+index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
+Select Visualization: Column Chart
+Save As Report: Top 5 Status Type - Splunk
+Permissions: All Apps
+```
 <a class="jump_target" name="5.3"></a>
 
 ### 5.3 How to Archive the indexed “splunkaccesscombine” Data into HDFS
@@ -594,7 +600,7 @@ Step 4: Examine the Archived Data
 Step 5: Verify the Archived Data are Searchable
 
 *   Run search:
-```Ruby
+```Go
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 Time range picker: All time
 Visualization: Column Chart
@@ -776,9 +782,12 @@ Step 2: Configure DB Inputs
 
 Step 3: Validate DB Inputs
 
-*   Run Search: index=mysqldata
+*   Run Search:
+```Gp
+index=mysqldata
+```
     You should be able to see the event data from city table.
-    ![6.5 Validate DB Inputs](img/6.5.2.png)
+![6.5 Validate DB Inputs](img/6.5.2.png)
 
 Extra Step for Debugging
 
@@ -803,7 +812,7 @@ Step 1: Populate the “summary” index
 Step 2: View the current fields under summary index
 
 *   Run Search:
-```Ruby
+```Go
 index=summary
 ```
     Note: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included. ![](img/6.6.1.png)
@@ -839,7 +848,7 @@ Step 3: Create Lookup
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database
 
 *   Run Search:
-```Ruby
+```Go
 index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
 Time range picker: All time
 ```
@@ -972,8 +981,10 @@ Step 3: Configure the Add-on
 
 Step 4: Search Kafka Data on Splunk
 
-*   On Splunk Web, run search: index=kafkadata sourcetype="kafka:topicEvent"
-
+*   On Splunk Web, run search:
+```Go
+index=kafkadata sourcetype="kafka:topicEvent"
+```
 Note:
 
 ![7.3 Search Kafka Data on Splunk](img/7.3.4.png)
@@ -1227,24 +1238,36 @@ Note:
 
 Step 2: Validate input on Splunk
 
-*   Run Search: index=nifidata
+*   Run Search:
+```Go
+index=nifidata
+```
     This is an overview of all data from Nifi. We can notice there are 2 sources.
 ![8.5 Overview of All Data from Nifi](img/8.5.2.png)
 
-*   Run Search: index=nifidata status=2*
+*   Run Search:
+```Go
+index=nifidata status=2*
+```
     We can notice there is only 1 source now. All the events with status code 2xx come from source = tcp:9997
 ![8.5 Nifi Data with Status Code 2xx](img/8.5.3.png)
 
-*   Run Search: index=nifidata NOT status=2*
+*   Run Search:
+```Go
+index=nifidata NOT status=2*
+```
     We can notice there is only 1 source now. All the events with status code 3xx – 5xx come from source = http:nifi_hec.
 ![8.5 Nifi Data with Status Code 3xx-5xx](img/8.5.4.png)
 
 Step 3: Create a Splunk Report
 
-*   Run Search: index="nifidata" source="http:nifi_hec" | top limit=10 status
-           Visualization: Bar Chart
-    Save As Report: Top Errors Status Code - Nifi
-            Permissions: All Apps
+*   Run Search:
+```Go
+index="nifidata" source="http:nifi_hec" | top limit=10 status
+Visualization: Bar Chart
+Save As Report: Top Errors Status Code - Nifi
+Permissions: All Apps
+ ```
 ![8.5 Top Nifi Status Code Report](img/8.5.5.png)
 
 <a class="jump_target" name="8.6"></a>
