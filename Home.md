@@ -52,6 +52,7 @@ All the sample data have been loaded into the container in this tutorial accordi
 Step 1: Download and Install [Docker](https://store.docker.com/) on your host operating system
 
 *   Select the Docker Image
+
 ![2.1 Docker Icon](img/2.1.1.png)
 
 *   Click Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:
@@ -106,7 +107,7 @@ docker exec -ti DF01 /bin/bash
 
 *   Start Splunk
 ```
-/opt/splunk/bin/splunk start
+/opt/splunk/bin/splunk start    [recommend instead /etc/init.d/splunk start]
 ```
 *   Start Splunk
 ```
