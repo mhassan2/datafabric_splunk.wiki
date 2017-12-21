@@ -76,7 +76,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
     <div class="command">To prevent a service from staring set the var to "NO": -e NIFI="NO" -e KAFKA="NO" -e ZK="NO"</div>
 
 *   open a terminal and SSH into the container:
-```Ruby
+```Go
 ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
@@ -104,15 +104,15 @@ docker exec -ti DF01 /bin/bash
 ### 2.2 How to Start / Stop Splunk
 
 *   Start Splunk
-```
+```Ruby
 /opt/splunk/bin/splunk start    [recommend instead /etc/init.d/splunk stop]
 ```
 *   Stop Splunk
-```
+```Ruby
 /opt/splunk/bin/splunk start    [recommend method /etc/init.d/splunk start]
 ```
 *   Check Splunk Status
-```
+```Ruby
 /opt/splunk/bin/splunk start    [recommend method /etc/init.d/splunk status]
 ```
 
