@@ -70,18 +70,15 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 *   Explanation of the docker run command:
 
     <div class="command">Splunk port: 8000</div>
-
     <div class="command">Hadoop Yarn port: 8088</div>
-
     <div class="command">Hadoop HDFS port: 50070</div>
-
     <div class="command">Nifi port: 9090</div>
-
     <div class="command">To prevent a service from staring set the var to "NO": -e NIFI="NO" -e KAFKA="NO" -e ZK="NO"</div>
 
 *   open a terminal and SSH into the container:
-
-<div class="command">$ ssh -p 2122 root@localhost</div>
+```c
+ssh -p 2122 root@localhost
+```
 
 <div class="command">password: (enter splunk123)</div>
 
