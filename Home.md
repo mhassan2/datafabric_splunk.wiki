@@ -107,15 +107,15 @@ docker exec -ti DF01 /bin/bash
 
 *   Start Splunk
 ```
-/opt/splunk/bin/splunk start    [recommend instead /etc/init.d/splunk start]
+/opt/splunk/bin/splunk start    [recommend instead /etc/init.d/splunk stop]
 ```
-*   Start Splunk
+*   Stop Splunk
 ```
-/opt/splunk/bin/splunk start
+/opt/splunk/bin/splunk start    [recommend method /etc/init.d/splunk start]
 ```
 *   Check Splunk Status
 ```
-/opt/splunk/bin/splunk start
+/opt/splunk/bin/splunk start    [recommend method /etc/init.d/splunk status]
 ```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
@@ -144,11 +144,11 @@ Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
 ```
-    /opt/hadoop-2.9.0/sbin/start-dfs.sh
+/opt/hadoop-2.9.0/sbin/start-dfs.sh     [recommend method /etc/init.d/hadoop start]
 ```
 *   Stop NameNode daemon and DataNode daemon
 ```
-   /opt/hadoop-2.9.0/sbin/stop-dfs.sh
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommend method /etc/init.d/hadoop stop]
 ```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
 
@@ -156,11 +156,11 @@ YARN
 
 *   Start ResourceManager daemon and NodeManager daemon
 ```
-   /opt/hadoop-2.9.0/sbin/start-yarn.sh
+/opt/hadoop-2.9.0/sbin/start-yarn.sh    [recommend method /etc/init.d/yarn start]
 ```
 *   Stop ResourceManager daemon and NodeManager daemon
 ```
-   /opt/hadoop-2.9.0/sbin/stop-yarn.sh
+/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommend method /etc/init.d/yarn stop]
 ```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
 
@@ -187,7 +187,7 @@ Step 3: Confirm the data in the file system
 
 *   Option 1 -Use Terminal
 ```
-   /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/data
+/opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/data
 ```
 ![3.3 Hadoop File Structure](img/3.3.1.png)
 *   Option 2 -Use NameNode Web Interface
@@ -348,10 +348,10 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 *   [root@localhost hadoop-2.9.0]# sbin/start.yarn.sh
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
-
-*   [root@localhost hadoop-2.9.0]# sbin/stop-yarn.sh
-*   [root@localhost hadoop-2.9.0]# sbin/stop-dfs.sh
-
+```
+/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommend method /etc/init.d/yarn stop]
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommend method /etc/init.d/hadoop stop]
+```
 <a class="jump_target" name="4."></a>
 
 ## 4\. Hadoop – Best Practice to Improve Performance
@@ -369,14 +369,15 @@ This section will enable you to measure the performance improvement you gain wit
 Step 1: Create HDFS Structure with date structure and upload Avro files
 
 We first put two Avro files in HDFS under path: /user/root/data/avro after the following steps:
-
-*   [root@localhost hadoop-2.9.0]# bin/hdfs dfs -mkdir /user/root/data/avro
-*   [root@localhost hadoop-2.9.0]# bin/hdfs dfs -mkdir /user/root/data/avro/20170731
-*   [root@localhost hadoop-2.9.0]# bin hdfs dfs -mkdir /user/root/data/avro/20170801
-
+```
+/opt/hadoop-2.9.0/bin/hdfs dfs -mkdir /user/root/data/avro
+/opt/hadoop-2.9.0/bin/hdfs dfs -mkdir /user/root/data/avro/20170731
+/opt/hadoop-2.9.0/bin hdfs dfs -mkdir /user/root/data/avro/20170801
+```
 After the above steps, the final directory will be like this (run the following command):
-
-*   [root@localhost hadoop-2.9.0]# bin/hdfs dfs -ls -R /user/root/data/avro
+```
+/opt/hadoop-2.9.0/bin/hdfs dfs -ls -R /user/root/data/avro
+```
 ![4.2 HDFS File Directory](img/4.2.1.png)
 
 Step 2: Create Virtual Index and configure date extraction
@@ -479,10 +480,10 @@ Step 4: Re-inspection
     Look for jobs started with “SPLK_”, which are based on our first two searches. However, any additional search based on Report Acceleration SHOULD NOT generate any NEW jobs.
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
-
-*   [root@localhost hadoop-2.9.0]# sbin/stop-yarn.sh
-*   [root@localhost hadoop-2.9.0]# sbin/stop-dfs.sh
-
+```
+/opt/hadoop-2.9.0]/sbin/stop-yarn.sh        [recommend method /etc/init.d/yarn stop]
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh          [recommend method /etc/init.d/hadoop stop]
+```
 <a class="jump_target" name="5."></a>
 
 ## 5\. Hadoop Data Roll – How to Archive Indexed Data from Splunk into HDFS
@@ -562,9 +563,9 @@ Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Wa
 *   Run archivingbuckets manually in the search bar: | archivebuckets forcerun=1
 
 Note: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search “= | archivebuckets”. The “| archivebuckets forcerun=1” command will manually trigger bucket copying from the indexer to HDFS, similar to the following command:
-
-<div class="command">[root@localhost hadoop-2.9.0]# bin/hdfs dfs -put bucket /user/root/archive</div>
-
+```
+/opt/hadoop-2.9.0/bin/hdfs dfs -put bucket /user/root/archive
+```
 *   Wait until you see the Green Checkmark under the search bar. It might take a few minutes.
 ![5.3 Manually Trigger the Archiving Process](img/5.3.3.png)
 
@@ -587,10 +588,10 @@ Step 5: Verify the Archived Data are Searchable
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
-
-*   [root@localhost hadoop-2.9.0]# sbin/stop-yarn.sh
-*   [root@localhost hadoop-2.9.0]# sbin/stop-dfs.sh
-
+```
+/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommend method /etc/init.d/yarn stop]
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommend method /etc/init.d/hadoop stop]
+```
 <a class="jump_target" name="6."></a>
 
 ## 6\. How to Process Data from MySQL on Splunk
@@ -603,11 +604,10 @@ This section will enable you to Query MySQL database using Splunk DB Connect. We
 
 *   Note: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
 *   You can view the settings using CLI under the following path:
-
-    <div class="command">[root@localhost /]# cd /opt/splunk/etc/apps/splunk_app_db_connect/local</div>
-
-    <div class="command">[root@localhost /]# cd /opt/splunk/etc/apps/splunk_app_db_connect/drivers</div>
-
+```
+cd /opt/splunk/etc/apps/splunk_app_db_connect/local
+cd /opt/splunk/etc/apps/splunk_app_db_connect/drivers
+```
 *   For instructions of deploying and using Splunk DB Connect, please refer to the following link:
     [http://docs.splunk.com/Documentation/DBX/3.1.0/DeployDBX/Checklist](http://docs.splunk.com/Documentation/DBX/3.1.0/DeployDBX/Checklist)
 *   For instructions of installing database drivers, please refer to the following link:
@@ -625,41 +625,37 @@ This section will enable you to Query MySQL database using Splunk DB Connect. We
 ![6.2 The World Database Schema](img/6.2.1.png)
 
 *   To get familiar with the Sample Data, please run the following commands after SSH into container:
-
-    <div class="command">[root@localhost opt]# systemctl start mysql</div>
-
-    <div class="command">[root@localhost opt]# mysql -u root -p</div>
-
-    <div class="command">Enter password: splunk123</div>
-
-    <div class="command">mysql> show databases;</div>
-
-    <div class="command">mysql> use world;</div>
-
-    <div class="command">mysql> show tables;</div>
-
-    <div class="command">mysql> select * from city;</div>
-
-    <div class="command">mysql> exit;</div>
-
+```
+systemctl start mysql       [recommend method /etc/init.d/mysql start]
+mysql -u root -p
+Enter password: splunk123</div>
+```
+```
+show databases;
+mysql> USE world;
+mysql> SHOW tables;
+mysql> SELECT * FROM city;
+mysql> exit;
+```
 *   Note:
 
-    <div>To stop MySQL server, run</div>
+<div>To stop MySQL server, run</div>
+```
+systemctl stop mysql
+```
 
-    <div class="command">[root@localhost opt]# systemctl stop mysql</div>
-
-    <div>To check the status of MySQL server, run</div>
-
-    <div class="command">[root@localhost opt]# systemctl status mysql</div>
-
+<div>To check the status of MySQL server, run</div>
+```
+systemctl status mysql      [recommend method /etc/init.d/mysql status]
+```
 <a class="jump_target" name="6.3"></a>
 
 ### 6.3 How to Configure Splunk DB Connect for MySQL
 
 *   Make sure MySQL is running by this command:
-
-    <div class="command">[root@localhost opt]# systemctl start mysql</div>
-
+```
+systemctl start mysql       [recommend method /etc/init.d/mysql start]
+```
 Step 1: General Settings
 
 *   Splunk Web --> Splunk DB Connect --> Configuration --> Settings --> General
