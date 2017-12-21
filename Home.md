@@ -201,8 +201,8 @@ Extra Step:
 *   open a terminal and SSH into the container:
 ```
 ssh -p 2122 root@127.0.0.1
+password: (enter splunk123)
 ```
-<div class="command">password: (enter splunk123)</div>
 ```
 /opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
 ```
@@ -298,9 +298,9 @@ Error Workaround If you encounter the following error Name Node is in Safe Mode:
 *   open a terminal and SSH into the container:
 ```
 ssh -p2122 root@127.0.0.1
+password: (enter splunk123)
 ```
 
-<div class="command">password: (enter splunk123)</div>
 ```
 /opt/hadoop-2.9.0]# bin/hdfs dfsadmin -safemode leave
 ```
@@ -321,9 +321,9 @@ Step 3: Validate Effective MapReduce Jobs (or debug other issues)
 Step 1: Look under HDFS Working Directory to see what folders it contains
 
 *   Under hadoop_provider, the flag “HDFS Working Directory” is set to path value “/user/root/splunkmr” as Hadoop’s workspace, thus we can look under this newly created directory through the following command:
-
-<div class="command">[root@localhost hadoop-2.9.0]# bin/hdfs dfs -ls /user/root/splunkmr</div>
-
+```
+/op/thadoop-2.9.0]# bin/hdfs dfs -ls /user/root/splunkmr
+```
 ![3.6 HDFS Working Directory](img/3.6.1.png)
 
 <div>dispatch = location of temp results from MR Jobs</div>
