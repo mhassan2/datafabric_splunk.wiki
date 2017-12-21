@@ -104,15 +104,15 @@ docker exec -ti DF01 /bin/bash
 ### 2.2 How to Start / Stop Splunk
 
 *   Start Splunk
-```Vim
+```vim
 /opt/splunk/bin/splunk start    [recommended instead /etc/init.d/splunk stop]
 ```
 *   Stop Splunk
-```ERB
+``` vim
 /opt/splunk/bin/splunk start    [recommended method /etc/init.d/splunk start]
 ```
 *   Check Splunk Status
-```Ruby
+```vim
 /opt/splunk/bin/splunk start    [recommended method /etc/init.d/splunk status]
 ```
 
@@ -141,7 +141,7 @@ This section will enable you to configure Splunk Analytics for Hadoop with Yarn.
 Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
-```
+```bash
 /opt/hadoop-2.9.0/sbin/start-dfs.sh     [recommended method /etc/init.d/hadoop start]
 ```
 *   Stop NameNode daemon and DataNode daemon
