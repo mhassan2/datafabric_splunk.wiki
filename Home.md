@@ -210,10 +210,10 @@ password: (enter splunk123)
 Step 1: Collect the setting output of the following variables
 
 *   Java Home
-```rubh
+```ruby
    which java
 ```
-    <div>Output: /usr/bin/java</div>
+Output: /usr/bin/java
 
 *   Hadoop Home
 
@@ -227,7 +227,7 @@ Step 1: Collect the setting output of the following variables
 
     <div>Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf) and look for the value of “fs.defaultFS”
 
-    <div>Output: hdfs://localhost:8020</div>
+<div>Output: hdfs://localhost:8020</div>
 
     </div>
 
