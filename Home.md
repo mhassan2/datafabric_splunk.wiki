@@ -340,8 +340,7 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 &#x1F534; Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 
 ```Ruby
-/etc/init.d/yarn stop
-/etc/init.d/hadoop stop
+supervisorctl stop all [stop all services in the container]
 ```
 <a class="jump_target" name="4."></a>
 
