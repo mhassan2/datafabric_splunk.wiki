@@ -1,7 +1,7 @@
 
 ## Table of Contents
 
-*   [1\. Introduction](#1.)
+###   [1\. Introduction](#1.)
 
 1.  [1.1 Prerequisites](#1.1)
 2.  [1.2 Outline](#1.2)
