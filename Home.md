@@ -1,5 +1,3 @@
-<div class="headline">![](img/logo.png)</div>
-![1.1 Splunk logo](img/logo.png)
 
 <div class="main">
 
