@@ -82,7 +82,7 @@ password: (enter splunk123)
 ```
 
 *   Note you can also login into the container using:
-```Go
+```Ruby
 docker exec -ti DF01 /bin/bash
 ```
 *   Ddocker commands reference:
