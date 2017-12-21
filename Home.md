@@ -13,6 +13,8 @@ In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kaf
 
 <div style="font-size:12pt;color:green;">Everything in this container is pre-configured and all repositories are pre-loaded with sample dataset. The exercises described below are for the purpose of demonstration</div>
 <div style="font-size:12pt;color:#FF0000;">TEXT</div>
+<span style="color:red;">TEXT</span>
+
 <a class="jump_target" name="1.1"></a>
 
 ### 1.1 Prerequisites
