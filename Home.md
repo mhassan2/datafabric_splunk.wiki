@@ -397,7 +397,7 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 
 Step 3: Validate Performance Improvement
 
-Run Search:
+Run this search in splunk search bar:
 ```Go
 index=avrodata | top limit=20 ip
 Time range picker: All time
@@ -405,7 +405,7 @@ Time range picker: All time
 <div>Job --> Inspect Job --> Note down runtime</div>
 <div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
 
-Run Search:
+Run this search in splunk search bar:
 ```Ruby
 index=avrodata | top limit=20 ip
 Time range picker: Since 8/1/17
@@ -421,7 +421,7 @@ Note: The second search should run faster and scan fewer events from HDFS.
 
 Step 1: Run and Inspect a Search
 
-Run Search:
+Run this search in splunk search bar:
 ```Go
 index=orders | stats avg(items{}.price) by items{}.category
 Time range picker: All time
@@ -726,9 +726,11 @@ Step 2: Process Data Further
 | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
 ```
 
-*   Save As Report: World Popular Languages - MySQL
-    Permissions: All Apps
-
+*   Save As Report:
+```Go
+World Popular Languages - MySQL
+Permissions: All Apps
+```
 <a class="jump_target" name="6.5"></a>
 
 ### 6.5 How to Use DB Inputs
@@ -767,7 +769,7 @@ Step 2: Configure DB Inputs
 
 Step 3: Validate DB Inputs
 
-Run Search:
+Run this search in splunk search bar:
 ```Gp
 index=mysqldata
 ```
@@ -788,7 +790,7 @@ Extra Step for Debugging
 
 Step 1: Populate the “summary” index
 
-Run Search:
+Run this search in splunk search bar:
 ```Ruby
 | dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" | table ID | collect
 ```
@@ -797,7 +799,7 @@ Note: The collect command adds the results of a search to a summary index that y
 
 Step 2: View the current fields under summary index
 
-Run Search:
+Run this search in splunk search bar:
 ```Go
 index=summary
 ```
@@ -835,7 +837,7 @@ You can see the generated dbxlookup command under Summary now
 
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database
 
-Run Search:
+Run this search in splunk search bar:
 ``` Go
 index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
 Time range picker: All time
@@ -1079,7 +1081,7 @@ Note: For mass message input, please refer to the HA section of the documentatio
 
 Step 4: Validate Kafka HEC Input on Splunk
 
-Run Search:
+Run this search in splunk search bar:
 ```Go
 index = kafkadata sourcetype=access_combined
 ```
@@ -1222,21 +1224,21 @@ Note:
 
 Step 2: Validate input on Splunk
 
-Run Search:
+Run this search in splunk search bar:
 ```Go
 index=nifidata
 ```
     This is an overview of all data from Nifi. We can notice there are 2 sources.
 ![8.5 Overview of All Data from Nifi](img/8.5.2.png)
 
-Run Search:
+Run this search in splunk search bar:
 ```Go
 index=nifidata status=2*
 ```
     We can notice there is only 1 source now. All the events with status code 2xx come from source = tcp:9997
 ![8.5 Nifi Data with Status Code 2xx](img/8.5.3.png)
 
-Run Search:
+Run this search in splunk search bar:
 ```Go
 index=nifidata NOT status=2*
 ```
@@ -1245,7 +1247,7 @@ index=nifidata NOT status=2*
 
 Step 3: Create a Splunk Report
 
-Run Search:
+Run this search in splunk search bar:
 ```Go
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 Visualization: Bar Chart
