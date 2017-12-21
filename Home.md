@@ -280,14 +280,11 @@ Step 2: Run a Search requiring MapReduce Job
 index=orders| top limit=10 "customer.city"
 Visualization: Pie Chart
 ```
-    </div>
-
-    <div>Save As Report:
-
-    1.  Title: Top 10 Customer City - Hadoop
-    2.  Permissions: All Apps
-
-    </div>
+Save As Report:
+```Go
+Title: Top 10 Customer City - Hadoop
+Permissions: All Apps
+```
 
 Error Workaround If you encounter the following error Name Node is in Safe Mode:
 
