@@ -229,8 +229,6 @@ Output: /usr/bin/java
 
 <div>Output: hdfs://localhost:8020</div>
 
-    </div>
-
 *   Yarn Resource Manager Address
 
     <div>Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf) and look for the value of “yarn.resourcemanager.address”</div>
@@ -347,7 +345,8 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 /opt/hadoop-2.9.0/sbin/start-dfs.sh
 /opt/hadoop-2.9.0/sbin/start.yarn.sh
 ```
-Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+&#x1F534; Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+
 ```Ruby
 /opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
 /opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
@@ -924,8 +923,6 @@ kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9
 \>This is splunkkafka message 2<br>
 
 *   Note: If you have each of the above commands running in a different terminal then you should now be able to type messages into the producer terminal and see them appear in the consumer terminal. The final layout should be similar to:
-
-Final Layout of Terminals
 
 ![7.2.1.png](wiki/img/7.2.1.png)
 
