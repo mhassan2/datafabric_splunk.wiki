@@ -84,11 +84,11 @@ Step 2: Pull docker image for Splunk Data Fabric Integration.
 
 <div class="command">password: (enter splunk123)</div>
 
-*   Or Open a terminal on your host machine, Log into the container:
-
-    <div class="command">docker exec -ti DF01 /bin/bash</div>
-
-*   common docker commands:
+*   Note you can also login into the container using:
+```
+docker exec -ti DF01 /bin/bash
+```
+*   Common docker commands:
 
     <div class="command">stop container: docker stop DF01</div>
 
