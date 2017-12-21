@@ -1,8 +1,3 @@
-<div class="headline">![](img/logo.png)</div>
-
-<div class="main">
-
-# Splunk Data Fabric Integration Sandbox Tutorial
 
 ## Table of Contents
 
