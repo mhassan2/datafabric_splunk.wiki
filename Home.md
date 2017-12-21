@@ -141,7 +141,7 @@ This section will enable you to configure Splunk Analytics for Hadoop with Yarn.
 Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
-```bash
+```ruby
 /opt/hadoop-2.9.0/sbin/start-dfs.sh     [recommended method /etc/init.d/hadoop start]
 ```
 *   Stop NameNode daemon and DataNode daemon
