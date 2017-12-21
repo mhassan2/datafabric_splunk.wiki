@@ -414,7 +414,7 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 Step 3: Validate Performance Improvement
 
 *   Run Search:
-```Go
+```Ruby
 index=avrodata | top limit=20 ip
 Time range picker: All time
 ```
@@ -422,8 +422,11 @@ Time range picker: All time
 
     <div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
 
-*   Run Search: index=avrodata | top limit=20 ip
-           Time range picker: Since 8/1/17
+*   Run Search:
+```Ruby
+index=avrodata | top limit=20 ip
+Time range picker: Since 8/1/17
+```
 
     <div>Job --> Inspect Job --> Note down runtime</div>
 
@@ -437,8 +440,11 @@ Time range picker: All time
 
 Step 1: Run and Inspect a Search
 
-*   Run Search: index=orders | stats avg(items{}.price) by items{}.category
-           Time range picker: All time
+*   Run Search:
+```Ruby
+index=orders | stats avg(items{}.price) by items{}.category
+Time range picker: All time
+```
 *   Inspect Job: Job (drop-down menu) --> Inspect Job --> Note down runtime
     This search has completed and has returned 5 results by scanning 684,086 events in 84.194 seconds
 
@@ -482,7 +488,7 @@ Step 4: Re-inspection
     Look for jobs started with “SPLK_”, which are based on our first two searches. However, any additional search based on Report Acceleration SHOULD NOT generate any NEW jobs.
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
-```
+```Ruby
 /opt/hadoop-2.9.0]/sbin/stop-yarn.sh        [recommended method /etc/init.d/yarn stop]
 /opt/hadoop-2.9.0/sbin/stop-dfs.sh          [recommended method /etc/init.d/hadoop stop]
 ```
@@ -547,7 +553,8 @@ Step 1:
     Destination Path in HDFS: /user/root/archive/
     Order Than: 1 hour(s)
     DO NOT check “Enable Unified Search”
-    ![5.3 Archived Index Setting](img/5.3.1.png)
+
+![5.3 Archived Index Setting](img/5.3.1.png)
 
 Step 2:
 
@@ -555,14 +562,17 @@ Step 2:
 
     Tick: Enable Archive Bandwidth Throtting
     Max Archiving Bandwidth: 1 Mbit/s
-    ![5.3 Archiving Settings](img/5.3.2.png)
+![5.3 Archiving Settings](img/5.3.2.png)
 
 Step 3: Manually Trigger the Archiving Process
 
 Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Warm or Cold state. Therefore, we can either wait for one day, or restart Splunk.
 
 *   Restart Splunk to force the buckets to change from Hot to Warm: Settings --> Sever Control --> Restart Splunk
-*   Run archivingbuckets manually in the search bar: | archivebuckets forcerun=1
+*   Run archivingbuckets manually in the search bar:
+```Ruby
+| archivebuckets forcerun=1
+```
 
 Note: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search “= | archivebuckets”. The “| archivebuckets forcerun=1” command will manually trigger bucket copying from the indexer to HDFS, similar to the following command:
 ```
@@ -582,15 +592,18 @@ Step 4: Examine the Archived Data
 
 Step 5: Verify the Archived Data are Searchable
 
-*   Run search: index=splunkaccesscombine_archive| top limit=5 "result.status_type"
-          Time range picker: All time
-          Visualization: Column Chart
+*   Run search:
+```Ruby
+index=splunkaccesscombine_archive| top limit=5 "result.status_type"
+Time range picker: All time
+Visualization: Column Chart
+```
 *   Save As Report: Top 5 Status Type Archive – Hadoop Data Roll
             Permissions: All Apps
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
-```
+```Ruby
 /opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
 /opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
 ```
@@ -606,7 +619,7 @@ This section will enable you to Query MySQL database using Splunk DB Connect. We
 
 *   Note: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
 *   You can view the settings using CLI under the following path:
-```
+```Ruby
 ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
 ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 ```
@@ -627,12 +640,12 @@ ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 ![6.2 The World Database Schema](img/6.2.1.png)
 
 *   To get familiar with the Sample Data, please run the following commands after SSH into container:
-```
+```Ruby
 systemctl start mysql       [recommended method /etc/init.d/mysql start]
 mysql -u root -p
 Enter password: splunk123</div>
 ```
-```
+```Ruby
 show databases;
 mysql> USE world;
 mysql> SHOW tables;
@@ -643,13 +656,13 @@ mysql> exit;
 
 <div>To stop MySQL server, run</div>
 
-```
+```Ruby
 systemctl stop mysql    [recommended method /etc/init.d/mysql stop]
 ```
 
 <div>To check the status of MySQL server, run</div>
 
-```
+```Ruby
 systemctl status mysql      [recommended method /etc/init.d/mysql status]
 ```
 <a class="jump_target" name="6.3"></a>
@@ -657,7 +670,7 @@ systemctl status mysql      [recommended method /etc/init.d/mysql status]
 ### 6.3 How to Configure Splunk DB Connect for MySQL
 
 *   Make sure MySQL is running by this command:
-```
+```Ruby
 systemctl start mysql       [recommended method /etc/init.d/mysql start]
 ```
 Step 1: General Settings
@@ -718,8 +731,9 @@ Step 1: Create dbxquery
 Step 2: Process Data Further
 
 *   To demo data processing further, we can calculate popular languages in the world by the following search command:
-    | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local"
-    | top Language
+```Ruby
+| dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
+```
 
 *   Save As Report: World Popular Languages - MySQL
             Permissions: All Apps
@@ -779,12 +793,18 @@ Extra Step for Debugging
 
 Step 1: Populate the “summary” index
 
-*   Run Search: | dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" | table ID | collect
+*   Run Search:
+```Ruby
+| dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" | table ID | collect
+```
     Note: The collect command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
 
 Step 2: View the current fields under summary index
 
-*   Run Search: index=summary
+*   Run Search:
+```Ruby
+index=summary
+```
     Note: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included. ![](img/6.6.1.png)
 
 Step 3: Create Lookup
@@ -804,7 +824,8 @@ Step 3: Create Lookup
     Lookup Fields: Population (AS) City_Population
             CountryCode (AS) Country_Code
             Name (AS) City_Name
-    ![](img/6.6.2.png)
+
+   ![](img/6.6.2.png)
 
     Set Properties
     Name: MySQL_city_lookup
@@ -816,11 +837,14 @@ Step 3: Create Lookup
 
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database
 
-*   Run Search: index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
-           Time range picker: All time
+*   Run Search:
+```Ruby
+index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
+Time range picker: All time
+```
 
 *   Validate the enriched table:
-    ![](img/6.6.4.png)
+![](img/6.6.4.png)
 *   Save As Report: World City Population DB Lookup - MySQL
             Permissions: All Apps
 
@@ -843,38 +867,35 @@ Note: If you pre-started ZooKeeper and Kafka, you can skip right into Creating a
 Step 1: Start ZooKeeper Server
 
 *   Kafka uses Zookeeper so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.
-
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/zookeeper-server-start.sh config/zookeeper.properties</div>
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
+```
 
 Step 2: Start Kafka Server
 
 *   Open ANOTHER Terminal/Shell and SSH into container
-
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-server-start.sh config/server.properties</div>
+```Ruby
+/op/tkafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties
+```
 
 Step 3: Create a Topic
 
 *   Open ANOTHER Terminal/Shell and SSH into container
 
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka</div>
+```Ruby
+/opt/tkafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
+```
 
     <div>To view the topics that we have created, we can run the list topic command:</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --list --zookeeper localhost:2181</div>
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
+```
 
 Step 4: Send Some Messages
 
 *   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.
 *   Open ANOTHER Terminal/Shell and SSH into container
-
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
+```Ruby
     <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka</div>
 
     <div class="command">> This is splunkkafka message 1</div>
