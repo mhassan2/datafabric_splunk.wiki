@@ -104,7 +104,7 @@ docker exec -ti DF01 /bin/bash
 ### 2.2 How to Start / Stop Splunk
 
 *   Start Splunk
-```Java
+```Vim
 /opt/splunk/bin/splunk start    [recommended instead /etc/init.d/splunk stop]
 ```
 *   Stop Splunk
