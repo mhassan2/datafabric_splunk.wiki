@@ -908,27 +908,24 @@ Step 4: Send Some Messages
 *   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.
 *   Open ANOTHER Terminal/Shell and SSH into container
 ```Ruby
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka</div>
-
-    <div class="command">> This is splunkkafka message 1</div>
-
-    <div class="command">> This is splunkkafka message 2</div>
+/opt/tkafka_2.11-0.11.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
+```
+>> This is splunkkafka message 1
+>> This is splunkkafka message 2
 
 Step 5: Start a Consumer
 
 *   Kafka also has a command line consumer that will dump out messages to standard output.
 *   Open ANOTHER Terminal/Shell and SSH into container
+```Ruby
+kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
+```
 
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning</div>
-
-    <div class="command">This is splunkkafka message 1</div>
-
-    <div class="command">This is splunkkafka message 2</div>
+>This is splunkkafka message 1
+>This is splunkkafka message 2
 
 *   Note: If you have each of the above commands running in a different terminal then you should now be able to type messages into the producer terminal and see them appear in the consumer terminal. The final layout should be similar to:
-    ![7.2 Final Layout of Terminals](img/7.2.1.png)
+![7.2 Final Layout of Terminals](img/7.2.1.png)
 
 <a class="jump_target" name="7.3"></a>
 
@@ -938,10 +935,10 @@ Step 1: Download and Install Splunk Add-on for Kafka
 
 *   In this container, we have downloaded and installed this add-on, you can download the add-on from [here](https://splunkbase.splunk.com/app/2935/).
 *   To install it: Open another terminal on your host machine, change directory to the folder where you store your .tgz file, then run the following command:
-
-    <div class="command">$ scp splunk-add-on-for-kafka_110.tgz@localhost:/opt/splunk/etc/apps</div>
-
-    <div class="command">[root@localhost apps]# tar -xvzf splunk-add-on-for-kafka_110.tgz</div>
+```Ruby
+scp splunk-add-on-for-kafka_110.tgz@localhost:/opt/splunk/etc/apps
+tar -xvzf splunk-add-on-for-kafka_110.tgz
+```
 
 Step 2: Create a New Index
 
@@ -967,16 +964,15 @@ Step 3: Configure the Add-on
     Heavy Forwarder Username: admin
     Heavy Forwarder Password: splunk123
     Save
-    ![7.3 Forwarder Settings](img/7.3.2.png)
+![7.3 Forwarder Settings](img/7.3.2.png)
     Save
-    ![7.3 Overview of Splunk Add-on Kafka Settings](img/7.3.3.png)
+![7.3 Overview of Splunk Add-on Kafka Settings](img/7.3.3.png)
 *   You can also view these settings using CLI under the following path:
-
-    <div class="command">[root@localhost local]# cd /opt/splunk/etc/apps/Splunk_TA_kafka/local</div>
-
-    <div class="command">[root@localhost local]# vi kafka_credentials.conf</div>
-
-    <div class="command">[root@localhost local]# vi kafka_forwarder_credentials.conf</div>
+```Ruby
+cd /opt/splunk/etc/apps/Splunk_TA_kafka/local
+vi kafka_credentials.conf
+vi kafka_forwarder_credentials.conf
+```
 
 *   For more information regarding the configuration, please refer to:
     [http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs](http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs)
@@ -1016,71 +1012,72 @@ Step 1: Create Splunk HEC Data Input
     Default Index: kafkadata
 
     Review
-    ![HTTP Event Collector Token Settings](img/7.4.1.png)
+![HTTP Event Collector Token Settings](img/7.4.1.png)
     Submit
     Note down the Token Value (For example: 6F6A1A06-4C52-4208-BD50-9A32885518D6)
-    ![7.4 Token Value](img/7.4.2.png)
+![7.4 Token Value](img/7.4.2.png)
 
 Step 2: Create Topic and Start Producer/Consumer
 
 *   Start ZooKeeper Server
-
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/zookeeper-server-start.sh config/zookeeper.properties</div>
-
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
+```
 *   Start Kafka Server
-
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-server-start.sh config/server.properties</div>
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties
+```
 
 *   Create a Topic
-
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka_hec</div>
+```Ruby
+    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka_hec
+```
 
     <div>To view the topics that we have created, we can run the list topic command:</div>
 
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --list --zookeeper localhost:2181</div>
+```Ruby
+/opt/kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --list --zookeeper localhost:2181
+```
 
 *   Send Some Messages
-
-    <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-console-producer.sh --broker-list localhost:9092 --topic kafka_hec</div>
-
-    <div class="command">> This is kafka_hec message 1</div>
-
-    <div class="command">> This is kafka_hec message 2</div>
-
-    <div class="command">> This is kafka_hec message 3</div>
-
+```Ruby
+/opt/kafka_2.11-0.11.0.0]# bin/kafka-console-producer.sh --broker-list localhost:9092 --topic kafka_hec
+```
+```Ruby
+>> This is kafka_hec message 1
+>> This is kafka_hec message 2
+>> This is kafka_hec message 3
+```
 Step 3: Configure Kafka Connect
 
-*   <div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# mkdir splunk_kafka_connect</div>
+```Ruby
+cd /opt/kafka_2.11-0.11.0.0
+mkdir splunk_kafka_connect
+```
 
 *   Copy Splunk Kafka Connect into the container
 
-    <div class="command">scp -P 2122 kafka-connect-splunk.tar.gz root@127.0.0.1:/opt/kafka_2.11-1.0.0/splunk_kafka_connect</div>
+```Ruby
+scp -P 2122 kafka-connect-splunk.tar.gz root@127.0.0.1:/opt/kafka_2.11-1.0.0/splunk_kafka_connect
+```
 
 *   Untar the kafka-connect-splunk.tar.gz package and navigate to the kafka-connect-splunk directory
 
-    <div class="command">root@DF01:/opt/kafka_2.11-1.0.0/splunk_kafka_connect# tar xvzf kafka-connect-splunk.tar.gz</div>
+```Ruby
+/opt/kafka_2.11-1.0.0/splunk_kafka_connect# tar xvzf kafka-connect-splunk.tar.gz
+```
 
 *   Adjust values for bootstrap.servers and plugin.path inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation
 
 *   Start Kafka Connect
-
-    <div class="command">./bin/connect-distributed.sh config/connect-distributed-quickstart.properties</div>
-
+```Ruby
+./bin/connect-distributed.sh config/connect-distributed-quickstart.properties
+```
 *   Run the following command to create connector tasks. Adjust topics , tasks.max , indexes , sources , sourcetypes and hec settings to fit your deployment
 *   To POST a new settings based on our Splunk HEC token and port you can use this example:
-
-    <div class="command">curl localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{ "name": "kafka-connect-splunk", "config": { "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector", "tasks.max": "3", "topics": "kafka_hec", "splunk.sourcetypes": "access_combined", "splunk.hec.uri": "http://localhost:9088", "splunk.hec.token": "47191d09-af13-4de8-a086-c9dd34bdd7bb", "splunk.hec.raw": "false", "splunk.hec.ack.enabled": "false", "splunk.hec.ssl.validate.certs": "false", "splunk.hec.max.batch.size": "3", "splunk.hec.threads": "3", "splunk.hec.track.data": "false" } }'</div>
+```Ruby
+curl localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{ "name": "kafka-connect-splunk", "config": { "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector", "tasks.max": "3", "topics": "kafka_hec", "splunk.sourcetypes": "access_combined", "splunk.hec.uri": "http://localhost:9088", "splunk.hec.token": "47191d09-af13-4de8-a086-c9dd34bdd7bb", "splunk.hec.raw": "false", "splunk.hec.ack.enabled": "false", "splunk.hec.ssl.validate.certs": "false", "splunk.hec.max.batch.size": "3", "splunk.hec.threads": "3", "splunk.hec.track.data": "false" } }'
+```
 
 ![](img/7.4.3.0.png)
 
@@ -1093,7 +1090,10 @@ Note: For mass message input, please refer to the HA section of the documentatio
 
 Step 4: Validate Kafka HEC Input on Splunk
 
-*   Run Search: index = kafkadata sourcetype=access_combined
+*   Run Search:
+```Go
+index = kafkadata sourcetype=access_combined
+```
 ![](img/7.4.4.png)
 
 <a class="jump_target" name="8."></a>
@@ -1136,7 +1136,7 @@ Step 2: Index TCP Data
     Index: nifidata
 
     Review
-    ![TCP Data Input Review](img/8.2.1.png)
+![TCP Data Input Review](img/8.2.1.png)
     Done
 
 Step 3: Index HTTP Event Collector Data
@@ -1161,22 +1161,15 @@ Step 3: Index HTTP Event Collector Data
 ### 8.3 Start Nifi UI
 
 Step 1: Pre-configuration
-
-*   <div class="command">[root@localhost /]# cd /opt/nifi-1.4.0/bin/</div>
-
-    <div class="command">[root@localhost bin]# vi nifi-env.sh</div>
-
-    <div>change settings: <span class="command">export JAVA_HOME=/usr</span></div>
-
-*   <div class="command">[root@localhost nifi-1.4.0]# cd conf</div>
-
-    <div class="command">[root@localhost conf]# vi nifi.properties</div>
-
-    <div>change settings: <span class="command">nifi.web.http.port=9090</span></div>
-
+```Ruby
+vi /opt/nifi-1.4.0/bin/nifi-env.sh
+vi /opt/nifi-1.4.0/conf/nifi.properties
+change settings: nifi.web.http.port=9090
+```
     Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.
-*   <div class="command">[root@localhost nifi-1.4.0]# bin/nifi.sh run</div>
-
+```Ruby
+/opt/nifi-1.4.0/bin/nifi.sh     [recommended method /etc/init.d/nifi start]
+```
 Step 2: Browse to Nifi UI
 
 *   [http://localhost:9090/nifi/](http://localhost:9090/nifi/)
@@ -1289,32 +1282,31 @@ On Nifi UI
 Step 1: Start ZooKeeper/Kafka Server, Create Topic, Start Consumer on Terminal
 
 *   Start ZooKeeper Server
-
-<div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-<div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/zookeeper-server-start.sh config/zookeeper.properties</div>
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
+```
 
 *   Start Kafka Server
 
-<div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-<div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-server-start.sh config/server.properties</div>
-
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties
+```
 *   Create a Topic
 
-<div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-<div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunknifi</div>
-
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunknifi
+```
 <div>To view the topics that we have created, we can run the list topic command:</div>
 
-<div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --list --zookeeper localhost:2181</div>
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
+```
 
 *   Start a Consumer
 
-<div class="command">[root@localhost /]# cd /opt/kafka_2.11-0.11.0.0</div>
-
-<div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunknifi --from-beginning</div>
+```Ruby
+/opt/kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunknifi --from-beginning</div>
+```
 
 Step 2: Start (right click earch processor --> Start) the following processors:
     GetSplunk --> PublishKafka
