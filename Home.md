@@ -76,7 +76,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
     <div class="command">To prevent a service from staring set the var to "NO": -e NIFI="NO" -e KAFKA="NO" -e ZK="NO"</div>
 
 *   open a terminal and SSH into the container:
-```c
+```Ruby
 ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
