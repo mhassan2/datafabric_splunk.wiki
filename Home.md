@@ -292,19 +292,20 @@ Error Workaround If you encounter the following error Name Node is in Safe Mode:
 
 *   Please run the following command to turn off safe mode.
 *   open a terminal and SSH into the container:
-```
+```Ruby
 ssh -p2122 root@127.0.0.1
 password: (enter splunk123)
 ```
 
-```
-/opt/hadoop-2.9.0]# bin/hdfs dfsadmin -safemode leave
+```Ruby
+/opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
 ```
 *   Re-run the Splunk search
 
 Step 3: Validate Effective MapReduce Jobs (or debug other issues)
 
 *   Option 1: On Splunk Web, look for a green check mark in front of the total number of events under the search bar
+
 ![3.5 MapReduce Job Validation on Splunk Web](img/3.5.2.png)
 
 *   Option 2: On Splunk Web, Job (drop-down menu) Inspect Job search.log look for “job.name=SPLK_”
@@ -317,8 +318,8 @@ Step 3: Validate Effective MapReduce Jobs (or debug other issues)
 Step 1: Look under HDFS Working Directory to see what folders it contains
 
 *   Under hadoop_provider, the flag “HDFS Working Directory” is set to path value “/user/root/splunkmr” as Hadoop’s workspace, thus we can look under this newly created directory through the following command:
-```
-/op/thadoop-2.9.0]# bin/hdfs dfs -ls /user/root/splunkmr
+```Ruby
+/opt/thadoop-2.9.0/bin/hdfs dfs -ls /user/root/splunkmr
 ```
 ![3.6 HDFS Working Directory](img/3.6.1.png)
 
@@ -329,8 +330,10 @@ Step 1: Look under HDFS Working Directory to see what folders it contains
 <div>bundles = location of configurations (will be sent to data nodes)</div>
 
 Step 2: Look under Datanode
+```Ruby
+/opt/hadoop-2.9.0/bin/hdfs dfs -ls /tmp
+```
 
-*   [root@localhost hadoop-2.9.0]# bin/hdfs dfs -ls /tmp
 ![3.6 Datanode File Structure](img/3.6.2.png)
 
 <div>/tmp/splunk is the location of Splunkd on each datanode</div>
@@ -338,14 +341,14 @@ Step 2: Look under Datanode
 <div>Flag = vix.splunk.home.datanode</div>
 
 Error Workaround: if you encounter other types of Errors while running MapReduce jobs, please try the following steps IN ORDER for potential fix:
-
-*   [root@localhost hadoop-2.9.0]# sbin/stop-yarn.sh
-*   [root@localhost hadoop-2.9.0]# sbin/stop-dfs.sh
-*   [root@localhost hadoop-2.9.0]# sbin/start-dfs.sh
-*   [root@localhost hadoop-2.9.0]# sbin/start.yarn.sh
-
-Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+```Ruby
+/op/thadoop-2.9.0/sbin/stop-yarn.sh
+/opt/hadoop-2.9.0/sbin/stop-dfs.sh
+/opt/hadoop-2.9.0/sbin/start-dfs.sh
+/opt/hadoop-2.9.0/sbin/start.yarn.sh
 ```
+Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+```Ruby
 /opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
 /opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
 ```
@@ -366,13 +369,13 @@ This section will enable you to measure the performance improvement you gain wit
 Step 1: Create HDFS Structure with date structure and upload Avro files
 
 We first put two Avro files in HDFS under path: /user/root/data/avro after the following steps:
-```
+```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -mkdir /user/root/data/avro
 /opt/hadoop-2.9.0/bin/hdfs dfs -mkdir /user/root/data/avro/20170731
-/opt/hadoop-2.9.0/bin hdfs dfs -mkdir /user/root/data/avro/20170801
+/opt/hadoop-2.9.0/bin/hdfs dfs -mkdir /user/root/data/avro/20170801
 ```
 After the above steps, the final directory will be like this (run the following command):
-```
+```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls -R /user/root/data/avro
 ```
 ![4.2 HDFS File Directory](img/4.2.1.png)
@@ -410,9 +413,11 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 
 Step 3: Validate Performance Improvement
 
-*   Run Search: index=avrodata | top limit=20 ip
-           Time range picker: All time
-
+*   Run Search:
+```Go
+index=avrodata | top limit=20 ip
+Time range picker: All time
+```
     <div>Job --> Inspect Job --> Note down runtime</div>
 
     <div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
