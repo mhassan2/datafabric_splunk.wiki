@@ -108,7 +108,9 @@ Step 2: Pull docker image for Splunk Data Fabric Integration.
 *   Start Splunk
 Option 1:
 
-<div class="command">[root@localhost ~]# /opt/splunk/bin/splunk start</div>
+```
+/opt/splunk/bin/splunk start
+```
 
 Option 2:
 
@@ -149,8 +151,6 @@ This section will enable you to configure Splunk Analytics for Hadoop with Yarn.
 Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
-
-    <div class="command">[root@localhost bin]# cd /opt/hadoop-2.9.0</div>
 
     <div class="command">[root@DF01~#:/opt/hadoop-2.9.0/sbin/start-dfs.sh</div>
 
