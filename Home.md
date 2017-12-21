@@ -78,15 +78,14 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 *   open a terminal and SSH into the container:
 ```c
 ssh -p 2122 root@localhost
+password: (enter splunk123)
 ```
-
-<div class="command">password: (enter splunk123)</div>
 
 *   Note you can also login into the container using:
-```
+```Go
 docker exec -ti DF01 /bin/bash
 ```
-*   Common docker commands:
+*   Ddocker commands reference:
 
     <div class="command">stop container: docker stop DF01</div>
 
