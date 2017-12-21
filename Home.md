@@ -98,15 +98,15 @@ docker exec -ti DF01 /bin/bash
 
 *   Start Splunk
 ```vim
-/etc/init.d/splunk start    [works but not recommended /opt/splunk/bin/splunk start]
+/etc/init.d/splunk start    [works but not recommended:  /opt/splunk/bin/splunk start]
 ```
 *   Stop Splunk
 ``` vim
-/etc/init.d/splunk stop     [works but not recommended /opt/splunk/bin/splunk start]
+/etc/init.d/splunk stop     [works but not recommended:  /opt/splunk/bin/splunk start]
 ```
 *   Check Splunk Status
 ```vim
-/etc/init/d/splunk status    [works but not recommended /opt/splunk/bin/splunk status]
+/etc/init/d/splunk status    [works but not recommended:  /opt/splunk/bin/splunk status]
 ```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
@@ -134,11 +134,11 @@ Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
 ```ruby
-/etc/init.d/hadoop start    [works but not recommended /opt/hadoop-2.9.0/sbin/start-dfs.sh]
+/etc/init.d/hadoop start    [works but not recommended:  /opt/hadoop-2.9.0/sbin/start-dfs.sh]
 ```
 *   Stop NameNode daemon and DataNode daemon
 ```ruby
-/etc/init.d/hadoop stop    [works but not recommended /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
+/etc/init.d/hadoop stop    [works but not recommended:  /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
 ```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
 
@@ -146,11 +146,11 @@ YARN
 
 *   Start ResourceManager daemon and NodeManager daemon
 ```ruby
-/etc/init.d/yarn start  [works but not recommended /opt/hadoop-2.9.0/sbin/start-yarn.sh]
+/etc/init.d/yarn start  [works but not recommended:  /opt/hadoop-2.9.0/sbin/start-yarn.sh]
 ```
 *   Stop ResourceManager daemon and NodeManager daemon
 ```ruby
-/etc/init.d/yarn stop  [works but not recommended /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
+/etc/init.d/yarn stop  [works but not recommended:  /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
 ```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
 
@@ -378,20 +378,20 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 
 <div>Provider: hadoop_provider</div>
 
-*   Path
-
+*   Path:
     <div>Path to data in HDFS: /user/root/data/avro</div>
     <div>Recursively process the directory: checked</div>
     <div>Whitelist: \.avro$</div>
     <div>Customized timestamp format: checked</div>
 
-*   Time
+*   Time:
     <div>Time capturing regex: .*?/avro/(\d+)/.*</div>
     <div>Time Format: yyyyMMdd</div>
     <div>Time Adjustment: 0 second(s)</div>
     <div>Time Range: 1 day(s)</div>
 
 *   Click Save
+<br>
 ![New Virtual Index Settings](img/4.2.2.png)
 
 Step 3: Validate Performance Improvement
@@ -867,7 +867,7 @@ Step 1: Start ZooKeeper Server
 *   Kafka uses Zookeeper so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.
 ```Ruby
 /etc/init.d/zookeeper start
-[works but not recommended /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[works but not recommended:  /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 
 Step 2: Start Kafka Server
@@ -875,7 +875,7 @@ Step 2: Start Kafka Server
 *   Open ANOTHER Terminal/Shell and SSH into container
 ```Ruby
 /etc/init.d/kafka start
-[works but not recommended /op/tkafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
+[works but not recommended:  /op/tkafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 Step 3: Create a Topic
@@ -1010,12 +1010,12 @@ Step 2: Create Topic and Start Producer/Consumer
 *   Start ZooKeeper Server
 ```Ruby
 /etc/init.d/zookeeper start
-[works but not recommended /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[works but not recommended:  /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 *   Start Kafka Server
 ```Ruby
 /etc/init.d/kafka start
-[works but not recommended /opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
+[works but not recommended:  /opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 *   Create a Topic
@@ -1304,7 +1304,7 @@ Step 3: View the data output on Kafka Consumer (Terminal on the bottom right bel
 
 ![8.7 Final Layout of Terminals](img/8.7.1.png)
 
-*   Note: The consumer should keep running until we kill it explicitly using “Control + C”. It is highly recommendeded to stop it shortly after to examine the data.
+*   Note: The consumer should keep running until we kill it explicitly using “Control-C”. It is highly recommendeded to stop it shortly after to examine the data.
 
 <a class="jump_target" name="9."></a>
 
