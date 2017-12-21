@@ -248,8 +248,7 @@ Step 2: Configure Splunk Provider for Hadoop
 *   Start Splunk (refer to Section 2.2) --> Browse to Splunk Web ([http://localhost:8000/](http://localhost:8000/)) --> Settings --> Virtual indexes --> Providers --> New Provider
 *   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.
 
-![3.4 Splunk Provider for Hadoop Settings]
-![3.4.1.png](wiki/img/3.4.1.png)
+![3.4 Splunk Provider for Hadoop Settings](img/3.4.1.png)
 
 Note: For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
 
