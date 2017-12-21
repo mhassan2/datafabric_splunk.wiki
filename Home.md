@@ -418,7 +418,7 @@ Step 3: Validate Performance Improvement
 index=avrodata | top limit=20 ip
 Time range picker: All time
 ```
-    <div>Job --> Inspect Job --> Note down runtime</div>
+   <div>Job --> Inspect Job --> Note down runtime</div>
 
     <div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
 
@@ -479,8 +479,9 @@ Step 4: Re-inspection
 ![4.4 Report Acceleration Summaries](img/4.4.2.png)
 
 *   Navigate to the HDFS Path “/user/root/splunkmr/cache” to examine the file Splunk created and is storing under this directory using command:
-
-<div class="command">[root@localhost hadoop-2.9.0]# bin/hdfs dfs -ls /user/root/splunkmr/cache</div>
+```Ruby
+/opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/splunkmr/cache
+```
 
 ![4.4 Report Acceleration HDFS Path](img/4.4.3.png)
 
@@ -575,7 +576,7 @@ Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Wa
 ```
 
 Note: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search “= | archivebuckets”. The “| archivebuckets forcerun=1” command will manually trigger bucket copying from the indexer to HDFS, similar to the following command:
-```
+```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put bucket /user/root/archive
 ```
 *   Wait until you see the Green Checkmark under the search bar. It might take a few minutes.
