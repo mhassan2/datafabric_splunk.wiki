@@ -489,10 +489,14 @@ This section will enable you to archive indexed data from Splunk to HDFS to meet
 ### 5.2 How to Load and Index Data into Splunk
 
 Step 1: Copy the Data (accesscombined.json) into the container
+```Ruby
+scp accesscombined.json root@localhost:/tmp<br>
+or<br>
+docker cp accesscombined.json DF01:/tmp
+```
 
 *   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
 
-<div class="command">$ scp accesscombined.json root@localhost:/opt</div>
 
 Step 2: Create a New Splunk Index
 
@@ -505,7 +509,7 @@ Step 3: Index the Raw Data
 *   Settings --> Data Inputs --> Files & directories --> New --> Change the following settings:
 
     Select Source
-    File or Directory: /opt/accesscombined.json
+    File or Directory: /tmp/accesscombined.json
     Switch to: Index Once
 
     Input Settings Index: splunkaccesscombine
