@@ -217,11 +217,11 @@ Output: /usr/bin/java
 
 *   Hadoop Home
 
-    <div>Output: /opt/hadoop-2.9.0</div>
+<div>Output: /opt/hadoop-2.9.0</div>
 
 *   Hadoop Version
 
-    <div>Output: Hadoop 2.9.0 (Yarn)</div>
+<div>Output: Hadoop 2.9.0 (Yarn)</div>
 
 *   NameNode Port Value (File System)
 
@@ -246,11 +246,14 @@ Output: /usr/bin/java
 Step 2: Configure Splunk Provider for Hadoop
 
 *   Start Splunk (refer to Section 2.2) --> Browse to Splunk Web ([http://localhost:8000/](http://localhost:8000/)) --> Settings --> Virtual indexes --> Providers --> New Provider
-*   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace. ![3.4 Splunk Provider for Hadoop Settings](img/3.4.1.png)
+*   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.
+![3.4 Splunk Provider for Hadoop Settings]
+(img/3.4.1.png)
 
     Note: For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
 
-    ![3.4 Splunk Provider for Hadoop Settings](img/3.4.2.png)
+![3.4 Splunk Provider for Hadoop Settings]
+(img/3.4.2.png)
 *   Then save.
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop
