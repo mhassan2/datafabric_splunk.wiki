@@ -2,9 +2,9 @@
 ## Table of Contents
 
 ###   [1\. Introduction](#1.)
-[1.1 Prerequisites](#1.1)
-[1.2 Outline](#1.2)
-[1.3 Note](#1.3)
+[1.1 Prerequisites](#1.1)<br>
+[1.2 Outline](#1.2)<br>
+[1.3 Note](#1.3)<br>
 
 ###   [2\. Pre-Configuration Setup](#2.)
 [2.1 SSH into VM](#2.1)<br>
