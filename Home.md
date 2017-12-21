@@ -397,24 +397,23 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 
 Step 3: Validate Performance Improvement
 
-*   Run Search:
+Run Search:
 ```Go
 index=avrodata | top limit=20 ip
 Time range picker: All time
 ```
-   <div>Job --> Inspect Job --> Note down runtime</div>
+<div>Job --> Inspect Job --> Note down runtime</div>
+<div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
 
-    <div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
-
-*   Run Search:
+Run Search:
 ```Ruby
 index=avrodata | top limit=20 ip
 Time range picker: Since 8/1/17
 ```
 
-    <div>Job --> Inspect Job --> Note down runtime</div>
-    <div>This search has completed and has returned 20 results by scanning 4,319 events in xx seconds</div>
-    Note: The second search should run faster and scan fewer events from HDFS.
+<div>Job --> Inspect Job --> Note down runtime</div>
+<div>This search has completed and has returned 20 results by scanning 4,319 events in xx seconds</div>
+Note: The second search should run faster and scan fewer events from HDFS.
 
 <a class="jump_target" name="4.3"></a>
 
@@ -422,7 +421,7 @@ Time range picker: Since 8/1/17
 
 Step 1: Run and Inspect a Search
 
-*   Run Search:
+Run Search:
 ```Go
 index=orders | stats avg(items{}.price) by items{}.category
 Time range picker: All time
@@ -584,7 +583,7 @@ Step 4: Examine the Archived Data
 
 Step 5: Verify the Archived Data are Searchable
 
-*   Run search:
+Run search:
 ```Go
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 Time range picker: All time
@@ -768,7 +767,7 @@ Step 2: Configure DB Inputs
 
 Step 3: Validate DB Inputs
 
-*   Run Search:
+Run Search:
 ```Gp
 index=mysqldata
 ```
@@ -789,7 +788,7 @@ Extra Step for Debugging
 
 Step 1: Populate the “summary” index
 
-*   Run Search:
+Run Search:
 ```Ruby
 | dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" | table ID | collect
 ```
@@ -798,7 +797,7 @@ Note: The collect command adds the results of a search to a summary index that y
 
 Step 2: View the current fields under summary index
 
-*   Run Search:
+Run Search:
 ```Go
 index=summary
 ```
@@ -836,7 +835,7 @@ You can see the generated dbxlookup command under Summary now
 
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database
 
-*   Run Search:
+Run Search:
 ``` Go
 index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
 Time range picker: All time
@@ -968,7 +967,7 @@ vi kafka_forwarder_credentials.conf
 
 Step 4: Search Kafka Data on Splunk
 
-*   On Splunk Web, run search:
+Run search:
 ```Go
 index=kafkadata sourcetype="kafka:topicEvent"
 ```
@@ -1080,7 +1079,7 @@ Note: For mass message input, please refer to the HA section of the documentatio
 
 Step 4: Validate Kafka HEC Input on Splunk
 
-*   Run Search:
+Run Search:
 ```Go
 index = kafkadata sourcetype=access_combined
 ```
@@ -1223,21 +1222,21 @@ Note:
 
 Step 2: Validate input on Splunk
 
-*   Run Search:
+Run Search:
 ```Go
 index=nifidata
 ```
     This is an overview of all data from Nifi. We can notice there are 2 sources.
 ![8.5 Overview of All Data from Nifi](img/8.5.2.png)
 
-*   Run Search:
+Run Search:
 ```Go
 index=nifidata status=2*
 ```
     We can notice there is only 1 source now. All the events with status code 2xx come from source = tcp:9997
 ![8.5 Nifi Data with Status Code 2xx](img/8.5.3.png)
 
-*   Run Search:
+Run Search:
 ```Go
 index=nifidata NOT status=2*
 ```
@@ -1246,7 +1245,7 @@ index=nifidata NOT status=2*
 
 Step 3: Create a Splunk Report
 
-*   Run Search:
+Run Search:
 ```Go
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 Visualization: Bar Chart
