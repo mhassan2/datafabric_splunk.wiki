@@ -281,7 +281,7 @@ index=orders| top limit=10 "customer.city"
 Visualization: Pie Chart
 ```
 Save As Report:
-```Go
+```Ruby
 Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
 ```
