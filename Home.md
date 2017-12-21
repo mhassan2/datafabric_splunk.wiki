@@ -807,7 +807,8 @@ Step 1: Populate the “summary” index
 ```Ruby
 | dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" | table ID | collect
 ```
-    Note: The collect command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
+
+Note: The collect command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
 
 Step 2: View the current fields under summary index
 
@@ -815,7 +816,7 @@ Step 2: View the current fields under summary index
 ```Go
 index=summary
 ```
-    Note: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included. ![](img/6.6.1.png)
+Note: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included. ![](img/6.6.1.png)
 
 Step 3: Create Lookup
 
@@ -832,8 +833,8 @@ Step 3: Create Lookup
     Field Mapping
     Search Fields Mapping: ID (Match) ID
     Lookup Fields: Population (AS) City_Population
-            CountryCode (AS) Country_Code
-            Name (AS) City_Name
+    CountryCode (AS) Country_Code
+    Name (AS) City_Name
 
    ![](img/6.6.2.png)
 
