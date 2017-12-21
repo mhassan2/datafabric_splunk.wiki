@@ -337,10 +337,10 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 /etc/init.d/yarn start
 /etc/init.d/hadoop start
 ```
-&#x1F534; Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+&#x1F534; Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. To stop ALL services in the container at the same time
 
 ```Ruby
-supervisorctl stop all [stop all services in the container]
+supervisorctl stop all
 ```
 <a class="jump_target" name="4."></a>
 
