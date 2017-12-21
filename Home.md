@@ -62,8 +62,9 @@ Step 1: Download and Install [Docker](https://store.docker.com/) on your host op
 Step 2: Pull docker image for Splunk Data Fabric Integration.
 
 *   Open a terminal on your host machine, To download the image and run the container type the below command (~5 minutes for the first pull):
-
-<div class="command">docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000 -p 8088:8088 -p 9090:9090 -p 50070:50070 -p 8042:8042 -p 19888:19888 -e NIFI="NO" -e KAFKA="NO" -e ZK="NO" splunknbox/splunk_datafabric</div>
+```
+docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000 -p 8088:8088 -p 9090:9090 -p 50070:50070 -p 8042:8042 -p 19888:19888 -e NIFI="NO" -e KAFKA="NO" -e ZK="NO" splunknbox/splunk_datafabric
+```
 
 *   That process takes around 5 minutes (100MB intenet connection) and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
 *   Explanation of the docker run command:
