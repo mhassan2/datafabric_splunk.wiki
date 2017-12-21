@@ -490,8 +490,8 @@ This section will enable you to archive indexed data from Splunk to HDFS to meet
 
 Step 1: Copy the Data (accesscombined.json) into the container
 ```Ruby
-scp accesscombined.json root@localhost:/tmp<br>
-or<br>
+scp accesscombined.json root@localhost:/tmp
+OR
 docker cp accesscombined.json DF01:/tmp
 ```
 
