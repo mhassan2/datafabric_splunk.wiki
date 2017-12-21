@@ -3,14 +3,14 @@
 
 ###   [1\. Introduction](#1.)
 
-1.  [1.1 Prerequisites](#1.1)
-2.  [1.2 Outline](#1.2)
-3.  [1.3 Note](#1.3)
+[1.1 Prerequisites](#1.1)
+[1.2 Outline](#1.2)
+[1.3 Note](#1.3)
 
 ###   [2\. Pre-Configuration Setup](#2.)
 
-1.  [2.1 SSH into VM](#2.1)
-2.  [2.2 How to Start / Stop Splunk](#2.2)
+[2.1 SSH into VM](#2.1)
+[2.2 How to Start / Stop Splunk](#2.2)
 
 ###   [3\. How to Process Data from Hadoop on Splunk](#3.)
 
