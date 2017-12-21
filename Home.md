@@ -605,8 +605,8 @@ This section will enable you to Query MySQL database using Splunk DB Connect. We
 *   Note: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
 *   You can view the settings using CLI under the following path:
 ```
-cd /opt/splunk/etc/apps/splunk_app_db_connect/local
-cd /opt/splunk/etc/apps/splunk_app_db_connect/drivers
+ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
+ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 ```
 *   For instructions of deploying and using Splunk DB Connect, please refer to the following link:
     [http://docs.splunk.com/Documentation/DBX/3.1.0/DeployDBX/Checklist](http://docs.splunk.com/Documentation/DBX/3.1.0/DeployDBX/Checklist)
@@ -640,11 +640,13 @@ mysql> exit;
 *   Note:
 
 <div>To stop MySQL server, run</div>
+
 ```
-systemctl stop mysql
+systemctl stop mysql    [recommend method /etc/init.d/mysql stop]
 ```
 
 <div>To check the status of MySQL server, run</div>
+
 ```
 systemctl status mysql      [recommend method /etc/init.d/mysql status]
 ```
