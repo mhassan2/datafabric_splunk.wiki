@@ -524,6 +524,8 @@ index=splunkaccesscombine, time range picker “All time”
 Run search:
 ```Go
 index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
+```
+```Ruby
 Select Visualization: Column Chart
 Save As Report: Top 5 Status Type - Splunk
 Permissions: All Apps
