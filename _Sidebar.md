@@ -7,7 +7,7 @@
 [1.3 Note](#1.3)<br>
 
 ###   [2\. Pre-Configuration Setup](#2.)
-[2.1 SSH into VM](#2.1)<br>
+[2.1 SSH into container](#2.1)<br>
 [2.2 How to Start / Stop Splunk](#2.2)<br>
 
 ###   [3\. How to Process Data from Hadoop on Splunk](#3.)
