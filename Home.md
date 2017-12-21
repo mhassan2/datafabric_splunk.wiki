@@ -106,25 +106,17 @@ Step 2: Pull docker image for Splunk Data Fabric Integration.
 ### 2.2 How to Start / Stop Splunk
 
 *   Start Splunk
-Option 1:
-
 ```
 /opt/splunk/bin/splunk start
 ```
-
-Option 2:
-
-<div class="command">[root@localhost bin]# cd /opt/splunk/bin</div>
-
-<div class="command">[root@localhost bin]# ./splunk start</div>
-
+*   Start Splunk
+```
+/opt/splunk/bin/splunk start
+```
 *   Check Splunk Status
-
-<div class="command">[root@localhost bin]# ./splunk status</div>
-
-*   Stop Splunk
-
-<div class="command">[root@localhost bin]# ./splunk stop</div>
+```
+/opt/splunk/bin/splunk start
+```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
 
@@ -151,25 +143,25 @@ This section will enable you to configure Splunk Analytics for Hadoop with Yarn.
 Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
-
-    <div class="command">[root@DF01~#:/opt/hadoop-2.9.0/sbin/start-dfs.sh</div>
-
+```
+    /opt/hadoop-2.9.0/sbin/start-dfs.sh
+```
 *   Stop NameNode daemon and DataNode daemon
-
-    <div class="command">[root@DF01~#: /opt/hadoop-2.9.0/sbin/stop-dfs.sh</div>
-
+```
+   /opt/hadoop-2.9.0/sbin/stop-dfs.sh
+```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
 
 YARN
 
 *   Start ResourceManager daemon and NodeManager daemon
-
-    <div class="command">[root@localhost hadoop-2.9.0]# sbin/start-yarn.sh</div>
-
+```
+   /opt/hadoop-2.9.0/sbin/start-yarn.sh
+```
 *   Stop ResourceManager daemon and NodeManager daemon
-
-    <div class="command">[root@localhost hadoop-2.9.0]# sbin/stop-yarn.sh</div>
-
+```
+   /opt/hadoop-2.9.0/sbin/stop-yarn.sh
+```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
 
 <a class="jump_target" name="3.3"></a>
@@ -181,22 +173,22 @@ Note: As mention in Section 1.3, the data in this tutorial have been loaded in H
 Step 1: Copy the Data (Hunkdata.json.gz) into the container
 
 *   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
-
-    <div class="command">$ scp Hunkdata.json.gz root@localhost:/opt</div>
-
+```
+   scp Hunkdata.json.gz root@localhost:/opt
+```
 Step 2: Put the data set into HDFS using the -put command:
-
-*   [root@localhost hadoop-2.9.0]# bin/hdfs dfs -put /opt/Hunkdata.json.gz /user/root/data
-
+```
+    /opt/hadoop-2.9.0/bin/hdfs dfs -put /opt/Hunkdata.json.gz /user/root/data
+```
 Note: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
 [https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)
 
 Step 3: Confirm the data in the file system
 
 *   Option 1 -Use Terminal
-
-    <div class="command">[root@localhost hadoop-2.9.0]# bin/hdfs dfs -ls /user/root/data</div>
-
+```
+   /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/data
+```
     ![3.3 Hadoop File Structure](img/3.3.1.png)
 *   Option 2 -Use NameNode Web Interface
 
