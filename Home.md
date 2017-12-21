@@ -108,7 +108,7 @@ docker exec -ti DF01 /bin/bash
 /opt/splunk/bin/splunk start    [recommended instead /etc/init.d/splunk stop]
 ```
 *   Stop Splunk
-```Ruby
+```ASP
 /opt/splunk/bin/splunk start    [recommended method /etc/init.d/splunk start]
 ```
 *   Check Splunk Status
