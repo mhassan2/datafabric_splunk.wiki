@@ -261,7 +261,7 @@ Step 3: Configure Splunk Virtual Index (vidx) for Hadoop
 *   Create a new Virtual Index called “orders”. Point the new Virtual Index to our sample data file (Hunkdata.json.gz) which is under “/user/root/data”.
 
 ![3.4 Splunk Virtual Index for Hadoop]
-![3.4.3.png](wiki/img/3.4.3.png)
+![3.4.3.png](img/3.4.3.png)
 
 <a class="jump_target" name="3.5"></a>
 
