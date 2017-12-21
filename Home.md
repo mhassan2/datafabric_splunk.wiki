@@ -198,13 +198,13 @@ Extra Step:
 
 *   If you encounter errors like “Cannot delete xxx (file) Name node is in safe mode.” when trying to remove directory or file, please run the following command to turn off safe mode.
 *   open a terminal and SSH into the container:
-
-<div class="command">$ ssh root@127.0.0.1 -p 2122</div>
-
+```
+ssh -p 2122 root@127.0.0.1
+```
 <div class="command">password: (enter splunk123)</div>
-
-<div class="command">[root@localhost hadoop-2.9.0]# bin/hdfs dfsadmin -safemode leave</div>
-
+```
+/opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
+```
 <a class="jump_target" name="3.4"></a>
 
 ### 3.4 How to Configure Splunk Analytics for Hadoop
@@ -212,9 +212,9 @@ Extra Step:
 Step 1: Collect the setting output of the following variables
 
 *   Java Home
-
-    <div class="command">[root@localhost]# which java</div>
-
+```
+   which java
+```
     <div>Output: /usr/bin/java</div>
 
 *   Hadoop Home
@@ -255,7 +255,7 @@ Step 2: Configure Splunk Provider for Hadoop
     ![3.4 Splunk Provider for Hadoop Settings](img/3.4.2.png)
 *   Then save.
 
-Step 3: Configure Splunk Virtual Index for Hadoop
+Step 3: Configure Splunk Virtual Index (vidx) for Hadoop
 
 *   Start Splunk (refer to Section 2.2) --> Browse to Splunk Web ([http://localhost:8000/](http://localhost:8000/)) --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index
 *   Create a new Virtual Index called “orders”. Point the new Virtual Index to our sample data file (Hunkdata.json.gz) which is under “/user/root/data”.
@@ -295,13 +295,14 @@ Error Workaround If you encounter the following error Name Node is in Safe Mode:
 
 *   Please run the following command to turn off safe mode.
 *   open a terminal and SSH into the container:
-
-<div class="command">$ ssh root@127.0.0.1 -p 2122</div>
+```
+ssh -p2122 root@127.0.0.1
+```
 
 <div class="command">password: (enter splunk123)</div>
-
-<div class="command">[root@localhost hadoop-2.9.0]# bin/hdfs dfsadmin -safemode leave</div>
-
+```
+/opt/hadoop-2.9.0]# bin/hdfs dfsadmin -safemode leave
+```
 *   Re-run the Splunk search
 
 Step 3: Validate Effective MapReduce Jobs (or debug other issues)
