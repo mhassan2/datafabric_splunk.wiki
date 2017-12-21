@@ -282,8 +282,8 @@ Visualization: Pie Chart
 ```
 Save As Report:
 ```Go
-Title: Top 10 Customer City - Hadoop
-Permissions: All Apps
+Title: "Top 10 Customer City - Hadoop"
+Permissions: "All Apps"
 ```
 
 Error Workaround If you encounter the following error Name Node is in Safe Mode:
