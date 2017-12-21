@@ -391,7 +391,8 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
     <div>Time Range: 1 day(s)</div>
 
 *   Click Save
-<br>
+
+
 ![New Virtual Index Settings](img/4.2.2.png)
 
 Step 3: Validate Performance Improvement
