@@ -182,8 +182,8 @@ Step 3: Confirm the data in the file system
 ![3.3 Hadoop File Structure](img/3.3.1.png)
 *   Option 2 -Use NameNode Web Interface
 
-![http://localhost:50070/](http://localhost:50070/)
---> Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz
+[http://localhost:50070/](http://localhost:50070/)
+Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz
 
 Extra Step:
 
