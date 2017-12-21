@@ -816,40 +816,41 @@ Step 2: View the current fields under summary index
 ```Go
 index=summary
 ```
+
 Note: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included. ![](img/6.6.1.png)
 
 Step 3: Create Lookup
 
 *   Splunk Web --> Splunk DB Connect --> Data Lab --> Lookups --> New Lookup
 
-    Set Reference Search
-    Index=summary
+ Set Reference Search
+Index=summary
 
-    Set Lookup SQL
-    Connection: mysql_local
-    Catalog: world
-    Table: city
+Set Lookup SQL
+Connection: mysql_local
+Catalog: world
+Table: city
 
-    Field Mapping
-    Search Fields Mapping: ID (Match) ID
-    Lookup Fields: Population (AS) City_Population
-    CountryCode (AS) Country_Code
-    Name (AS) City_Name
+Field Mapping
+Search Fields Mapping: ID (Match) ID
+Lookup Fields: Population (AS) City_Population
+CountryCode (AS) Country_Code
+Name (AS) City_Name
 
-   ![](img/6.6.2.png)
+ ![](img/6.6.2.png)
 
-    Set Properties
-    Name: MySQL_city_lookup
-    Application: Search & Reporting
+Set Properties
+Name: MySQL_city_lookup
+Application: Search & Reporting
 
-    Finish/Complete
-    You can see the generated dbxlookup command under Summary now
-    ![](img/6.6.3.png)
+Finish/Complete
+You can see the generated dbxlookup command under Summary now
+![](img/6.6.3.png)
 
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database
 
 *   Run Search:
-```Go
+``` Go
 index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
 Time range picker: All time
 ```
