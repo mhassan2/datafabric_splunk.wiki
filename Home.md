@@ -1,6 +1,6 @@
-[[logo.png]]
 <div class="main">
 
+[[logo.png]]
 # Splunk Data Fabric Integration Sandbox Tutorial
 
 
