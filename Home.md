@@ -842,9 +842,9 @@ Name (AS) City_Name
 Set Properties
 Name: MySQL_city_lookup
 Application: Search & Reporting
-
 Finish/Complete
 You can see the generated dbxlookup command under Summary now
+
 ![](img/6.6.3.png)
 
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database
