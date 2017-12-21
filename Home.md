@@ -164,11 +164,11 @@ Step 1: Copy the Data (Hunkdata.json.gz) into the container
 
 *   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
 ```ruby
-scp Hunkdata.json.gz root@localhost:/opt
+scp Hunkdata.json.gz root@localhost:/tmp
 ```
 Step 2: Put the data set into HDFS using the -put command:
 ```ruby
-/opt/hadoop-2.9.0/bin/hdfs dfs -put /opt/Hunkdata.json.gz /user/root/data
+/opt/hadoop-2.9.0/bin/hdfs dfs -put /tmp/Hunkdata.json.gz /user/root/data
 ```
 Note: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
 [https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)
@@ -182,7 +182,8 @@ Step 3: Confirm the data in the file system
 ![3.3 Hadoop File Structure](img/3.3.1.png)
 *   Option 2 -Use NameNode Web Interface
 
-<div>[http://localhost:50070/](http://localhost:50070/) --> Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz</div>
+<div>[http://localhost:50070/](http://localhost:50070/)
+--> Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz</div>
 
 Extra Step:
 
