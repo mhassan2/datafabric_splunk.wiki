@@ -51,7 +51,7 @@ All the sample data have been loaded into the container in this tutorial accordi
 ### 2.1 SSH into container
 
 Step 1: Download and Install on your host operating system
-    Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+    Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
     OSX: https://docs.docker.com/docker-for-mac/install/
 *   Click on the Docker icon (OSX)
 *   Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:<br>
@@ -98,15 +98,15 @@ docker exec -ti DF01 /bin/bash
 
 *   Start Splunk
 ```vim
-/opt/splunk/bin/splunk start    [recommended instead /etc/init.d/splunk stop]
+/etc/init.d/splunk start    [works but not recommended /opt/splunk/bin/splunk start]
 ```
 *   Stop Splunk
 ``` vim
-/opt/splunk/bin/splunk start    [recommended method /etc/init.d/splunk start]
+/etc/init.d/splunk stop     [works but not recommended /opt/splunk/bin/splunk start]
 ```
 *   Check Splunk Status
 ```vim
-/opt/splunk/bin/splunk start    [recommended method /etc/init.d/splunk status]
+/etc/init/d/splunk status    [works but not recommended /opt/splunk/bin/splunk status]
 ```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
@@ -134,11 +134,11 @@ Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
 ```ruby
-/opt/hadoop-2.9.0/sbin/start-dfs.sh     [recommended method /etc/init.d/hadoop start]
+/etc/init.d/hadoop start    [works but not recommended /opt/hadoop-2.9.0/sbin/start-dfs.sh]
 ```
 *   Stop NameNode daemon and DataNode daemon
 ```ruby
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
+/etc/init.d/hadoop stop    [works but not recommended /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
 ```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
 
@@ -146,11 +146,11 @@ YARN
 
 *   Start ResourceManager daemon and NodeManager daemon
 ```ruby
-/opt/hadoop-2.9.0/sbin/start-yarn.sh    [recommended method /etc/init.d/yarn start]
+/etc/init.d/yarn start  [works but not recommended /opt/hadoop-2.9.0/sbin/start-yarn.sh]
 ```
 *   Stop ResourceManager daemon and NodeManager daemon
 ```ruby
-/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
+/etc/init.d/yarn stop  [works but not recommended /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
 ```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
 
@@ -164,11 +164,11 @@ Step 1: Copy the Data (Hunkdata.json.gz) into the container
 
 *   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
 ```ruby
-   scp Hunkdata.json.gz root@localhost:/opt
+scp Hunkdata.json.gz root@localhost:/opt
 ```
 Step 2: Put the data set into HDFS using the -put command:
 ```ruby
-    /opt/hadoop-2.9.0/bin/hdfs dfs -put /opt/Hunkdata.json.gz /user/root/data
+/opt/hadoop-2.9.0/bin/hdfs dfs -put /opt/Hunkdata.json.gz /user/root/data
 ```
 Note: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
 [https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)
@@ -203,7 +203,7 @@ Step 1: Collect the setting output of the following variables
 
 *   Java Home
 ```ruby
-   which java
+which java
 ```
 Output: /usr/bin/java
 
@@ -332,16 +332,16 @@ Step 2: Look under Datanode
 
 Error Workaround: if you encounter other types of Errors while running MapReduce jobs, please try the following steps IN ORDER for potential fix:
 ```Ruby
-/op/thadoop-2.9.0/sbin/stop-yarn.sh
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh
-/opt/hadoop-2.9.0/sbin/start-dfs.sh
-/opt/hadoop-2.9.0/sbin/start.yarn.sh
+/etc/init.d/yarn stop
+/etc/init.d/hadoop stop
+/etc/init.d/yarn start
+/etc/init.d/hadoop start
 ```
 &#x1F534; Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 
 ```Ruby
-/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
+/etc/init.d/yarn stop
+/etc/init.d/hadoop stop
 ```
 <a class="jump_target" name="4."></a>
 
@@ -382,24 +382,17 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 *   Path
 
     <div>Path to data in HDFS: /user/root/data/avro</div>
-
     <div>Recursively process the directory: checked</div>
-
     <div>Whitelist: \.avro$</div>
-
     <div>Customized timestamp format: checked</div>
 
 *   Time
-
     <div>Time capturing regex: .*?/avro/(\d+)/.*</div>
-
     <div>Time Format: yyyyMMdd</div>
-
     <div>Time Adjustment: 0 second(s)</div>
-
     <div>Time Range: 1 day(s)</div>
 
-*   Save
+*   Click Save
 ![New Virtual Index Settings](img/4.2.2.png)
 
 Step 3: Validate Performance Improvement
@@ -420,9 +413,7 @@ Time range picker: Since 8/1/17
 ```
 
     <div>Job --> Inspect Job --> Note down runtime</div>
-
     <div>This search has completed and has returned 20 results by scanning 4,319 events in xx seconds</div>
-
     Note: The second search should run faster and scan fewer events from HDFS.
 
 <a class="jump_target" name="4.3"></a>
@@ -481,8 +472,8 @@ Step 4: Re-inspection
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 ```Ruby
-/opt/hadoop-2.9.0]/sbin/stop-yarn.sh        [recommended method /etc/init.d/yarn stop]
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh          [recommended method /etc/init.d/hadoop stop]
+/etc/init.d/yarn stop
+/etc/init.d/hadoop stop
 ```
 <a class="jump_target" name="5."></a>
 
@@ -521,7 +512,7 @@ Step 3: Index the Raw Data
     Input Settings Index: splunkaccesscombine
 
     Review should look like:
-    ![5.2 Splunkaccesscombine Input Review](img/5.2.1.png)
+![5.2 Splunkaccesscombine Input Review](img/5.2.1.png)
 
 Step 4: Examine the Indexer
 
@@ -555,7 +546,6 @@ Step 1:
 ![5.3 Archived Index Setting](img/5.3.1.png)
 
 Step 2:
-
 *   Settings --> Virtual Indexes --> Archived Indexes --> Max Bandwidth (Provider) --> Get Redirected to Providers Setting Interface --> Change the following settings under Archiving Settings
 
     Tick: Enable Archive Bandwidth Throtting
@@ -602,8 +592,8 @@ Visualization: Column Chart
 
 Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
 ```Ruby
-/opt/hadoop-2.9.0/sbin/stop-yarn.sh     [recommended method /etc/init.d/yarn stop]
-/opt/hadoop-2.9.0/sbin/stop-dfs.sh      [recommended method /etc/init.d/hadoop stop]
+/etc/init.d/yarn stop
+/etc/init.d/hadoop stop
 ```
 <a class="jump_target" name="6."></a>
 
@@ -655,13 +645,13 @@ mysql> exit;
 <div>To stop MySQL server, run</div>
 
 ```Ruby
-systemctl stop mysql    [recommended method /etc/init.d/mysql stop]
+/etc/init.d/mysql stop
 ```
 
 <div>To check the status of MySQL server, run</div>
 
 ```Ruby
-systemctl status mysql      [recommended method /etc/init.d/mysql status]
+/etc/init.d/mysql status
 ```
 <a class="jump_target" name="6.3"></a>
 
@@ -669,7 +659,7 @@ systemctl status mysql      [recommended method /etc/init.d/mysql status]
 
 *   Make sure MySQL is running by this command:
 ```Ruby
-systemctl start mysql       [recommended method /etc/init.d/mysql start]
+/etc/init.d/mysql start
 ```
 Step 1: General Settings
 
@@ -688,7 +678,7 @@ Step 3: Databases Identities
     Identity Name: mysql_user
     Username: root (your MySQL username)
     Password: splunk123 (your MySQL password)
-    ![6.3 Database Identity Settings](img/6.3.1.png)
+![6.3 Database Identity Settings](img/6.3.1.png)
 
 Step 4: Databases Connections
 
@@ -708,7 +698,7 @@ Step 4: Databases Connections
 
     <div>Save</div>
 
-    ![6.3 Database Connection Settings](img/6.3.2.png)
+![6.3 Database Connection Settings](img/6.3.2.png)
 
 <a class="jump_target" name="6.4"></a>
 
@@ -724,7 +714,7 @@ Step 1: Create dbxquery
     Catalog: world
     Table: countrylanguage
     Click “Open in Search”
-    ![6.4 Dbxquery](img/6.4.1.png)
+![6.4 Dbxquery](img/6.4.1.png)
 
 Step 2: Process Data Further
 
@@ -734,7 +724,7 @@ Step 2: Process Data Further
 ```
 
 *   Save As Report: World Popular Languages - MySQL
-            Permissions: All Apps
+    Permissions: All Apps
 
 <a class="jump_target" name="6.5"></a>
 
@@ -759,7 +749,8 @@ Step 2: Configure DB Inputs
     Checkpoint Value: 0
     Timestamp: Current Index Time
     Click: Execute SQL (make sure you can preview data before you move to next step)
-    ![6.5 SQL Query Settings](img/6.5.1.png)
+![6.5 SQL Query Settings](img/6.5.1.png)
+
     Set Porperties
     Name: mysql_cities
     Application: Search & Reporting
@@ -808,7 +799,8 @@ Step 2: View the current fields under summary index
 index=summary
 ```
 
-Note: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included. ![](img/6.6.1.png)
+Note: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.
+![Report](img/6.6.1.png)
 
 Step 3: Create Lookup
 
@@ -828,7 +820,7 @@ Lookup Fields: Population (AS) City_Population
 CountryCode (AS) Country_Code
 Name (AS) City_Name
 
- ![](img/6.6.2.png)
+![Report](img/6.6.2.png)
 
 Set Properties
 Name: MySQL_city_lookup
@@ -836,7 +828,7 @@ Application: Search & Reporting
 Finish/Complete
 You can see the generated dbxlookup command under Summary now
 
-![](img/6.6.3.png)
+![Report](img/6.6.3.png)
 
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database
 
@@ -847,7 +839,7 @@ Time range picker: All time
 ```
 
 *   Validate the enriched table:
-![](img/6.6.4.png)
+![Report](img/6.6.4.png)
 *   Save As Report: World City Population DB Lookup - MySQL
             Permissions: All Apps
 
@@ -871,14 +863,16 @@ Step 1: Start ZooKeeper Server
 
 *   Kafka uses Zookeeper so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
+/etc/init.d/zookeeper start
+[works but not recommended /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 
 Step 2: Start Kafka Server
 
 *   Open ANOTHER Terminal/Shell and SSH into container
 ```Ruby
-/op/tkafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties
+/etc/init.d/kafka start
+[works but not recommended /op/tkafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 Step 3: Create a Topic
@@ -948,7 +942,7 @@ Step 3: Configure the Add-on
     Partition Offset: Earliest
     Index: kafkadata
     Save
-    ![7.3 Kafka Cluster Settings](img/7.3.1.png)
+![7.3 Kafka Cluster Settings](img/7.3.1.png)
     Add Forwarder
     Forwarder Name: LocalHF
     Heavy Forwarder hostname and Port: localhost:8089
@@ -1012,27 +1006,29 @@ Step 2: Create Topic and Start Producer/Consumer
 
 *   Start ZooKeeper Server
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
+/etc/init.d/zookeeper start
+[works but not recommended /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 *   Start Kafka Server
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties
+/etc/init.d/kafka start
+[works but not recommended /opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 *   Create a Topic
 ```Ruby
-    <div class="command">[root@localhost kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka_hec
+/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka_hec
 ```
 
     <div>To view the topics that we have created, we can run the list topic command:</div>
 
 ```Ruby
-/opt/kafka_2.11-0.11.0.0]# bin/kafka-topics.sh --list --zookeeper localhost:2181
+/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
 
 *   Send Some Messages
 ```Ruby
-/opt/kafka_2.11-0.11.0.0]# bin/kafka-console-producer.sh --broker-list localhost:9092 --topic kafka_hec
+/opt/kafka_2.11-0.11.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic kafka_hec
 ```
 ```Ruby
 >> This is kafka_hec message 1
@@ -1049,13 +1045,13 @@ mkdir splunk_kafka_connect
 *   Copy Splunk Kafka Connect into the container
 
 ```Ruby
-scp -P 2122 kafka-connect-splunk.tar.gz root@127.0.0.1:/opt/kafka_2.11-1.0.0/splunk_kafka_connect
+scp -P 2122 kafka-connect-splunk.tar.gz root@127.0.0.1:/tmp/
 ```
 
-*   Untar the kafka-connect-splunk.tar.gz package and navigate to the kafka-connect-splunk directory
+*   Untar the kafka-connect-splunk.tar.gz package and navigate to splunk apps directory
 
 ```Ruby
-/opt/kafka_2.11-1.0.0/splunk_kafka_connect# tar xvzf kafka-connect-splunk.tar.gz
+tar xvzf kafka-connect-splunk.tar.gz -C /opt/splunk/apps
 ```
 
 *   Adjust values for bootstrap.servers and plugin.path inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation
@@ -1074,7 +1070,6 @@ curl localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{
 
 For example, if splunk.hec.max.batch.size is 3 and we have 7 messages in the producer, then we will only be able to see 6 messages on Splunk.
 Only when the number of messages in the producer is equal or greater than 9, we will be able to view the 7th message on Splunk.
-
 ![](img/7.4.3.1.png)
 
 Note: For mass message input, please refer to the HA section of the documentation
