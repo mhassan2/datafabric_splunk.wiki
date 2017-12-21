@@ -252,7 +252,7 @@ Step 2: Configure Splunk Provider for Hadoop
 
 Note: For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
 
-*   Then Save.
+*   Then click Save.
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop
 
@@ -276,10 +276,10 @@ Step 2: Run a Search requiring MapReduce Job
     2.  Under “smart mode”
 
     <div>Run a MapReduce Job:
-
-    1.  index=orders| top limit=10 "customer.city"
-    2.  Visualization: Pie Chart
-
+```Go
+index=orders| top limit=10 "customer.city"
+Visualization: Pie Chart
+```
     </div>
 
     <div>Save As Report:
