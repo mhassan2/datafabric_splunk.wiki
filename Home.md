@@ -61,7 +61,7 @@ Step 1: Download and Install on your host operating system<br>
 
 Step 2: Data Fabric Integration project can be found here [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk).
 
-*   Open a terminal on your host machine (ie. docker-host), To download the image and run the container type the below command (~5 minutes for the first pull):
+*   Pull the image and run the container (~5 minutes for the first pull):
 ```go
 docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 -p 9090:9090 -p 50070:50070 -p 8042:8042 -p 19888:19888 -e NIFI="NO" -e KAFKA="NO" -e ZK="NO" splunknbox/splunk_datafabric
 ```
@@ -69,10 +69,10 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 *   That process takes around 5 minutes (100MB intenet connection) and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
 
 *   Explanation of ports used in docker run command:
-    <div class="command">Splunk port: 8000</div>
-    <div class="command">Hadoop Yarn port: 8088</div>
-    <div class="command">Hadoop HDFS port: 50070</div>
-    <div class="command">Nifi port: 9090</div>
+    Splunk port: 8000
+    Hadoop Yarn port: 8088
+    Hadoop HDFS port: 50070
+    Nifi port: 9090
     <div class="command">To prevent a service from staring set the var to "NO": -e NIFI="NO" -e KAFKA="NO" -e ZK="NO"</div>
 
 *   Login into the container using terminal and SSH :
