@@ -4,6 +4,8 @@
 ![logo.png](wiki/img/logo.png)
 # Splunk Data Fabric Integration Sandbox Tutorial
 
+-------------------
+-------------------
 
 <a class="jump_target" name="1."></a>
 ## 1\. Introduction
@@ -14,8 +16,6 @@ In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kaf
 + Everything in this container is pre-configured and all repositories are pre-loaded with
 + sample dataset.The exercises described below are for the purpose of demonstration
 ```
--------------------
---------------------
 
 <a class="jump_target" name="1.1"></a>
 
