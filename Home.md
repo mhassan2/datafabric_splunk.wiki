@@ -389,12 +389,14 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
     Path to data in HDFS:
     ```/user/root/data/avro```<br>
     Recursively process the directory:
-    ```checked```
-    <div>Whitelist: \.avro$</div>
-    <div>Customized timestamp format: checked</div>
+    ```checked```<br>
+    Whitelist:
+    ```\.avro$```<br>
+    Customized timestamp format:
+    ```checked```<br>
 
-*   Time:
-    <div>Time capturing regex: .*?/avro/(\d+)/.*</div>
+*   Time:<br>
+    __Time capturing regex__: .*?/avro/(\d+)/.*
     <div>Time Format: yyyyMMdd</div>
     <div>Time Adjustment: 0 second(s)</div>
     <div>Time Range: 1 day(s)</div>
