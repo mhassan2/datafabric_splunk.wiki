@@ -249,9 +249,10 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 *   Click Save.
 
-Step 3: Configure Splunk Virtual Index (vidx) for Hadoop
+Step 3: Configure Splunk Virtual Index (vidx) for Hadoop<br>
 
-*   Start Splunk (refer to Section 2.2) --> Browse to Splunk Web ([http://localhost:8000/](http://localhost:8000/)) --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index
+*   Browse to Splunk Web: ([http://localhost:8000/](http://localhost:8000/))<br>
+Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index<br>
 *   Create a new Virtual Index called “orders”. Point the new Virtual Index to our sample data file (Hunkdata.json.gz) which is under “/user/root/data”.
 
 ![3.4 Splunk Virtual Index for Hadoop](img/3.4.3.png)
@@ -262,15 +263,20 @@ Step 3: Configure Splunk Virtual Index (vidx) for Hadoop
 
 Step 1: Run a Splunk Analytics for Hadoop Search
 
-*   Enter “index = orders” and choose “All time” in the time range picker, then click Search. We will be able to see all the field/value pairs.
+*   Run Search
+```Go
+index = orders
+Time range: All time
+```
+We will be able to see all the field/value pairs.<br>
 
-Step 2: Run a Search requiring MapReduce Job
+Step 2: Run a Search requiring MapReduce Job<br>
 
 *   To validate that we are running MapReduce jobs we need to meet the following two requirements:
     1.  A search including Splunk Transforming Commands, such as “stats” or “top”, etc.
     2.  Under “smart mode”
 
-    <div>Run a MapReduce Job:
+Run a MapReduce Job (search):<br>
 ```Go
 index=orders| top limit=10 "customer.city"
 Visualization: Pie Chart
@@ -281,7 +287,7 @@ Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
 ```
 
-Error Workaround If you encounter the following error Name Node is in Safe Mode:
+Error Workaround If you encounter the following error "Name Node is in Safe Mode":
 
 ![3.5 Possible Error when Running MapReduce Job](img/3.5.1.png)
 
