@@ -167,36 +167,35 @@ YARN
 
 ### 3.3 How to Load Data into HDFS
 
-&#x1F535; As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps.
+&#x1F535; As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps.<br>
 
-Step 1: Copy the Data (Hunkdata.json.gz) into the container
-
-*   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
-```ruby
+Step 1: Install Data (Hunkdata.json.gz) on the container<br>
+```Ruby
 wget -O /tmp/Hunkdata.json.gz http://www.splunk.com/web_assets/hunk/Hunkdata.json.gz
-scp /tmp/Hunkdata.json.gz root@localhost:/tmp
 ```
-Step 2: Put the data set into HDFS using the -put command:
+
+Step 2: Put the data set into HDFS using the -put command:<br>
+*   From your container, change directory to the folder where you store your sample data, then run the following command:
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put /tmp/Hunkdata.json.gz /user/root/data
 ```
 &#x1F535; hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
-[https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)
+[https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)<br>
 
-Step 3: Confirm the data in the file system
+Step 3: Confirm the data in the file system<br>
 
-*   Option 1 -Using Terminal
+*   Option 1 -From the container run:<br>
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/data
 ```
 ![3.3 Hadoop File Structure](img/3.3.1.png)
 *   Option 2 -Using NameNode Web Interface [http://localhost:50070/](http://localhost:50070)<br>
-Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz
+Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz<br>
 
 Extra Step:<br>
 
 *   If you encounter errors like “Cannot delete xxx (file) Name node is in safe mode.” when trying to remove directory or file, please run the following command to turn off safe mode.
-*   open a terminal and SSH into the container:
+*   From the container run:<br>
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
 ```
@@ -500,10 +499,8 @@ This section will enable you to archive indexed data from Splunk to HDFS to meet
 
 ### 5.2 How to Load and Index Data into Splunk
 
-Step 1: Copy the Data (accesscombined.json) into the container
+Step 1: Copy the Data (accesscombined.json) into the container. From your docker host run:<br>
 ```Ruby
-scp accesscombined.json root@localhost:/tmp
-OR
 docker cp accesscombined.json DF01:/tmp
 ```
 
@@ -948,9 +945,12 @@ kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092
 Step 1: Download and Install Splunk Add-on for Kafka
 
 *   In this container, we have downloaded and installed this add-on, you can download the add-on from [here](https://splunkbase.splunk.com/app/2935/).<br>
-*   To install it: Open another terminal on your host machine, change directory to the folder where you store your .tgz file, then run the following command:<br>
+*   From your docker host, change directory to the folder where you store your .tgz file, then run the following command:<br>
 ```Ruby
-scp splunk-add-on-for-kafka_110.tgz root@localhost:/tmp
+docker cp splunk-add-on-for-kafka_110.tgz DF01:/tmp
+```
+Login into container and run:<br>
+```Ruby
 tar -xvzf /tmp/splunk-add-on-for-kafka_110.tgz -C /opt/splunk/etc/apps
 ```
 
@@ -1076,14 +1076,13 @@ Step 3: Configure Kafka Connect (__beta product replacing kafa add-on__)<br>
 mkdir -p /opt/kafka_2.11-1.0.0/splunk_kafka_connect
 ```
 
-*   Copy Splunk Kafka Connect into the container<br>
-
+*   Copy Splunk Kafka Connect into the container. From your docker host run:<br>
 ```Ruby
-scp -P 2122 kafka-connect-splunk.tar.gz root@127.0.0.1:/tmp/
+docker cpkafka-connect-splunk.tar.gz DF01:/tmp/
 ```
-
 *   Untar the kafka-connect-splunk.tar.gz package and navigate to splunk_kafka_connect directory<br>
 
+Login into the container and run:<br>
 ```Ruby
 tar /tmp/xvzf kafka-connect-splunk.tar.gz -C /op/kafka_2.11-1.0.0/splunk_kafka_connect
 ```
