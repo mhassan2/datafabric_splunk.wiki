@@ -1096,11 +1096,12 @@ cd /opt/kafka_2.11-0.11.0.0
 ./bin/connect-distributed.sh config/connect-distributed-quickstart.properties
 ```
 *   Run the following command to create connector tasks. Adjust topics , tasks.max , indexes , sources , sourcetypes and hec settings to fit your deployment<br>
-*   To POST a new settings based on our Splunk HEC token and port you can use this example:<br>
+* To POST a new settings based on our Splunk HEC token and port you can use this example:<br>
+<br>
 
-```Ruby
 curl localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{ "name": "kafka-connect-splunk", "config": { "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector", "tasks.max": "3", "topics": "kafka_hec", "splunk.sourcetypes": "access_combined", "splunk.hec.uri": "http://localhost:9088", "splunk.hec.token": "47191d09-af13-4de8-a086-c9dd34bdd7bb", "splunk.hec.raw": "false", "splunk.hec.ack.enabled": "false", "splunk.hec.ssl.validate.certs": "false", "splunk.hec.max.batch.size": "3", "splunk.hec.threads": "3", "splunk.hec.track.data": "false" } }'
 
+<br>
 ![](img/7.4.3.0.png)
 
 For example, if splunk.hec.max.batch.size is 3 and we have 7 messages in the producer, then we will only be able to see 6 messages on Splunk.<br>
