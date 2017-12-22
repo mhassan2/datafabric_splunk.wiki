@@ -587,16 +587,19 @@ Note: Every 60 minutes, the Splunk Archiver App on each indexer should execute t
 *   Wait until you see the Green Checkmark under the search bar. It might take a few minutes.
 ![5.3 Manually Trigger the Archiving Process](img/5.3.3.png)
 
-Step 4: Examine the Archived Data
+Step 4: Examine the Archived Data<br>
 
 *   Splunk archiver Overview: Settings --> Virtual Indexes --> Archived Indexes --> View Dashboards
     This option directs you to the Splunk Archiver App interface to examine the archiving process.
+
 ![5.3 Splunk Archiver Overview](img/5.3.4.png)
 
-*   Hadoop File System Overview: [http://localhost:50070](http://localhost:50070) --> Utilities (drop-down menu) --> Browse the file system --> user --> root --> archive --> splunkaccesscombine_archive --> archive_v3 --> splunkaccesscombine --> 5C8557B3-E95C-4FA2-8817-3EF29196C006 --> 1434931200_1433548800 --> 1434240000_1433548800 --> db_1433926501_1433810160_0 --> journal.gz
+*   Hadoop File System Overview: [http://localhost:50070](http://localhost:50070)<br>
+Utilities (drop-down menu) --> Browse the file system --> user --> root --> archive --> splunkaccesscombine_archive --> archive_v3 --> splunkaccesscombine --> 5C8557B3-E95C-4FA2-8817-3EF29196C006 --> 1434931200_1433548800 --> 1434240000_1433548800 --> db_1433926501_1433810160_0 --> journal.gz <br>
+
 ![5.3 Hadoop File System Overview](img/5.3.5.png)
 
-Step 5: Verify the Archived Data are Searchable
+Step 5: Verify the Archived Data are Searchable<br>
 
 Run search:
 ```Go
@@ -606,9 +609,12 @@ Visualization: Column Chart
 ```
 *   Save As Report: Top 5 Status Type Archive – Hadoop Data Roll
             Permissions: All Apps
-*   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
+*   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) <br>
+Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
+<br>
 
-Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data.
+Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. <br>
+
 ```Ruby
 /etc/init.d/yarn stop
 /etc/init.d/hadoop stop
