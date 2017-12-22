@@ -65,7 +65,8 @@ Step 2: Data Fabric Integration project can be found here [https://github.com/mh
 ```go
 docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 -p 9090:9090 -p 50070:50070 -p 8042:8042 -p 19888:19888 -e NIFI="NO" -e KAFKA="NO" -e ZK="NO" splunknbox/splunk_datafabric
 ```
-
+&#x1F535; It takes about 45 seconds for all services to start (and
+configure)<br>
 *   That process takes around 5 minutes (100MB intenet connection) and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
 
 *   Explanation of ports used in docker run command:<br>
@@ -73,8 +74,8 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
     Hadoop Yarn port: 8088<br>
     Hadoop HDFS port: 50070<br>
     Nifi port: 9090<br>
-    <div class="command">To prevent a service from staring set one or more evironmental variabels to "NO":</div>
-    (example: docker run ....  -e MYSQL=NO .... )
+    <div class="command">To prevent a service from staring set one or more evironmental variables to "NO":</div>
+    (example: docker run ....  -e MYSQL=NO .... )<br>
     NIFI<br>
     KAFA<br>
     HDFS<br>
@@ -122,7 +123,7 @@ docker exec -ti DF01 /bin/bash
 <div class="command">Username: admin</div>
 <div class="command">Password: splunk123</div>
 
-Note: Even though it says “The Splunk web interface is at http://DF01:8000” after you start Splunkd, that IP address is for accessing Splunk Web inside the container. To access Splunk Web on host machine browser, please use [http://localhost:8000/](http://localhost:8000/).
+&#x1F535; Even though it says “The Splunk web interface is at http://DF01:8000” after you start Splunkd, that IP address is for accessing Splunk Web inside the container. To access Splunk Web on host machine browser, please use [http://localhost:8000/](http://localhost:8000/).
 
 <a class="jump_target" name="3."></a>
 
@@ -166,7 +167,7 @@ YARN
 
 ### 3.3 How to Load Data into HDFS
 
-Note: As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps.
+&#x1F535; As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps.
 
 Step 1: Copy the Data (Hunkdata.json.gz) into the container
 
@@ -179,7 +180,7 @@ Step 2: Put the data set into HDFS using the -put command:
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put /tmp/Hunkdata.json.gz /user/root/data
 ```
-Note: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
+&#x1F535; hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
 [https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)
 
 Step 3: Confirm the data in the file system
@@ -250,7 +251,7 @@ Step 2: Configure Splunk Provider for Hadoop
 
 ![3.4 Splunk Provider for Hadoop Settings](img/3.4.1.png)
 
-Note: For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
+&#x1F535; For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
 
 *   Then click Save.
 
@@ -423,7 +424,7 @@ Time range picker: Since 8/1/17
 
 <div>Job --> Inspect Job --> Note down runtime</div>
 <div>This search has completed and has returned 20 results by scanning 4,319 events in xx seconds</div>
-Note: The second search should run faster and scan fewer events from HDFS.
+&#x1F535; The second search should run faster and scan fewer events from HDFS.
 
 <a class="jump_target" name="4.3"></a>
 
@@ -618,7 +619,7 @@ Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn da
 
 This section will enable you to Query MySQL database using Splunk DB Connect. We will configure SQL Explorer (dbxquery), DB Inputs, DB Lookups. In the meanwhile, we should also be able to create a report using data from remote database.
 
-*   Note: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
+&#x1F535; For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
 *   You can view the settings using CLI under the following path:
 ```Ruby
 ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
@@ -653,8 +654,6 @@ mysql> SHOW tables;
 mysql> SELECT * FROM city;
 mysql> exit;
 ```
-*   Note:
-
 <div>To stop MySQL server, run</div>
 
 ```Ruby
@@ -805,7 +804,7 @@ Run this search in splunk search bar:
 | dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" | table ID | collect
 ```
 
-Note: The collect command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
+&#x1F535; The collect command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
 
 Step 2: View the current fields under summary index
 
@@ -814,7 +813,7 @@ Run this search in splunk search bar:
 index=summary
 ```
 
-Note: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.
+&#x1F535; Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.
 ![Report](img/6.6.1.png)
 
 Step 3: Create Lookup
@@ -872,7 +871,7 @@ This lab will enable you to consume messages from Kafka into a Splunk Indexer an
 
 ### 7.2 Start, Configure and Populate Kafka Server
 
-Note: If you pre-started ZooKeeper and Kafka, you can skip right into Creating a Topic or Populating an existing Topic sections
+&#x1F535; If you pre-started ZooKeeper and Kafka, you can skip right into Creating a Topic or Populating an existing Topic sections
 
 Step 1: Start ZooKeeper Server
 
