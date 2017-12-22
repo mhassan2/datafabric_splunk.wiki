@@ -1073,8 +1073,7 @@ Step 2: Create Topic and Start Producer/Consumer<br>
 Step 3: Configure Kafka Connect<br>
 
 ```Ruby
-cd /opt/kafka_2.11-0.11.0.0
-mkdir splunk_kafka_connect
+mkdir -p /opt/kafka_2.11-0.11.0.0/splunk_kafka_connect
 ```
 
 *   Copy Splunk Kafka Connect into the container<br>
@@ -1083,16 +1082,17 @@ mkdir splunk_kafka_connect
 scp -P 2122 kafka-connect-splunk.tar.gz root@127.0.0.1:/tmp/
 ```
 
-*   Untar the kafka-connect-splunk.tar.gz package and navigate to splunk apps directory<br>
+*   Untar the kafka-connect-splunk.tar.gz package and navigate to splunk_kafka_connect directory<br>
 
 ```Ruby
-tar xvzf kafka-connect-splunk.tar.gz -C /opt/splunk/apps
+tar /tmp/xvzf kafka-connect-splunk.tar.gz -C /op/kafka_2.11-0.11.0.0/splunk_kafka_connect
 ```
 
 *   Adjust values for bootstrap.servers and plugin.path inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation<br>
 
 *   Start Kafka Connect<br>
 ```Ruby
+cd /opt/kafka_2.11-0.11.0.0
 ./bin/connect-distributed.sh config/connect-distributed-quickstart.properties
 ```
 *   Run the following command to create connector tasks. Adjust topics , tasks.max , indexes , sources , sourcetypes and hec settings to fit your deployment<br>
