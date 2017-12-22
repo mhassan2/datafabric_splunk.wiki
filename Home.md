@@ -198,10 +198,6 @@ Extra Step:
 *   If you encounter errors like “Cannot delete xxx (file) Name node is in safe mode.” when trying to remove directory or file, please run the following command to turn off safe mode.
 *   open a terminal and SSH into the container:
 ```ruby
-ssh -p 2122 root@127.0.0.1
-password: (enter splunk123)
-```
-```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
 ```
 <a class="jump_target" name="3.4"></a>
