@@ -448,6 +448,7 @@ Step 2: Enable Acceleration<br>
 *   Save As --> Report --> Average Price by Category --> Acceleration<br>
     Accelerate Report: Check<br>
     Summary Range: All Time<br>
+
 ![4.3 Report Acceleration](img/4.3.1.png)
 
 Step 3: Initial Inspection
