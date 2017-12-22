@@ -52,9 +52,9 @@ All the sample data have been loaded into the container in this tutorial accordi
 
 ### 2.1 SSH into container
 
-Step 1: Download and Install on your host operating system
-    Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
-    OSX: https://docs.docker.com/docker-for-mac/install/
+Step 1: Download and Install on your host operating system<br>
+        Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
+        OSX: https://docs.docker.com/docker-for-mac/install/<br>
 *   Click on the Docker icon (OSX)
 *   Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:<br>
 ![2.1.2.png](wiki/img/2.1.2.png)
