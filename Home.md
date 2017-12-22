@@ -743,11 +743,12 @@ Step 1: Create dbxquery
     Catalog: world
     Table: countrylanguage
     Click “Open in Search”
+
 ![6.4 Dbxquery](img/6.4.1.png)
 
-Step 2: Process Data Further
+Step 2: Process Data Further<br>
 
-*   To demo data processing further, we can calculate popular languages in the world by the following search command:
+*   To demo data processing further, we can calculate popular languages in the world by the following search command:<br>
 ```Ruby
 | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
 ```
@@ -761,42 +762,46 @@ Permissions: All Apps
 
 ### 6.5 How to Use DB Inputs
 
-Step 1: Create a New Splunk Index
+Step 1: Create a New Splunk Index<br>
 
-*   Settings --> Indexes --> New Index --> Change the following settings:
-    Index Name: mysqldata
-    Max Size of Entire Index: 500 MB
+*   Settings --> Indexes --> New Index --> Change the following settings:<br>
+    __Index Name__: mysqldata<br>
+    __Max Size of Entire Index__: 500 MBA<br>
 
-Step 2: Configure DB Inputs
+Step 2: Configure DB Inputs<br>
 
-*   Splunk Web --> Splunk DB Connect --> Data Lab --> Inputs --> New Input
+*   Splunk Web --> Splunk DB Connect --> Data Lab --> Inputs --> New Input<br>
 
-    Set SQL Query
-    Connection: mysql_local
-    Catalog: world
-    SQL Editor: SELECT * FROM `world`.`city` WHERE ID > ? ORDER BY ID ASC
-    Input Type: Rising
-    Rising Column: ID
-    Checkpoint Value: 0
-    Timestamp: Current Index Time
-    Click: Execute SQL (make sure you can preview data before you move to next step)
+    Set SQL Query<br>
+    __Connection__: mysql_local<br>
+    __Catalog__: world<br>
+    SQL Editor:
+    ```SELECT * FROM `world`.`city` WHERE ID > ? ORDER BY ID ASC```
+    <br>
+    __Input Type__: Rising<br>
+    __Rising Column__: ID<br>
+    __Checkpoint Value__: 0<br>
+    __Timestamp__: Current Index Time<br>
+    Click: Execute SQL (make sure you can preview data before you move to next step)<br
+    >
+
 ![6.5 SQL Query Settings](img/6.5.1.png)
 
-    Set Porperties
-    Name: mysql_cities
-    Application: Search & Reporting
-    Max Row to Retrieve: 10000
-    Fetch Size: <blank>
-    Execution Frequency: 3600
-    Source Type: mysql
-    Index: mysqldata
+    Set Properties<br>
+    __Name__: mysql_cities<br>
+    __Application__: Search & Reporting<br>
+    __Max Row to Retrieve__: 10000<br>
+    __Fetch Size__: <blank><br>
+    __Execution Frequency__: 3600<br>
+    __Source Type__: mysql<br>
+    __Index: mysqldata<br>
 
-    Finish
+    Finish<br>
 
-Step 3: Validate DB Inputs
+Step 3: Validate DB Inputs<br>
 
-Run this search in splunk search bar:
-```Gp
+Run Search:<br>
+```Go
 index=mysqldata
 ```
     You should be able to see the event data from city table.
