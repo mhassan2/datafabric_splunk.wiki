@@ -227,21 +227,18 @@ Look for the value of “fs.defaultFS”
 
 __Output__: hdfs://localhost:8020<br>
 
-*   Yarn Resource Manager Address
 Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “yarn.resourcemanager.address”<br>
 
-__Output__: DF01:8032<br>
+__Output__: DF01:8032  (always replace DF01 with localhost)<br>
 
-*   Yarn Resource Manager Scheduler Address
-
-Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+Browse to Yarn ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “yarn.resourcemanager.scheduler.address”<br>
 __Output__: DF01:8030<br>
 
 Step 2: Configure Splunk Provider for Hadoop<br>
 
-Browse to Splunk Web [http://localhost:8000/](http://localhost:8000/)<br>
+Browse to Splunk Web: [http://localhost:8000/](http://localhost:8000/)<br>
 Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 *   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.
