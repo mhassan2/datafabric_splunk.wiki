@@ -802,7 +802,8 @@ Run Search:<br>
 ```Go
 index=mysqldata
 ```
-    You should be able to see the event data from city table.
+You should be able to see the event data from city table.<br>
+
 ![6.5 Validate DB Inputs](img/6.5.2.png)
 
 Extra Step for Debugging
