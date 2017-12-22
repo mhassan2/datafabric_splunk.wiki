@@ -210,33 +210,33 @@ Step 1: Collect the setting output of the following variables
 ```ruby
 which java
 ```
-Output: /usr/bin/java
+**Output**: /usr/bin/java
 
 *   Hadoop Home
 
-<div>Output: /opt/hadoop-2.9.0</div>
+<div>**Output**: /opt/hadoop-2.9.0</div>
 
 *   Hadoop Version
 
-<div>Output: Hadoop 2.9.0 (Yarn)</div>
+<div>**Output**: Hadoop 2.9.0 (Yarn)</div>
 
 *   NameNode Port Value (File System)
 
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “fs.defaultFS”
 
-<div>Output: hdfs://localhost:8020</div>
+<div>**Output**: hdfs://localhost:8020</div>
 
 *   Yarn Resource Manager Address
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<b>
 Look for the value of “yarn.resourcemanager.address”</div>
-    <div>Output: DF01:8032</div>
+    <div>**Output**: DF01:8032</div>
 
 *   Yarn Resource Manager Scheduler Address
 
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “yarn.resourcemanager.scheduler.address”</div>
-    <div>Output: DF01:8030</div>
+    <div>**Output**: DF01:8030</div>
 
 Step 2: Configure Splunk Provider for Hadoop
 
@@ -992,7 +992,7 @@ Step 1: Create Splunk HEC Data Input
     All Token: Enabled
     Default Source Type: access_combined
     Default Index = kafkadata
-    Default Output Group = None
+    Default **Output** Group = None
     HTTP Port Number: 9088
 
 *   Splunk Web --> Settings --> Data Input --> HTTP Event Collector --> New Token --> Change the following settings:
