@@ -892,7 +892,7 @@ Step 1: Start ZooKeeper Server<br>
 *   Kafka uses Zookeeper so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.<br>
 ```Ruby
 /etc/init.d/zookeeper start
-[works but not recommended: /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[works but not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 
 Step 2: Start Kafka Server<br>
@@ -900,7 +900,7 @@ Step 2: Start Kafka Server<br>
 *   Open ANOTHER Terminal/Shell and SSH into container<br>
 ```Ruby
 /etc/init.d/kafka start
-[works but not recommended:  /op/tkafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
+[works but not recommended:  /op/tkafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 Step 3: Create a Topic<br>
@@ -908,12 +908,12 @@ Step 3: Create a Topic<br>
 *   Open ANOTHER Terminal/Shell and SSH into container<br>
 
 ```Ruby
-/opt/tkafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
+/opt/tkafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
 ```
 <div>To view the topics that we have created, we can run the list topic command:</div>
 
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
+/opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
 
 Step 4: Send Some Messages<br>
@@ -921,7 +921,7 @@ Step 4: Send Some Messages<br>
 *   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.<br>
 *   Open ANOTHER Terminal/Shell and SSH into container<br>
 ```Ruby
-/opttkafka_2.11-0.11.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
+/opttkafka_2.11-1.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
 ```
 \>\> This is splunkkafka message 1<br>
 \>\> This is splunkkafka message 2<br>
@@ -931,7 +931,7 @@ Step 5: Start a Consumer<br>
 *   Kafka also has a command line consumer that will dump out messages to standard output.<br>
 *   Open ANOTHER Terminal/Shell and SSH into container<Br>
 ```Ruby
-kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
+kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
 ```
 
 \>This is splunkkafka message 1<br>
@@ -1042,28 +1042,28 @@ Step 2: Create Topic and Start Producer/Consumer<br>
 *   Start ZooKeeper Server<br>
 ```Ruby
 /etc/init.d/zookeeper start
-[works but not recommended: /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[works but not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 *   Start Kafka Server<br>
 ```Ruby
 /etc/init.d/kafka start
-[works but not recommended:  /opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
+[works but not recommended:  /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 *   Create a Topic<br>
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka_hec
+/opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka_hec
 ```
 
 <div>To view the topics that we have created, we can run the list topic command:</div>
 
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
+/opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
 
 *   Send Some Messages<br>
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic kafka_hec
+/opt/kafka_2.11-1.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic kafka_hec
 ```
 ```Ruby
 >> This is kafka_hec message 1
@@ -1073,7 +1073,7 @@ Step 2: Create Topic and Start Producer/Consumer<br>
 Step 3: Configure Kafka Connect<br>
 
 ```Ruby
-mkdir -p /opt/kafka_2.11-0.11.0.0/splunk_kafka_connect
+mkdir -p /opt/kafka_2.11-1.0.0/splunk_kafka_connect
 ```
 
 *   Copy Splunk Kafka Connect into the container<br>
@@ -1085,14 +1085,14 @@ scp -P 2122 kafka-connect-splunk.tar.gz root@127.0.0.1:/tmp/
 *   Untar the kafka-connect-splunk.tar.gz package and navigate to splunk_kafka_connect directory<br>
 
 ```Ruby
-tar /tmp/xvzf kafka-connect-splunk.tar.gz -C /op/kafka_2.11-0.11.0.0/splunk_kafka_connect
+tar /tmp/xvzf kafka-connect-splunk.tar.gz -C /op/kafka_2.11-1.0.0/splunk_kafka_connect
 ```
 
 *   Adjust values for bootstrap.servers and plugin.path inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation<br>
 
 *   Start Kafka Connect<br>
 ```Ruby
-cd /opt/kafka_2.11-0.11.0.0
+cd /opt/kafka_2.11-1.0.0
 ./bin/connect-distributed.sh config/connect-distributed-quickstart.properties
 ```
 *   Run the following command to create connector tasks. Adjust topics , tasks.max , indexes , sources , sourcetypes and hec settings to fit your deployment<br>
@@ -1309,29 +1309,29 @@ Step 1: Start ZooKeeper/Kafka Server, Create Topic, Start Consumer on Terminal
 
 *   Start ZooKeeper Server
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
+/opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
 
 *   Start Kafka Server
 
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties
+/opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties
 ```
 *   Create a Topic
 
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunknifi
+/opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunknifi
 ```
 <div>To view the topics that we have created, we can run the list topic command:</div>
 
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
+/opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
 
 *   Start a Consumer
 
 ```Ruby
-/opt/kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunknifi --from-beginning</div>
+/opt/kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunknifi --from-beginning</div>
 ```
 
 Step 2: Start (right click earch processor --> Start) the following processors:
