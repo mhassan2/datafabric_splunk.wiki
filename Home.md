@@ -405,14 +405,13 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
     __Time Range__:
     ```1 day(s)```<br>
 
-*   Click Save
-
+*   Click Save<br>
 
 ![New Virtual Index Settings](img/4.2.2.png)
 
-Step 3: Validate Performance Improvement
+Step 3: Validate Performance Improvement<br>
 
-Run this search in splunk search bar:
+Run Search:<br>
 ```Go
 index=avrodata | top limit=20 ip
 Time range picker: All time
