@@ -69,13 +69,13 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 *   That process takes around 5 minutes (100MB intenet connection) and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
 
 *   Explanation of ports used in docker run command:
-    Splunk port: 8000
-    Hadoop Yarn port: 8088
-    Hadoop HDFS port: 50070
-    Nifi port: 9090
+    Splunk port: 8000<br>
+    Hadoop Yarn port: 8088<br>
+    Hadoop HDFS port: 50070<br>
+    Nifi port: 9090<br>
     <div class="command">To prevent a service from staring set the var to "NO": -e NIFI="NO" -e KAFKA="NO" -e ZK="NO"</div>
 
-*   Login into the container using terminal and SSH :
+*   Login into the container using SSH :
 ```Go
 ssh -p 2122 root@localhost
 password: (enter splunk123)
@@ -100,15 +100,15 @@ docker exec -ti DF01 /bin/bash
 
 *   Start Splunk
 ```vim
-/etc/init.d/splunk start    [works but not recommended:  /opt/splunk/bin/splunk start]
+/etc/init.d/splunk start    [works but not recommended: /opt/splunk/bin/splunk start]
 ```
 *   Stop Splunk
 ``` vim
-/etc/init.d/splunk stop     [works but not recommended:  /opt/splunk/bin/splunk start]
+/etc/init.d/splunk stop     [works but not recommended: /opt/splunk/bin/splunk start]
 ```
 *   Check Splunk Status
 ```vim
-/etc/init/d/splunk status    [works but not recommended:  /opt/splunk/bin/splunk status]
+/etc/init/d/splunk status    [works but not recommended: /opt/splunk/bin/splunk status]
 ```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
@@ -136,11 +136,11 @@ Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
 ```ruby
-/etc/init.d/hadoop start    [works but not recommended:  /opt/hadoop-2.9.0/sbin/start-dfs.sh]
+/etc/init.d/hadoop start    [works but not recommended: /opt/hadoop-2.9.0/sbin/start-dfs.sh]
 ```
 *   Stop NameNode daemon and DataNode daemon
 ```ruby
-/etc/init.d/hadoop stop    [works but not recommended:  /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
+/etc/init.d/hadoop stop    [works but not recommended: /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
 ```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
 
@@ -148,11 +148,11 @@ YARN
 
 *   Start ResourceManager daemon and NodeManager daemon
 ```ruby
-/etc/init.d/yarn start  [works but not recommended:  /opt/hadoop-2.9.0/sbin/start-yarn.sh]
+/etc/init.d/yarn start  [works but not recommended: /opt/hadoop-2.9.0/sbin/start-yarn.sh]
 ```
 *   Stop ResourceManager daemon and NodeManager daemon
 ```ruby
-/etc/init.d/yarn stop  [works but not recommended:  /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
+/etc/init.d/yarn stop  [works but not recommended: /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
 ```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
 
@@ -166,7 +166,8 @@ Step 1: Copy the Data (Hunkdata.json.gz) into the container
 
 *   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
 ```ruby
-scp Hunkdata.json.gz root@localhost:/tmp
+wget -O /tmp/Hunkdata.json.gz http://www.splunk.com/web_assets/hunk/Hunkdata.json.gz
+scp /tmp/Hunkdata.json.gz root@localhost:/tmp
 ```
 Step 2: Put the data set into HDFS using the -put command:
 ```ruby
@@ -177,12 +178,12 @@ Note: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. F
 
 Step 3: Confirm the data in the file system
 
-*   Option 1 -Use Terminal
+*   Option 1 -Using Terminal
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/data
 ```
 ![3.3 Hadoop File Structure](img/3.3.1.png)
-*   Option 2 -Use NameNode Web Interface
+*   Option 2 -Using NameNode Web Interface
 
 [http://localhost:50070/](http://localhost:50070) <br>
 Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz
