@@ -385,12 +385,12 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 
 <div>Provider: hadoop_provider</div>
 
-*   Path:
+*   Path:<br>
     Path to data in HDFS:
-    ```/user/root/data/avro```
+    ```/user/root/data/avro```<br>
 
-    <div>Recursively process the directory: __checked__</div>
-    <div>Whitelist: __\.avro$__</div>
+    <div>Recursively process the directory: checked</div>
+    <div>Whitelist: \.avro$</div>
     <div>Customized timestamp format: checked</div>
 
 *   Time:
