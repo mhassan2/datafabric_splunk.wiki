@@ -214,18 +214,18 @@ __Output__: /usr/bin/java
 
 *   Hadoop Home
 
-<div>__Output__: /opt/hadoop-2.9.0</div>
+__Output__: /opt/hadoop-2.9.0
 
 *   Hadoop Version
 
-<div>__Output__: Hadoop 2.9.0 (Yarn)</div>
+__Output__: Hadoop 2.9.0 (Yarn)
 
 *   NameNode Port Value (File System)
 
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “fs.defaultFS”
 
-<div>__Output__: hdfs://localhost:8020</div>
+__Output__: hdfs://localhost:8020
 
 *   Yarn Resource Manager Address
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<b>
