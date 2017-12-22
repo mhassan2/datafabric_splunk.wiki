@@ -193,7 +193,7 @@ Step 3: Confirm the data in the file system
 *   Option 2 -Using NameNode Web Interface [http://localhost:50070/](http://localhost:50070)<br>
 Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz
 
-Extra Step:
+Extra Step:<br>
 
 *   If you encounter errors like “Cannot delete xxx (file) Name node is in safe mode.” when trying to remove directory or file, please run the following command to turn off safe mode.
 *   open a terminal and SSH into the container:
@@ -204,7 +204,7 @@ Extra Step:
 
 ### 3.4 How to Configure Splunk Analytics for Hadoop
 
-Step 1: Collect the setting output of the following variables
+Step 1: Collect the setting output of the following variables<br>
 
 *   Java Home
 ```ruby
@@ -222,13 +222,13 @@ __Output__: Hadoop 2.9.0 (Yarn)<br>
 
 *   NameNode Port Value (File System)
 
-Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “fs.defaultFS”
 
 __Output__: hdfs://localhost:8020<br>
 
 *   Yarn Resource Manager Address
-Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “yarn.resourcemanager.address”<br>
 
 __Output__: DF01:8032<br>
@@ -236,10 +236,10 @@ __Output__: DF01:8032<br>
 *   Yarn Resource Manager Scheduler Address
 
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
-Look for the value of “yarn.resourcemanager.scheduler.address”
+Look for the value of “yarn.resourcemanager.scheduler.address”<br>
 __Output__: DF01:8030<br>
 
-Step 2: Configure Splunk Provider for Hadoop
+Step 2: Configure Splunk Provider for Hadoop<br>
 
 *   Browse to Splunk Web [http://localhost:8000/](http://localhost:8000/)
 Settings --> Virtual indexes --> Providers --> New Provider<br>
