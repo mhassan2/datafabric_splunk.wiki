@@ -390,13 +390,14 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
     ```/user/root/data/avro```<br>
     __Recursively process the directory__:
     ```checked```<br>
-    Whitelist:
-    ```\.avro$```<br>
+    __Whitelist__:
+    ``` \.avro$ ```<br>
     __Customized timestamp format__:
     ```checked```<br>
 
 *   Time:<br>
-    __Time capturing regex__: .*?/avro/(\d+)/.*
+    __Time capturing regex__:
+    ``` .*?/avro/(\d+)/.* ```<br>
     __Time Format__:
     ```yyyyMMdd```<br>
     __Time Adjustment__:
