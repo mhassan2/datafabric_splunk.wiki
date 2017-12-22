@@ -651,11 +651,12 @@ ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 *   We have imported the above sample data into MySQL instance on the container. For instruction of loading data into MySQL, please refer to the following link:
     [https://dev.mysql.com/doc/world-setup/en/world-setup-installation.html](https://dev.mysql.com/doc/world-setup/en/world-setup-installation.html)
 *   The World Database Schema is as follows:
+
 ![6.2 The World Database Schema](img/6.2.1.png)
 
 *   To get familiar with the Sample Data, please run the following commands after SSH into container:
 ```perl
-systemctl start mysql       [recommended method /etc/init.d/mysql start]
+/etc/init.d/mysql start
 mysql -u root -p
 Enter password: splunk123
 ```
@@ -681,7 +682,7 @@ mysql> exit;
 
 ### 6.3 How to Configure Splunk DB Connect for MySQL
 
-*   Make sure MySQL is running by this command:
+*   Start MySQL if not running:<br>
 ```Ruby
 /etc/init.d/mysql start
 ```
