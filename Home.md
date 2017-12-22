@@ -241,7 +241,9 @@ __Output__: DF01:8030
 Step 2: Configure Splunk Provider for Hadoop
 
 *   Start Splunk (refer to Section 2.2)<br>
+
 Browse to Splunk Web [http://localhost:8000/](http://localhost:8000/)<br>
+
 Settings --> Virtual indexes --> Providers --> New Provider
 *   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.
 
