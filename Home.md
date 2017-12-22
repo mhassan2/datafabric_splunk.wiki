@@ -783,24 +783,22 @@ __Timestamp__: Current Index Time<br>
 Click:Execute SQL (make sure you can preview data before you move to next step)<br>
 
 ![6.5 SQL Query Settings](img/6.5.1.png)
-<br>
-set properties<br>
 
-    Set Properties<br>
-    __Name__: mysql_cities<br>
-    __Application__: Search & Reporting<br>
-    __Max Row to Retrieve__: 10000<br>
-    __Fetch Size__: <blank><br>
-    __Execution Frequency__: 3600<br>
-    __Source Type__: mysql<br>
-    __Index: mysqldata<br>
+Set Properties<br>
+__Name__: mysql_cities<br>
+__Application__: Search & Reporting<br>
+__Max Row to Retrieve__: 10000<br>
+__Fetch Size__: <blank><br>
+__Execution Frequency__: 3600<br>
+__Source Type__: mysql<br>
+__Index: mysqldata<br>
 
-    Finish<br>
+Finish<br>
 
 Step 3: Validate DB Inputs<br>
 
 Run Search:<br>
-```Go
+```
 index=mysqldata
 ```
 You should be able to see the event data from city table.<br>
