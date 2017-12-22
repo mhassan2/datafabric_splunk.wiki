@@ -1308,13 +1308,13 @@ Step 1: Start ZooKeeper/Kafka Server, Create Topic, Start Consumer on Terminal<b
 
 *   Start ZooKeeper Server<br>
 ```Ruby
-/opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
+/etc/init.d/zookeeper start
 ```
 
 *   Start Kafka Server<br>
 
 ```Ruby
-/opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties
+/etc/init.d/kafka start
 ```
 *   Create a Topic
 
@@ -1330,7 +1330,7 @@ Step 1: Start ZooKeeper/Kafka Server, Create Topic, Start Consumer on Terminal<b
 *   Start a Consumer<br>
 
 ```Ruby
-/opt/kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunknifi --from-beginning</div>
+/opt/kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunknifi --from-beginning
 ```
 
 Step 2: Start (right click earch processor --> Start) the following processors:<br>
