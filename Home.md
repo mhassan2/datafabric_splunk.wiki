@@ -16,6 +16,7 @@ In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kaf
 ```
 -------------------
 |ddddddddd dddd ddd|
+--------------------
 
 <a class="jump_target" name="1.1"></a>
 
