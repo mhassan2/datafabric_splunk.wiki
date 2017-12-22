@@ -686,30 +686,33 @@ mysql> exit;
 ```Ruby
 /etc/init.d/mysql start
 ```
-Step 1: General Settings
+Step 1: General Settings<br>
 
-*   Splunk Web --> Splunk DB Connect --> Configuration --> Settings --> General
-    JRE Installation Path(JAVA_HOME): /usr/lib/jvm/java-8-oracle
+*   Splunk Web --> Splunk DB Connect --> Configuration --> Settings -->
+    General<br>
+    JRE Installation Path(JAVA_HOME): /usr/lib/jvm/java-8-oracle<br>
 
-Step 2: Drivers Settings
+Step 2: Drivers Settings<br>
 
 *   Splunk Web --> Splunk DB Connect --> Configuration --> Settings --> Drivers
-    Make sure MySQL driver is Installed (with green check mark).
+    Make sure MySQL driver is Installed (with green check mark).<br>
 
-Step 3: Databases Identities
+Step 3: Databases Identities<br>
 
-*   Splunk Web --> Splunk DB Connect --> Configuration --> Databases --> Identities --> New Identity
+*   Splunk Web --> Splunk DB Connect --> Configuration --> Databases --> Identities --> New Identity<br>
 
-    Identity Name: mysql_user
-    Username: root (your MySQL username)
-    Password: splunk123 (your MySQL password)
+    Identity Name: mysql_user<br>
+    Username: root (your MySQL username)<br>
+    Password: splunk123 (your MySQL password)<br>
+
 ![6.3 Database Identity Settings](img/6.3.1.png)
 
-Step 4: Databases Connections
+Step 4: Databases Connections<br>
 
-*   Splunk Web --> Splunk DB Connect --> Configuration --> Databases --> Connections --> New Connection
+*   Splunk Web --> Splunk DB Connect --> Configuration --> Databases --> Connections --> New Connection<br>
 
-    Settings
+    Settings<br>
+    ```
     Connection Name: mysql_local
     Identity: mysql_user
     Connection Type: MySQL
@@ -720,8 +723,9 @@ Step 4: Databases Connections
     Permissions
     Application: Splunk DB Connect
     Sharing: Global
+    ```
 
-    <div>Save</div>
+    <div>Click Save</div>
 
 ![6.3 Database Connection Settings](img/6.3.2.png)
 
