@@ -1198,8 +1198,7 @@ Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<b
 Step 2: Browse to Nifi UI<br>
 
 *   [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
-Note:
-
+Note: Additional information on NIFI can be found here:<br>
 [https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
 
 Step 3: Import an Existing Template<br>
@@ -1262,21 +1261,21 @@ Run Search [time range: All]:<br>
 ```Go
 index=nifidata
 ```
-    This is an overview of all data from Nifi. We can notice there are 2 sources.
+This is an overview of all data from Nifi. We can notice there are 2 sources.<br>
 ![8.5 Overview of All Data from Nifi](img/8.5.2.png)
 
 Run Search [time range: All]:<br>
 ```Go
 index=nifidata status=2*
 ```
-    We can notice there is only 1 source now. All the events with status code 2xx come from source = tcp:9997
+We can notice there is only 1 source now. All the events with status code 2xx come from source = tcp:9997<br>
 ![8.5 Nifi Data with Status Code 2xx](img/8.5.3.png)
 
 Run Search [time range: All]:<br>
 ```Go
 index=nifidata NOT status=2*
 ```
-    We can notice there is only 1 source now. All the events with status code 3xx – 5xx come from source = http:nifi_hec.
+We can notice there is only 1 source now. All the events with status code 3xx – 5xx come from source = http:nifi_hec.<br>
 ![8.5 Nifi Data with Status Code 3xx-5xx](img/8.5.4.png)
 
 Step 3: Create a Splunk Report
@@ -1285,9 +1284,9 @@ Run Search [time range: All]:<br>
 ```Go
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 ```
-Visualization: Bar Chart
-Save As Report: Top Errors Status Code - Nifi
-Permissions: All Apps
+Visualization: Bar Chart<br>
+Save As Report: Top Errors Status Code - Nifi<br>
+Permissions: All Apps<br>
 
 ![8.5 Top Nifi Status Code Report](img/8.5.5.png)
 
@@ -1295,24 +1294,24 @@ Permissions: All Apps
 
 ### 8.6 How to Configure Nifi Processors for Use Case – Extract Data from Splunk (REST API) to Populate Data into External Platforms
 
-On Nifi UI
+On Nifi UI<br>
 
-*   GetSplunk
+*   GetSplunk<Br>
 
-*   PublishKafka
+*   PublishKafka<br>
 
 <a class="jump_target" name="8.7"></a>
 
 ### 8.7 How to Validate input from Nifi
 
-Step 1: Start ZooKeeper/Kafka Server, Create Topic, Start Consumer on Terminal
+Step 1: Start ZooKeeper/Kafka Server, Create Topic, Start Consumer on Terminal<br>
 
-*   Start ZooKeeper Server
+*   Start ZooKeeper Server<br>
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
 
-*   Start Kafka Server
+*   Start Kafka Server<br>
 
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties
@@ -1328,20 +1327,20 @@ Step 1: Start ZooKeeper/Kafka Server, Create Topic, Start Consumer on Terminal
 /opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
 
-*   Start a Consumer
+*   Start a Consumer<br>
 
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunknifi --from-beginning</div>
 ```
 
-Step 2: Start (right click earch processor --> Start) the following processors:
-    GetSplunk --> PublishKafka
+Step 2: Start (right click earch processor --> Start) the following processors:<br>
+    GetSplunk --> PublishKafka<br>
 
-Step 3: View the data output on Kafka Consumer (Terminal on the bottom right below)
+Step 3: View the data output on Kafka Consumer (Terminal on the bottom right below)<br>
 
 ![8.7 Final Layout of Terminals](img/8.7.1.png)
 
-*   Note: The consumer should keep running until we kill it explicitly using “Control-C”. It is highly recommendeded to stop it shortly after to examine the data.
+*   Note: The consumer should keep running until we kill it explicitly using “Control-C”. It is highly recommendeded to stop it shortly after to examine the data.<br>
 
 <a class="jump_target" name="9."></a>
 
@@ -1351,15 +1350,15 @@ Step 3: View the data output on Kafka Consumer (Terminal on the bottom right bel
 
 ### 9.1 Report Overview
 
-*   So far, we have created reports from data from Hadoop, MySQL, Nifi and Splunk itself (index=splunkaccesscombine). We can view them under Splunk Web --> Reports.
+*   So far, we have created reports from data from Hadoop, MySQL, Nifi and Splunk itself (index=splunkaccesscombine). We can view them under Splunk Web --> Reports.<br>
 ![9.1 Report Overview](img/9.1.1.png)
 
 <a class="jump_target" name="9.2"></a>
 
 ### 9.2 Dashboard Overview
 
-*   Now we can create a dashboard from all the reports we have created (please make sure Hadoop servers and MySQL server are ACTIVE):
-    Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric Integration Sandbox Demo” --> + A Panel --> New from Report:
+*   Now we can create a dashboard from all the reports we have created (please make sure Hadoop servers and MySQL server are ACTIVE):<br>
+Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric Integration Sandbox Demo” --> + A Panel --> New from Report:<br>
 
 1.  Top 5 Status Type – Splunk (Data from Splunk)
 2.  Top 5 Status Type Archive – Hadoop Data Roll (Data from Hadoop Data Roll)
