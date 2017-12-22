@@ -228,8 +228,9 @@ Look for the value of “fs.defaultFS”
 __Output__: hdfs://localhost:8020<br>
 
 *   Yarn Resource Manager Address
-Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<b>
-Look for the value of “yarn.resourcemanager.address”</div>
+Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+Look for the value of “yarn.resourcemanager.address”<br>
+
 __Output__: DF01:8032<br>
 
 *   Yarn Resource Manager Scheduler Address
@@ -240,8 +241,6 @@ __Output__: DF01:8030<br>
 
 Step 2: Configure Splunk Provider for Hadoop
 
-*   Start Splunk (refer to Section 2.2)<br>
-
 *   Browse to Splunk Web [http://localhost:8000/](http://localhost:8000/)
 Settings --> Virtual indexes --> Providers --> New Provider<br>
 *   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.
@@ -250,7 +249,7 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 &#x1F535; For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
 
-*   Then click Save.
+*   Click Save.
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop
 
