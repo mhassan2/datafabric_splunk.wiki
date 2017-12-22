@@ -949,27 +949,28 @@ Step 1: Download and Install Splunk Add-on for Kafka
 *   In this container, we have downloaded and installed this add-on, you can download the add-on from [here](https://splunkbase.splunk.com/app/2935/).
 *   To install it: Open another terminal on your host machine, change directory to the folder where you store your .tgz file, then run the following command:
 ```Ruby
-scp splunk-add-on-for-kafka_110.tgz@localhost:/opt/splunk/etc/apps
-tar -xvzf splunk-add-on-for-kafka_110.tgz
+scp splunk-add-on-for-kafka_110.tgz root@localhost:/tmp
+tar -xvzf /tmp/splunk-add-on-for-kafka_110.tgz -C /opt/splunk/etc/apps
 ```
 
-Step 2: Create a New Index
+Step 2: Create a New Index<br>
 
-*   Splunk Web --> Indexes --> New Index --> Change the following settings:
-    Index Name: kafkadata
-    Max Size of Entire Index: 500 MB
+*   Splunk Web --> Indexes --> New Index --> Change the following settings:<br>
+    __Index Name__: kafkadata<br>
+    __Max Size of Entire Index__: 500 MB<br>
 
-Step 3: Configure the Add-on
+Step 3: Configure the Add-on<br>
 
-*   Splunk Web --> Apps (Manage Apps) --> Splunk Add-on Kafka --> Set up
+*   Splunk Web --> Apps (Manage Apps) --> Splunk Add-on Kafka --> Set up<br>
 
-    Add Kafka Cluster
-    Kafka Cluster: FavoriteKafkaCluster
-    Kafka Brokers: localhost:9092
-    Topic Whitelist: splunkkafka
-    Partition Offset: Earliest
-    Index: kafkadata
-    Save
+    Add Kafka Cluster<br>
+    __Kafka Cluster__: FavoriteKafkaCluster<br>
+    __Kafka Brokers__: localhost:9092<br>
+    __Topic Whitelist__: splunkkafka<br>
+    __Partition Offset__: Earliest<br>
+    __Index__: kafkadata<br>
+    Save<br>
+
 ![7.3 Kafka Cluster Settings](img/7.3.1.png)
     Add Forwarder
     Forwarder Name: LocalHF
