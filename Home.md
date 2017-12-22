@@ -68,12 +68,17 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 
 *   That process takes around 5 minutes (100MB intenet connection) and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
 
-*   Explanation of ports used in docker run command:
+*   Explanation of ports used in docker run command:<br>
     Splunk port: 8000<br>
     Hadoop Yarn port: 8088<br>
     Hadoop HDFS port: 50070<br>
     Nifi port: 9090<br>
-    <div class="command">To prevent a service from staring set the var to "NO": -e NIFI="NO" -e KAFKA="NO" -e ZK="NO"</div>
+    <div class="command">To prevent a service from staring set one or more evironmental variabels to "NO":(ex: MYSQL=NO)</div>
+    NIFI<br>
+    KAFA<br>
+    HDFS<br>
+    MYSQL<br>
+    ZK<br>
 
 *   Login into the container using SSH :
 ```Go
