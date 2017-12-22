@@ -15,7 +15,6 @@ In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kaf
 + sample dataset.The exercises described below are for the purpose of demonstration
 ```
 -------------------
-|ddddddddd dddd ddd|
 --------------------
 
 <a class="jump_target" name="1.1"></a>
