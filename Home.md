@@ -972,15 +972,20 @@ Step 3: Configure the Add-on<br>
     Save<br>
 
 ![7.3 Kafka Cluster Settings](img/7.3.1.png)
-    Add Forwarder
-    Forwarder Name: LocalHF
-    Heavy Forwarder hostname and Port: localhost:8089
-    Heavy Forwarder Username: admin
-    Heavy Forwarder Password: splunk123
+
+    Add Forwarder<br>
+    __Forwarder Name__: LocalHF<br>
+    __Heavy Forwarder hostname and Port__: localhost:8089<br>
+    __Heavy Forwarder Username__: admin<br>
+    __Heavy Forwarder Password__: splunk123<br>
     Save
+
 ![7.3 Forwarder Settings](img/7.3.2.png)
+
     Save
+
 ![7.3 Overview of Splunk Add-on Kafka Settings](img/7.3.3.png)
+
 *   You can also view these settings using CLI under the following path:
 ```Ruby
 cd /opt/splunk/etc/apps/Splunk_TA_kafka/local
