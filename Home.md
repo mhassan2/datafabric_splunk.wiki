@@ -484,7 +484,7 @@ Step 4: Re-inspection
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED
     Look for jobs started with “SPLK_”, which are based on our first two searches. However, any additional search based on Report Acceleration SHOULD NOT generate any NEW jobs.
 
-&#x1F534; _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_.
+&#X1F534; _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_.<br>
 
 ```Ruby
 /etc/init.d/yarn stop
@@ -615,7 +615,7 @@ Visualization: Column Chart
 Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
 <br>
 
-Note: Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. <br>
+&#x1F534; _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_. <br>
 
 ```Ruby
 /etc/init.d/yarn stop
