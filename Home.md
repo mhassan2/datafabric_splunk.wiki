@@ -832,43 +832,44 @@ index=summary
 
 Step 3: Create Lookup<br>
 
-*   Splunk Web --> Splunk DB Connect --> Data Lab --> Lookups --> New Lookup
+*   Splunk Web --> Splunk DB Connect --> Data Lab --> Lookups --> New Lookup<br>
 
-Set Reference Search
-Index=summary
+Set Reference Search<br>
+Index=summary<br>
 
-Set Lookup SQL
-Connection: mysql_local
-Catalog: world
-Table: city
+Set Lookup SQL<br>
+__Connection__ : mysql_local<br>
+__Catalog__ : world<br>
+__Table__ : city<br>
 
 Field Mapping
-Search Fields Mapping: ID (Match) ID
-Lookup Fields: Population (AS) City_Population
+__Search Fields Mapping__ : ID (Match) ID
+__Lookup Fields__ : Population (AS) City_Population
 CountryCode (AS) Country_Code
 Name (AS) City_Name
 
 ![Report](img/6.6.2.png)
 
-Set Properties
-Name: MySQL_city_lookup
-Application: Search & Reporting
-Finish/Complete
-You can see the generated dbxlookup command under Summary now
+Set Properties<br>
+Name: MySQL_city_lookup<br>
+Application: Search & Reporting<br>
+Finish/Complete<br>
+You can see the generated dbxlookup command under Summary now<br>
 
 ![Report](img/6.6.3.png)
 
-Step 4: Enrich the indexed events under summary Index by running lookup against remote database
+Step 4: Enrich the indexed events under summary Index by running lookup against remote database<br>
 
-Run Search [time range: All]:
+Run Search [time range: All]:<br>
 ``` Go
 index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
 ```
 
-*   Validate the enriched table:
+*   Validate the enriched table:<br>
+
 ![Report](img/6.6.4.png)
-*   Save As Report: World City Population DB Lookup - MySQL
-            Permissions: All Apps
+*   Save As Report: World City Population DB Lookup - MySQL<br>
+    Permissions: All Apps<br>
 
 <a class="jump_target" name="7."></a>
 
@@ -878,33 +879,33 @@ index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code Cit
 
 ### 7.1 Description
 
-This lab will enable you to consume messages from Kafka into a Splunk Indexer and you should be able to create a report based on Kafka data.
+This lab will enable you to consume messages from Kafka into a Splunk Indexer and you should be able to create a report based on Kafka data.<br>
 
 <a class="jump_target" name="7.2"></a>
 
 ### 7.2 Start, Configure and Populate Kafka Server
 
-&#x1F535; If you pre-started ZooKeeper and Kafka, you can skip right into Creating a Topic or Populating an existing Topic sections
+&#x1F535; If you pre-started ZooKeeper and Kafka, you can skip right into Creating a Topic or Populating an existing Topic sections<br>
 
-Step 1: Start ZooKeeper Server
+Step 1: Start ZooKeeper Server<br>
 
-*   Kafka uses Zookeeper so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.
+*   Kafka uses Zookeeper so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.<br>
 ```Ruby
 /etc/init.d/zookeeper start
-[works but not recommended:  /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[works but not recommended: /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 
-Step 2: Start Kafka Server
+Step 2: Start Kafka Server<br>
 
-*   Open ANOTHER Terminal/Shell and SSH into container
+*   Open ANOTHER Terminal/Shell and SSH into container<br>
 ```Ruby
 /etc/init.d/kafka start
 [works but not recommended:  /op/tkafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
-Step 3: Create a Topic
+Step 3: Create a Topic<br>
 
-*   Open ANOTHER Terminal/Shell and SSH into container
+*   Open ANOTHER Terminal/Shell and SSH into container<br>
 
 ```Ruby
 /opt/tkafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
@@ -915,20 +916,20 @@ Step 3: Create a Topic
 /opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
 
-Step 4: Send Some Messages
+Step 4: Send Some Messages<br>
 
-*   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.
-*   Open ANOTHER Terminal/Shell and SSH into container
+*   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.<br>
+*   Open ANOTHER Terminal/Shell and SSH into container<br>
 ```Ruby
 /opttkafka_2.11-0.11.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
 ```
 \>\> This is splunkkafka message 1<br>
 \>\> This is splunkkafka message 2<br>
 
-Step 5: Start a Consumer
+Step 5: Start a Consumer<br>
 
-*   Kafka also has a command line consumer that will dump out messages to standard output.
-*   Open ANOTHER Terminal/Shell and SSH into container
+*   Kafka also has a command line consumer that will dump out messages to standard output.<br>
+*   Open ANOTHER Terminal/Shell and SSH into container<Br>
 ```Ruby
 kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
 ```
@@ -936,7 +937,7 @@ kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9
 \>This is splunkkafka message 1<br>
 \>This is splunkkafka message 2<br>
 
-*   Note: If you have each of the above commands running in a different terminal then you should now be able to type messages into the producer terminal and see them appear in the consumer terminal. The final layout should be similar to:
+*   Note: If you have each of the above commands running in a different terminal then you should now be able to type messages into the producer terminal and see them appear in the consumer terminal. The final layout should be similar to:<br>
 
 ![7.2.1.png](wiki/img/7.2.1.png)
 
@@ -946,8 +947,8 @@ kafka_2.11-0.11.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9
 
 Step 1: Download and Install Splunk Add-on for Kafka
 
-*   In this container, we have downloaded and installed this add-on, you can download the add-on from [here](https://splunkbase.splunk.com/app/2935/).
-*   To install it: Open another terminal on your host machine, change directory to the folder where you store your .tgz file, then run the following command:
+*   In this container, we have downloaded and installed this add-on, you can download the add-on from [here](https://splunkbase.splunk.com/app/2935/).<br>
+*   To install it: Open another terminal on your host machine, change directory to the folder where you store your .tgz file, then run the following command:<br>
 ```Ruby
 scp splunk-add-on-for-kafka_110.tgz root@localhost:/tmp
 tar -xvzf /tmp/splunk-add-on-for-kafka_110.tgz -C /opt/splunk/etc/apps
@@ -956,53 +957,53 @@ tar -xvzf /tmp/splunk-add-on-for-kafka_110.tgz -C /opt/splunk/etc/apps
 Step 2: Create a New Index<br>
 
 *   Splunk Web --> Indexes --> New Index --> Change the following settings:<br>
-    __Index Name__: kafkadata<br>
-    __Max Size of Entire Index__: 500 MB<br>
+   __Index Name__: kafkadata<br>
+   __Max Size of Entire Index__: 500 MB<br>
 
 Step 3: Configure the Add-on<br>
 
 *   Splunk Web --> Apps (Manage Apps) --> Splunk Add-on Kafka --> Set up<br>
 
-    Add Kafka Cluster<br>
-    __Kafka Cluster__: FavoriteKafkaCluster<br>
-    __Kafka Brokers__: localhost:9092<br>
-    __Topic Whitelist__: splunkkafka<br>
-    __Partition Offset__: Earliest<br>
-    __Index__: kafkadata<br>
-    Save<br>
+Add Kafka Cluster<br>
+   __Kafka Cluster__: FavoriteKafkaCluster<br>
+   __Kafka Brokers__: localhost:9092<br>
+   __Topic Whitelist__: splunkkafka<br>
+   __Partition Offset__: Earliest<br>
+   __Index__: kafkadata<br>
+   Click on Save<br>
 
 ![7.3 Kafka Cluster Settings](img/7.3.1.png)
 
-    Add Forwarder<br>
-    __Forwarder Name__: LocalHF<br>
-    __Heavy Forwarder hostname and Port__: localhost:8089<br>
-    __Heavy Forwarder Username__: admin<br>
-    __Heavy Forwarder Password__: splunk123<br>
-    Save
+   Add Forwarder<br>
+   __Forwarder Name__: LocalHF<br>
+   __Heavy Forwarder hostname and Port__: localhost:8089<br>
+   __Heavy Forwarder Username__: admin<br>
+   __Heavy Forwarder Password__: splunk123<br>
+   Click on Save<br>
 
 ![7.3 Forwarder Settings](img/7.3.2.png)
 
-    Save
+    Click on Save<br>
 
 ![7.3 Overview of Splunk Add-on Kafka Settings](img/7.3.3.png)
 
-*   You can also view these settings using CLI under the following path:
+*   You can also view these settings using CLI under the following path:<br>
 ```Ruby
 cd /opt/splunk/etc/apps/Splunk_TA_kafka/local
 vi kafka_credentials.conf
 vi kafka_forwarder_credentials.conf
 ```
 
-*   For more information regarding the configuration, please refer to:
-    [http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs](http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs)
+*   For more information regarding the configuration, please refer to:<br>
+   [http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs](http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs)<br>
 
-Step 4: Search Kafka Data on Splunk
+Step 4: Search Kafka Data on Splunk<br>
 
 Run search [time range: All]:<br>
 ```Go
 index=kafkadata sourcetype="kafka:topicEvent"
 ```
-Note:
+Note:<br>
 
 ![7.3 Search Kafka Data on Splunk](img/7.3.4.png)
 
@@ -1010,57 +1011,58 @@ Note:
 
 ### 7.4 How to Use Splunk HEC with Kafka
 
-Step 1: Create Splunk HEC Data Input
+Step 1: Create Splunk HEC Data Input<br>
 
-*   Splunk Web --> Settings --> Data Input --> HTTP Event Collector --> Global Settings --> Change the following settings:
+*   Splunk Web --> Settings --> Data Input --> HTTP Event Collector --> Global Settings --> Change the following settings:<br>
 
-    All Token: Enabled
-    Default Source Type: access_combined
-    Default Index = kafkadata
-    Default __Output__ Group = None
-    HTTP Port Number: 9088
+__All Token__: Enabled<br>
+   __Default Source Type__: access_combined<br>
+   __Default Index__ = kafkadata<br>
+   __Default Output Group__ = None<br>
+   __HTTP Port Number__: 9088<br>
 
-*   Splunk Web --> Settings --> Data Input --> HTTP Event Collector --> New Token --> Change the following settings:
+*   Splunk Web --> Settings --> Data Input --> HTTP Event Collector --> New Token --> Change the following settings:<br>
 
-    Select Source
-    Name: kafka_hec_token
+Select Source<br>
+   Name: kafka_hec_token<br>
 
-    Input Settings
-    Source type: Automatic
-    Select Allowed Indexes: kafkadata
-    Default Index: kafkadata
+Input Settings<br>
+   __Source type__: Automatic<br>
+   __Select Allowed Indexes__: kafkadata<br>
+   __Default Index__: kafkadata<br>
 
-    Review
+Review<br>
 ![HTTP Event Collector Token Settings](img/7.4.1.png)
-    Submit
-    Note down the Token Value (For example: 6F6A1A06-4C52-4208-BD50-9A32885518D6)
+Submit<br>
+Note down the Token Value (For example: 6F6A1A06-4C52-4208-BD50-9A32885518D6)<br>
+
 ![7.4 Token Value](img/7.4.2.png)
 
-Step 2: Create Topic and Start Producer/Consumer
+Step 2: Create Topic and Start Producer/Consumer<br>
 
-*   Start ZooKeeper Server
+*   Start ZooKeeper Server<br>
 ```Ruby
 /etc/init.d/zookeeper start
-[works but not recommended:  /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[works but not recommended: /opt/kafka_2.11-0.11.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
-*   Start Kafka Server
+*   Start Kafka Server<br>
 ```Ruby
 /etc/init.d/kafka start
 [works but not recommended:  /opt/kafka_2.11-0.11.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
-*   Create a Topic
+*   Create a Topic<br>
 ```Ruby
 /opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka_hec
 ```
 
-    <div>To view the topics that we have created, we can run the list topic command:</div>
+<div>To view the topics that we have created, we can run the list topic command:</div>
 
 ```Ruby
 /opt/kafka_2.11-0.11.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
 
-*   Send Some Messages
+*   Send Some Messages<br>
 ```Ruby
 /opt/kafka_2.11-0.11.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic kafka_hec
 ```
@@ -1069,46 +1071,47 @@ Step 2: Create Topic and Start Producer/Consumer
 >> This is kafka_hec message 2
 >> This is kafka_hec message 3
 ```
-Step 3: Configure Kafka Connect
+Step 3: Configure Kafka Connect<br>
 
 ```Ruby
 cd /opt/kafka_2.11-0.11.0.0
 mkdir splunk_kafka_connect
 ```
 
-*   Copy Splunk Kafka Connect into the container
+*   Copy Splunk Kafka Connect into the container<br>
 
 ```Ruby
 scp -P 2122 kafka-connect-splunk.tar.gz root@127.0.0.1:/tmp/
 ```
 
-*   Untar the kafka-connect-splunk.tar.gz package and navigate to splunk apps directory
+*   Untar the kafka-connect-splunk.tar.gz package and navigate to splunk apps directory<br>
 
 ```Ruby
 tar xvzf kafka-connect-splunk.tar.gz -C /opt/splunk/apps
 ```
 
-*   Adjust values for bootstrap.servers and plugin.path inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation
+*   Adjust values for bootstrap.servers and plugin.path inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation<br>
 
-*   Start Kafka Connect
+*   Start Kafka Connect<br>
 ```Ruby
 ./bin/connect-distributed.sh config/connect-distributed-quickstart.properties
 ```
-*   Run the following command to create connector tasks. Adjust topics , tasks.max , indexes , sources , sourcetypes and hec settings to fit your deployment
-*   To POST a new settings based on our Splunk HEC token and port you can use this example:
+*   Run the following command to create connector tasks. Adjust topics , tasks.max , indexes , sources , sourcetypes and hec settings to fit your deployment<br>
+*   To POST a new settings based on our Splunk HEC token and port you can use this example:<br>
+
 ```Ruby
 curl localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{ "name": "kafka-connect-splunk", "config": { "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector", "tasks.max": "3", "topics": "kafka_hec", "splunk.sourcetypes": "access_combined", "splunk.hec.uri": "http://localhost:9088", "splunk.hec.token": "47191d09-af13-4de8-a086-c9dd34bdd7bb", "splunk.hec.raw": "false", "splunk.hec.ack.enabled": "false", "splunk.hec.ssl.validate.certs": "false", "splunk.hec.max.batch.size": "3", "splunk.hec.threads": "3", "splunk.hec.track.data": "false" } }'
-```
 
 ![](img/7.4.3.0.png)
 
-For example, if splunk.hec.max.batch.size is 3 and we have 7 messages in the producer, then we will only be able to see 6 messages on Splunk.
-Only when the number of messages in the producer is equal or greater than 9, we will be able to view the 7th message on Splunk.
+For example, if splunk.hec.max.batch.size is 3 and we have 7 messages in the producer, then we will only be able to see 6 messages on Splunk.<br>
+Only when the number of messages in the producer is equal or greater than 9, we will be able to view the 7th message on Splunk.<br>
+
 ![](img/7.4.3.1.png)
 
-Note: For mass message input, please refer to the HA section of the documentation
+Note: For mass message input, please refer to the HA section of the documentation<br>
 
-Step 4: Validate Kafka HEC Input on Splunk
+Step 4: Validate Kafka HEC Input on Splunk<Br>
 
 Run Search [time range: All]:<br>
 ```Go
@@ -1124,118 +1127,119 @@ index = kafkadata sourcetype=access_combined
 
 ### 8.1 Description
 
-This section we will demonstrate two use cases:
+This section we will demonstrate two use cases:<br>
 
-The first use case will enable you to consume messages from Apache Nifi with the ability to manipulate the messages before consuming them into Splunk indexer. In this section, we will have sample web access combined data with different status codes. Events with unsuccessful status codes will be sent to Splunk through HTTP Event Collector, others will be sent to Splunk through TCP Protocol.
+The first use case will enable you to consume messages from Apache Nifi with the ability to manipulate the messages before consuming them into Splunk indexer. In this section, we will have sample web access combined data with different status codes. Events with unsuccessful status codes will be sent to Splunk through HTTP Event Collector, others will be sent to Splunk through TCP Protocol.<br>
 
-The second use case will demonstrate how to use Apache Nifi to extract data from Splunk (REST API) to populate data into external platforms, such as Hadoop, Databases, etc. In this specific case, we extract data from Splunk to populate data into Kafka. We will be able see the extracted data on our Kafka consumer on Terminal.
+The second use case will demonstrate how to use Apache Nifi to extract data from Splunk (REST API) to populate data into external platforms, such as Hadoop, Databases, etc. In this specific case, we extract data from Splunk to populate data into Kafka. We will be able see the extracted data on our Kafka consumer on Terminal.<br>
 
 <a class="jump_target" name="8.2"></a>
 
 ### 8.2 How to Configure Splunk for Nifi
 
-Step 1: Create a New Splunk Index
+Step 1: Create a New Splunk Index<br>
 
-*   Settings --> Indexes --> New Index --> Change the following settings:
+*   Settings --> Indexes --> New Index --> Change the following settings:<br>
 
-    Index Name: nifidata
-    Max Size of Entire Index: 500 MB
+__Index Name__: nifidata<br>
+__Max Size of Entire Index__: 500 MB<br>
 
-Step 2: Index TCP Data
+Step 2: Index TCP Data<br>
 
-*   Settings --> Data Inputs --> TCP --> New --> Change the following settings:
+*   Settings --> Data Inputs --> TCP --> New --> Change the following settings:<br>
 
-    Select Source
-    TCP
-    Port: 9997
+   Select Source<br>
+   TCP<Br>
+   Port: 9997<br>
 
-    Input Settings
-    Sourcetype: web access_combined
-    App Context: Search & Reporting
-    Method: DNS
-    Index: nifidata
+   Input Settings<br>
+   __Sourcetype__: web access_combined<br>
+   __App Context__: Search & Reporting<br>
+   __Method__: DNS<br>
+   __Index__: nifidata<br>
 
-    Review
+ Review<br>
 ![TCP Data Input Review](img/8.2.1.png)
-    Done
+Done<br>
 
-Step 3: Index HTTP Event Collector Data
+Step 3: Index HTTP Event Collector Data<br>
 
-*   Settings --> Data Inputs --> HTTP Event Collector --> New Token --> Change the following settings:
+*   Settings --> Data Inputs --> HTTP Event Collector --> New Token --> Change the following settings:<br>
 
-    Select Source
-    Name: nifi_hec
+   Select Source<br>
+   Name: nifi_hec<br>
 
-    Input Settings
-    Sourcetype: Automatic
-    Select Allowed Indexes: nifidata
-    Default Index: nifidata
+   Input Settings<br>
+   Sourcetype: Automatic<br>
+   Select Allowed Indexes: nifidata<br>
+   Default Index: nifidata<br>
 
-    Review
-    ![HEC Data Input Review](img/8.2.2.png)
-    Submit
-    Note down the HEC Token Value (We will use it inside Nifi)
+   Review<br>
+   ![HEC Data Input Review](img/8.2.2.png)
+   Submit<br>
+   Note down the HEC Token Value (We will use it inside Nifi)<br>
 
 <a class="jump_target" name="8.3"></a>
 
 ### 8.3 Start Nifi UI
 
-Step 1: Pre-configuration
+Step 1: Pre-configuration<br>
 ```Ruby
 vi /opt/nifi-1.4.0/bin/nifi-env.sh
 vi /opt/nifi-1.4.0/conf/nifi.properties
 change settings: nifi.web.http.port=9090
 ```
-    Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.
+Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<br>
 ```Ruby
-/opt/nifi-1.4.0/bin/nifi.sh     [recommended method /etc/init.d/nifi start]
+/etc/init.d/nifi start
+[works but not recommended: /opt/nifi-1.4.0/bin/nifi.sh]
 ```
-Step 2: Browse to Nifi UI
+Step 2: Browse to Nifi UI<br>
 
-*   [http://localhost:9090/nifi/](http://localhost:9090/nifi/)
+*   [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
 Note:
 
 [https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
 
-Step 3: Import an Existing Template
+Step 3: Import an Existing Template<br>
 
-*   From Operate Palette (on the left), click Upload Template icon. Then Select Template “Splunk_HEC_TCP_RESTQuery.xml” from local computer (in this case).
-*   Drag the “Templates” window to the middle of the Canvas, Choose Template “Splunk_HEC_TCP_RESTQuery” (in this case).
+*   From Operate Palette (on the left), click Upload Template icon. Then Select Template “Splunk_HEC_TCP_RESTQuery.xml” from local computer (in this case).<br>
+*   Drag the “Templates” window to the middle of the Canvas, Choose Template “Splunk_HEC_TCP_RESTQuery” (in this case).<br>
 ![8.3 Upload and Drag the Template](img/8.3.1.png)
 
-*   Zoom in to see the details.
+*   Zoom in to see the details.<br>
 ![8.3 Zoom in for Details](img/8.3.2.png)
 
 <a class="jump_target" name="8.4"></a>
 
 ### 8.4 How to Configure Nifi Processors for Use Case – Manipulating Data before Consuming into Splunk
 
-On Nifi UI
+On Nifi UI<br>
 
-*   TailFile
-    Right Click TailFile Processor --> Configure --> Properties
-    File(s) to Tail: /opt/nifi-1.4.0/splunk_sample_data/access1.log
-    Note: This is the path where we store the TailFile in our container file system.
-*   SplitText
-    Right Click SplitText Processor --> Configure --> Properties
-    Line Split Count: 1
-    Note: This processor will split each line into a single event.
-*   ExtractText
-    Right Click ExtractText Processor --> Configure --> Properties
-    Status 3xx-5xx: .*?["][ ]([3,4,5][0-9][0-9])[ ]
-    Note: This processor will separate the events into 2 streams according to their status code. For events with status code matching the Regular Expression .*?["][ ]([3,4,5][0-9][0-9])[ ], they will be sent to the matched queue processor, otherwise will be sent to unmatched queue processor.
-*   PutSplunk TCP Status 2xx
-    Right Click PutSplunk TCP Status 2xx Processor --> Configure --> Properties
-    Hostname: localhost
-    Port: 9997 (Splunk TCP Port)
-    Protocol: TCP
-    Note: All the event data with status code 2xx from ExtractText Processor will be sent to Splunk using TCP Protocol
-*   Splunk HEC Status 3xx-5xx
-    Right Click Splunk HEC Status 3xx-5xx Processor --> Configure --> Properties
-    HTTP Method: POST Remote URL: [http://localhost:9088/services/collector/raw?sourcetype=access_combined](http://localhost:9088/services/collector/raw?sourcetype=access_combined)
-    Authorization: Splunk {Token Value} (from 8.2 Step 3)
-    X-Splunk-Request-Channel: {App specific UUID used by HEC -- generate your own using 'uuidgen' in Linux}
-    Note: Splunk HTTP Port is configured to be 9088 and all HTTP input from this port will have a defined sourcetype of access_combined.
+*   __TailFile__<br>
+   Right Click TailFile Processor --> Configure --> Properties<br>
+   File(s) to Tail: /opt/nifi-1.4.0/splunk_sample_data/access1.log<br>
+   Note: This is the path where we store the TailFile in our container file system.<br>
+*   __SplitText__<br>
+   Right Click SplitText Processor --> Configure --> Properties<br>
+   Line Split Count: 1<br>
+   Note: This processor will split each line into a single event.<br>
+*   __ExtractText__<br>
+   Right Click ExtractText Processor --> Configure --> Properties<br>
+   Status 3xx-5xx: .*?["][ ]([3,4,5][0-9][0-9])[ ] <br>
+   Note: This processor will separate the events into 2 streams according to their status code. For events with status code matching the Regular Expression .*?["][ ]([3,4,5][0-9][0-9])[ ], they will be sent to the matched queue processor, otherwise will be sent to unmatched queue processor.<br>
+*   PutSplunk TCP Status 2xx<br>
+   Right Click PutSplunk TCP Status 2xx Processor --> Configure -->Properties<br>
+   Hostname: localhost<br>
+   Port: 9997 (Splunk TCP Port)<br>
+   Protocol: TCP<br>
+   Note: All the event data with status code 2xx from ExtractText Processor will be sent to Splunk using TCP Protocol<br>
+*   Splunk HEC Status 3xx-5xx<br>
+   Right Click Splunk HEC Status 3xx-5xx Processor --> Configure --> Properties<br>
+   HTTP Method: POST Remote URL: [http://localhost:9088/services/collector/raw?sourcetype=access_combined](http://localhost:9088/services/collector/raw?sourcetype=access_combined)<br>
+   Authorization: Splunk {Token Value} (from 8.2 Step 3)<br>
+   X-Splunk-Request-Channel: {App specific UUID used by HEC -- generate your own using 'uuidgen' in Linux}<br>
+   Note: Splunk HTTP Port is configured to be 9088 and all HTTP input from this port will have a defined sourcetype of access_combined.<br>
 
 <a class="jump_target" name="8.5"></a>
 
