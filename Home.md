@@ -304,7 +304,9 @@ Step 3: Validate Effective MapReduce Jobs (or debug other issues)
 ![3.5 MapReduce Job Validation on Splunk Web](img/3.5.2.png)
 
 *   Option 2: On Splunk Web, Job (drop-down menu) Inspect Job search.log look for “job.name=SPLK_”
-*   Option 3: On ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)), Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
+*   Option 3: On ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster))<br>
+Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus -->
+SUCCEEDED<br>
 
 <a class="jump_target" name="3.6"></a>
 
