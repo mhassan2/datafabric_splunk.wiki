@@ -777,13 +777,11 @@ Step 2: Configure DB Inputs<br>
     __Catalog__: world<br>
     SQL Editor:
     ```SELECT * FROM `world`.`city` WHERE ID > ? ORDER BY ID ASC```
-    <br>
     __Input Type__: Rising<br>
     __Rising Column__: ID<br>
     __Checkpoint Value__: 0<br>
     __Timestamp__: Current Index Time<br>
-    Click: Execute SQL (make sure you can preview data before you move to next step)<br
-    >
+    Click:Execute SQL (make sure you can preview data before you move to next step)<br>
 
 ![6.5 SQL Query Settings](img/6.5.1.png)
 
