@@ -190,9 +190,7 @@ Step 3: Confirm the data in the file system
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/data
 ```
 ![3.3 Hadoop File Structure](img/3.3.1.png)
-*   Option 2 -Using NameNode Web Interface
-
-[http://localhost:50070/](http://localhost:50070) <br>
+*   Option 2 -Using NameNode Web Interface [http://localhost:50070/](http://localhost:50070)
 Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz
 
 Extra Step:
