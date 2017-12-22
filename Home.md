@@ -1070,7 +1070,7 @@ Step 2: Create Topic and Start Producer/Consumer<br>
 >> This is kafka_hec message 2
 >> This is kafka_hec message 3
 ```
-Step 3: Configure Kafka Connect<br>
+Step 3: Configure Kafka Connect (__beta product replacing kafa add-on__)<br>
 
 ```Ruby
 mkdir -p /opt/kafka_2.11-1.0.0/splunk_kafka_connect
