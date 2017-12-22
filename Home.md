@@ -983,8 +983,6 @@ Add Kafka Cluster<br>
 
 ![7.3 Forwarder Settings](img/7.3.2.png)
 
-    Click on Save<br>
-
 ![7.3 Overview of Splunk Add-on Kafka Settings](img/7.3.3.png)
 
 *   You can also view these settings using CLI under the following path:<br>
@@ -1024,7 +1022,7 @@ __All Token__: Enabled<br>
 *   Splunk Web --> Settings --> Data Input --> HTTP Event Collector --> New Token --> Change the following settings:<br>
 
 Select Source<br>
-   Name: kafka_hec_token<br>
+   __Name__: kafka_hec_token<br>
 
 Input Settings<br>
    __Source type__: Automatic<br>
@@ -1034,6 +1032,7 @@ Input Settings<br>
 Review<br>
 ![HTTP Event Collector Token Settings](img/7.4.1.png)
 Submit<br>
+
 Note down the Token Value (For example: 6F6A1A06-4C52-4208-BD50-9A32885518D6)<br>
 
 ![7.4 Token Value](img/7.4.2.png)
