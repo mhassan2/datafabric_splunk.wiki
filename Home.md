@@ -776,7 +776,7 @@ Step 2: Configure DB Inputs<br>
     __Connection__: mysql_local<br>
     __Catalog__: world<br>
     SQL Editor:
-    SELECT * FROM `world`.`city` WHERE ID > ? ORDER BY ID ASC<br>
+    SELECT * FROM \`world\`.\`city\` WHERE ID > ? ORDER BY ID ASC<br>
     __Input Type__: Rising<br>
     __Rising Column__: ID<br>
     __Checkpoint Value__: 0<br>
