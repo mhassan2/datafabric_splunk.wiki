@@ -73,7 +73,8 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
     Hadoop Yarn port: 8088<br>
     Hadoop HDFS port: 50070<br>
     Nifi port: 9090<br>
-    <div class="command">To prevent a service from staring set one or more evironmental variabels to "NO":(ex: MYSQL=NO)</div>
+    <div class="command">To prevent a service from staring set one or more evironmental variabels to "NO":</div>
+    (example: docker run ....  -e MYSQL=NO .... )
     NIFI<br>
     KAFA<br>
     HDFS<br>
