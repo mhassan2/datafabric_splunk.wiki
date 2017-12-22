@@ -210,33 +210,33 @@ Step 1: Collect the setting output of the following variables
 ```ruby
 which java
 ```
-__Output__: /usr/bin/java
+__Output__: /usr/bin/java<br>
 
 *   Hadoop Home
 
-__Output__: /opt/hadoop-2.9.0
+__Output__: /opt/hadoop-2.9.0<br>
 
 *   Hadoop Version
 
-__Output__: Hadoop 2.9.0 (Yarn)
+__Output__: Hadoop 2.9.0 (Yarn)<br>
 
 *   NameNode Port Value (File System)
 
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “fs.defaultFS”
 
-__Output__: hdfs://localhost:8020
+__Output__: hdfs://localhost:8020<br>
 
 *   Yarn Resource Manager Address
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<b>
 Look for the value of “yarn.resourcemanager.address”</div>
-__Output__: DF01:8032
+__Output__: DF01:8032<br>
 
 *   Yarn Resource Manager Scheduler Address
 
 Browse to ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “yarn.resourcemanager.scheduler.address”</div>
-__Output__: DF01:8030
+__Output__: DF01:8030<br>
 
 Step 2: Configure Splunk Provider for Hadoop
 
