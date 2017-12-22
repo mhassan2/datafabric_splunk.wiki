@@ -377,9 +377,9 @@ After the above steps, the final directory will be like this (run the following 
 ```
 ![4.2 HDFS File Directory](img/4.2.1.png)
 
-Step 2: Create Virtual Index and configure date extraction
+Step 2: Create Virtual Index and configure date extraction<br>
 
-Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index --> Change the following settings:
+Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index --> Change the following settings:<br>
 
 <div>Name: avrodata</div>
 
@@ -433,9 +433,9 @@ Time range picker: Since 8/1/17
 
 ### 4.3 How to Enable Report Acceleration
 
-Step 1: Run and Inspect a Search
+Step 1: Run and Inspect a Search<br>
 
-Run this search in splunk search bar:
+Run Search:<br>
 ```Go
 index=orders | stats avg(items{}.price) by items{}.category
 Time range picker: All time
@@ -443,11 +443,11 @@ Time range picker: All time
 *   Inspect Job: Job (drop-down menu) --> Inspect Job --> Note down runtime
     This search has completed and has returned 5 results by scanning 684,086 events in 84.194 seconds
 
-Step 2: Enable Acceleration
+Step 2: Enable Acceleration<br>
 
-*   Save As --> Report --> Average Price by Category --> Acceleration
-    Accelerate Report: Check
-    Summary Range: All Time
+*   Save As --> Report --> Average Price by Category --> Acceleration<br>
+    Accelerate Report: Check<br>
+    Summary Range: All Time<br>
 ![4.3 Report Acceleration](img/4.3.1.png)
 
 Step 3: Initial Inspection
