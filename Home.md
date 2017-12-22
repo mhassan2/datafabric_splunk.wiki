@@ -292,12 +292,6 @@ Error Workaround If you encounter the following error "Name Node is in Safe Mode
 ![3.5 Possible Error when Running MapReduce Job](img/3.5.1.png)
 
 *   Please run the following command to turn off safe mode.
-*   open a terminal and SSH into the container:
-```Ruby
-ssh -p2122 root@127.0.0.1
-password: (enter splunk123)
-```
-
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
 ```
