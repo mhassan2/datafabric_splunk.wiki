@@ -783,6 +783,7 @@ __Timestamp__: Current Index Time<br>
 Click:Execute SQL (make sure you can preview data before you move to next step)<br>
 
 ![6.5 SQL Query Settings](img/6.5.1.png)
+<br>
 set properties<br>
 
     Set Properties<br>
