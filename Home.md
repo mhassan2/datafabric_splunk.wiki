@@ -791,7 +791,7 @@ __Max Row to Retrieve__: 10000<br>
 __Fetch Size__: <blank><br>
 __Execution Frequency__: 3600<br>
 __Source Type__: mysql<br>
-__Index: mysqldata<br>
+__Index__: mysqldata<br>
 
 Finish<br>
 
@@ -821,10 +821,10 @@ Step 1: Populate the “summary” index
 
 Run this search in splunk search bar:
 ```Ruby
-| dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" | table ID | collect
+| dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" |table ID|collect
 ```
 
-&#x1F535; The collect command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
+&#x1F535; The __collect__ command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
 
 Step 2: View the current fields under summary index
 
@@ -833,14 +833,14 @@ Run this search in splunk search bar:
 index=summary
 ```
 
-&#x1F535; Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.
+&#x1F535; Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.<br>
 ![Report](img/6.6.1.png)
 
-Step 3: Create Lookup
+Step 3: Create Lookup<br>
 
 *   Splunk Web --> Splunk DB Connect --> Data Lab --> Lookups --> New Lookup
 
- Set Reference Search
+Set Reference Search
 Index=summary
 
 Set Lookup SQL
