@@ -10,23 +10,23 @@
 <a class="jump_target" name="1."></a>
 ## 1\. Introduction
 
-In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, RDBMS, Kafka and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!
+To assist our customers to integrate Splunk with Hadoop, RDBMS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, RDBMS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!
 
 ``` diff
 + Everything in this container is pre-configured and all repositories are pre-loaded with
-+ sample dataset.The exercises described below are for the purpose of demonstration
++ sample dataset.The exercises described below are for demonstration
 ```
 
 <a class="jump_target" name="1.1"></a>
 
 ### 1.1 Prerequisites
 
-*   Install Docker according to your operation system instructions.
-*   Follow instructions on this github repo to expand size of docker storage.
+*   Install Docker according to your operating system instructions.
+*   Follow instructions on this GitHub repo to expand the size of docker storage.
 *   Datasets Used: pre-loaded tutorial datasets.
 *   In this tutorial, the sandbox is to be installed on Docker container without GUI (graphical user interface), getting connected remotely using SSH.
 *   The operating system of this container is Debian Jessie.
-*   The IP address of this container is configured to be “127.0.0.1” and password required for all process in this tutorial is preset to be “splunk123” for root user.
+*   The IP address of this container is configured to be “127.0.0.1” and password required for all process in this tutorial is preset to be “splunk123” for the root user.
 
 <a class="jump_target" name="1.2"></a>
 
@@ -42,7 +42,7 @@ In an effort to assist our customers to integrate Splunk with Hadoop, RDBMS, Kaf
 
 ### 1.3 Note
 
-All the sample data have been loaded into the container in this tutorial according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.
+All the sample data have is loaded into the container in this tutorial according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.
 
 <a class="jump_target" name="2."></a>
 
@@ -342,7 +342,7 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 /etc/init.d/yarn start
 /etc/init.d/hadoop start
 ```
-&#x1F534;  _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. To stop ALL services in the container at the same time_
+&#x1F534;  _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following two commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. To stop ALL services in the container at the same time_
 
 ```Ruby
 supervisorctl stop all
@@ -493,7 +493,7 @@ Step 4: Re-inspection
 
 ### 5.1 Description
 
-This section will enable you to archive indexed data from Splunk to HDFS to meet your data retention policies without using valuable indexer space. Meanwhile, the archived data will still be searchable and this section will also show you how to search the archived data.
+This section will enable you to archive indexed data from Splunk to HDFS to meet your data retention policies without using valuable indexer space. Meanwhile, the archived data will still be searchable, and this section will also show you how to search the archived data.
 
 <a class="jump_target" name="5.2"></a>
 
@@ -639,7 +639,7 @@ ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 
 *   The sample MySQL database (world database) comes from the following link:
     [https://dev.mysql.com/doc/index-other.html](https://dev.mysql.com/doc/index-other.html)
-*   We have imported the above sample data into MySQL instance on the container. For instruction of loading data into MySQL, please refer to the following link:
+*   We have imported the above sample data into MySQL instance on the container. For instructions of loading data into MySQL, please refer to the following link:
     [https://dev.mysql.com/doc/world-setup/en/world-setup-installation.html](https://dev.mysql.com/doc/world-setup/en/world-setup-installation.html)
 *   The World Database Schema is as follows:
 
@@ -876,7 +876,7 @@ index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code Cit
 
 ### 7.1 Description
 
-This lab will enable you to consume messages from Kafka into a Splunk Indexer and you should be able to create a report based on Kafka data.<br>
+This lab will enable you to consume messages from Kafka into a Splunk Indexer, and you should be able to create a report based on Kafka data.<br>
 
 <a class="jump_target" name="7.2"></a>
 
@@ -886,7 +886,7 @@ This lab will enable you to consume messages from Kafka into a Splunk Indexer an
 
 Step 1: Start ZooKeeper Server<br>
 
-*   Kafka uses Zookeeper so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.<br>
+*   Kafka uses Zookeeper, so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.<br>
 ```Ruby
 /etc/init.d/zookeeper start
 [works but not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
@@ -1076,7 +1076,7 @@ Step 3: Configure Kafka Connect (__beta product replacing kafa add-on__)<br>
 mkdir -p /opt/kafka_2.11-1.0.0/splunk_kafka_connect
 ```
 
-*   Copy Splunk Kafka Connect into the container. From your docker host run:<br>
+*   Copy Splunk Kafka Connect to the container. From your docker host run:<br>
 ```Ruby
 docker cpkafka-connect-splunk.tar.gz DF01:/tmp/
 ```
@@ -1131,7 +1131,7 @@ This section we will demonstrate two use cases:<br>
 
 The first use case will enable you to consume messages from Apache Nifi with the ability to manipulate the messages before consuming them into Splunk indexer. In this section, we will have sample web access combined data with different status codes. Events with unsuccessful status codes will be sent to Splunk through HTTP Event Collector, others will be sent to Splunk through TCP Protocol.<br>
 
-The second use case will demonstrate how to use Apache Nifi to extract data from Splunk (REST API) to populate data into external platforms, such as Hadoop, Databases, etc. In this specific case, we extract data from Splunk to populate data into Kafka. We will be able see the extracted data on our Kafka consumer on Terminal.<br>
+The second use case will demonstrate how to use Apache Nifi to extract data from Splunk (REST API) to populate data into external platforms, such as Hadoop, Databases, etc. In this specific case, we extract data from Splunk to populate data into Kafka. We will be able to see the extracted data on our Kafka consumer on Terminal.<br>
 
 <a class="jump_target" name="8.2"></a>
 
@@ -1339,7 +1339,7 @@ Step 3: View the data output on Kafka Consumer (Terminal on the bottom right bel
 
 ![8.7 Final Layout of Terminals](img/8.7.1.png)
 
-*   Note: The consumer should keep running until we kill it explicitly using “Control-C”. It is highly recommendeded to stop it shortly after to examine the data.<br>
+*   Note: The consumer should keep running until we kill it explicitly using “Control-C”. It is highly recommended to stop it shortly after to examine the data.<br>
 
 <a class="jump_target" name="9."></a>
 
@@ -1349,7 +1349,7 @@ Step 3: View the data output on Kafka Consumer (Terminal on the bottom right bel
 
 ### 9.1 Report Overview
 
-*   So far, we have created reports from data from Hadoop, MySQL, Nifi and Splunk itself (index=splunkaccesscombine). We can view them under Splunk Web --> Reports.<br>
+*   So far, we have created reports from data from Hadoop, MySQL, Nifi, and Splunk itself (index=splunkaccesscombine). We can view them under Splunk Web --> Reports.<br>
 ![9.1 Report Overview](img/9.1.1.png)
 
 <a class="jump_target" name="9.2"></a>
