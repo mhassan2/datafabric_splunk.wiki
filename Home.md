@@ -1001,7 +1001,6 @@ Run search [time range: All]:<br>
 ```Go
 index=kafkadata sourcetype="kafka:topicEvent"
 ```
-Note:<br>
 
 ![7.3 Search Kafka Data on Splunk](img/7.3.4.png)
 
@@ -1029,9 +1028,10 @@ Input Settings<br>
    __Select Allowed Indexes__: kafkadata<br>
    __Default Index__: kafkadata<br>
 
-Review<br>
+Click on Review<br>
 ![HTTP Event Collector Token Settings](img/7.4.1.png)
-Submit<br>
+
+Click on Submit<br>
 
 Note down the Token Value (For example: 6F6A1A06-4C52-4208-BD50-9A32885518D6)<br>
 
