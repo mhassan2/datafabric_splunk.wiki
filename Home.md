@@ -597,13 +597,12 @@ Step 4: Examine the Archived Data<br>
 
 *   Hadoop File System Overview: [http://localhost:50070](http://localhost:50070)<br>
 Utilities (drop-down menu) --> Browse the file system --> user --> root --> archive --> splunkaccesscombine_archive --> archive_v3 --> splunkaccesscombine --> 5C8557B3-E95C-4FA2-8817-3EF29196C006 --> 1434931200_1433548800 --> 1434240000_1433548800 --> db_1433926501_1433810160_0 --> journal.gz <br>
-<br>
 
 ![5.3 Hadoop File System Overview](img/5.3.5.png)
 
 Step 5: Verify the Archived Data are Searchable<br>
 
-Run search:
+Run search:<br>
 ```Go
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 Time range picker: All time
