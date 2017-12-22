@@ -263,10 +263,9 @@ Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index<br>
 
 Step 1: Run a Splunk Analytics for Hadoop Search
 
-*   Run Search
+*   Run Search [time range: All]<br>
 ```Go
 index = orders
-Time range: All time
 ```
 We will be able to see all the field/value pairs.<br>
 
@@ -411,18 +410,16 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 
 Step 3: Validate Performance Improvement<br>
 
-Run Search:<br>
+Run Search [time range: All]:<br>
 ```Go
 index=avrodata | top limit=20 ip
-Time range picker: All time
 ```
 <div>Job --> Inspect Job --> Note down runtime</div>
 <div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
 
-Run this search in splunk search bar:
+Run Search [time range: All. Time range: Since 8/1/17]:<br>
 ```Ruby
 index=avrodata | top limit=20 ip
-Time range picker: Since 8/1/17
 ```
 
 <div>Job --> Inspect Job --> Note down runtime</div>
@@ -435,10 +432,9 @@ Time range picker: Since 8/1/17
 
 Step 1: Run and Inspect a Search<br>
 
-Run Search:<br>
+Run Search [time range: All]:<br>
 ```Go
 index=orders | stats avg(items{}.price) by items{}.category
-Time range picker: All time
 ```
 *   Inspect Job: Job (drop-down menu) --> Inspect Job --> Note down runtime
     This search has completed and has returned 5 results by scanning 684,086 events in 84.194 seconds
@@ -535,11 +531,11 @@ Step 4: Examine the Indexer
 
 *   Settings --> Indexes --> splunkaccesscombine
 
-Run search:
+Run search [time range: All]:<br>
 ```Go
-index=splunkaccesscombine, time range picker “All time”
+index=splunkaccesscombine
 ```
-Run search:
+Run search [time range: All]:<br>
 ```Go
 index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
 ```
@@ -603,11 +599,9 @@ Utilities (drop-down menu) --> Browse the file system --> user --> root --> arch
 
 Step 5: Verify the Archived Data are Searchable<br>
 
-Run search:<br>
+Run search [time range: All. Visualization: Column Chart]:<br>
 ```Go
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
-Time range picker: All time
-Visualization: Column Chart
 ```
 *   Save As Report: Top 5 Status Type Archive – Hadoop Data Roll
             Permissions: All Apps
@@ -797,7 +791,7 @@ Finish<br>
 
 Step 3: Validate DB Inputs<br>
 
-Run Search:<br>
+Run Search [time range: All]:<br>
 ```
 index=mysqldata
 ```
@@ -819,7 +813,7 @@ Extra Step for Debugging
 
 Step 1: Populate the “summary” index
 
-Run this search in splunk search bar:
+Run search [time range: All]:<br>
 ```Ruby
 | dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" |table ID|collect
 ```
@@ -828,7 +822,7 @@ Run this search in splunk search bar:
 
 Step 2: View the current fields under summary index
 
-Run this search in splunk search bar:
+Run Search [time range: All]:<br>
 ```Go
 index=summary
 ```
@@ -866,10 +860,9 @@ You can see the generated dbxlookup command under Summary now
 
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database
 
-Run this search in splunk search bar:
+Run Search [time range: All]:
 ``` Go
 index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
-Time range picker: All time
 ```
 
 *   Validate the enriched table:
@@ -999,7 +992,7 @@ vi kafka_forwarder_credentials.conf
 
 Step 4: Search Kafka Data on Splunk
 
-Run search:
+Run search [time range: All]:<br>
 ```Go
 index=kafkadata sourcetype="kafka:topicEvent"
 ```
@@ -1111,7 +1104,7 @@ Note: For mass message input, please refer to the HA section of the documentatio
 
 Step 4: Validate Kafka HEC Input on Splunk
 
-Run this search in splunk search bar:
+Run Search [time range: All]:<br>
 ```Go
 index = kafkadata sourcetype=access_combined
 ```
@@ -1254,21 +1247,21 @@ Note:
 
 Step 2: Validate input on Splunk
 
-Run this search in splunk search bar:
+Run Search [time range: All]:<br>
 ```Go
 index=nifidata
 ```
     This is an overview of all data from Nifi. We can notice there are 2 sources.
 ![8.5 Overview of All Data from Nifi](img/8.5.2.png)
 
-Run this search in splunk search bar:
+Run Search [time range: All]:<br>
 ```Go
 index=nifidata status=2*
 ```
     We can notice there is only 1 source now. All the events with status code 2xx come from source = tcp:9997
 ![8.5 Nifi Data with Status Code 2xx](img/8.5.3.png)
 
-Run this search in splunk search bar:
+Run Search [time range: All]:<br>
 ```Go
 index=nifidata NOT status=2*
 ```
@@ -1277,13 +1270,14 @@ index=nifidata NOT status=2*
 
 Step 3: Create a Splunk Report
 
-Run this search in splunk search bar:
+Run Search [time range: All]:<br>
 ```Go
 index="nifidata" source="http:nifi_hec" | top limit=10 status
+```
 Visualization: Bar Chart
 Save As Report: Top Errors Status Code - Nifi
 Permissions: All Apps
- ```
+
 ![8.5 Top Nifi Status Code Report](img/8.5.5.png)
 
 <a class="jump_target" name="8.6"></a>
