@@ -422,7 +422,7 @@ index=avrodata | top limit=20 ip
 <div>Job --> Inspect Job --> Note down runtime</div>
 <div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
 
-:mag_right: Run splunk search [__Time range__: ALL. Time range: Since 8/1/17]:<br>
+:mag_right: Run splunk search [__Time range__: since 8/1/17]:<br>
 ```Ruby
 index=avrodata | top limit=20 ip
 ```
