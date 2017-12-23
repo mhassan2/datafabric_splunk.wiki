@@ -1207,6 +1207,7 @@ Step 3: Import an Existing Template<br>
 
 *   From Operate Palette (on the left), click Upload Template icon. Then Select Template “Splunk_HEC_TCP_RESTQuery.xml” from local computer (in this case).<br>
 *   Drag the “Templates” window to the middle of the Canvas, Choose Template “Splunk_HEC_TCP_RESTQuery” (in this case).<br>
+
 ![8.3 Upload and Drag the Template](img/8.3.1.png)
 
 *   Zoom in to see the details.<br>
@@ -1222,21 +1223,25 @@ On Nifi UI<br>
    Right Click TailFile Processor --> Configure --> Properties<br>
    File(s) to Tail: /opt/nifi-1.4.0/splunk_sample_data/access1.log<br>
    Note: This is the path where we store the TailFile in our container file system.<br>
+
 *   __SplitText__<br>
    Right Click SplitText Processor --> Configure --> Properties<br>
    Line Split Count: 1<br>
    Note: This processor will split each line into a single event.<br>
+
 *   __ExtractText__<br>
    Right Click ExtractText Processor --> Configure --> Properties<br>
    Status 3xx-5xx: .*?["][ ]([3,4,5][0-9][0-9])[ ] <br>
    Note: This processor will separate the events into 2 streams according to their status code. For events with status code matching the Regular Expression .*?["][ ]([3,4,5][0-9][0-9])[ ], they will be sent to the matched queue processor, otherwise will be sent to unmatched queue processor.<br>
-*   PutSplunk TCP Status 2xx<br>
+
+*  __PutSplunk TCP Status 2xx__<br>
    Right Click PutSplunk TCP Status 2xx Processor --> Configure -->Properties<br>
    Hostname: localhost<br>
    Port: 9997 (Splunk TCP Port)<br>
    Protocol: TCP<br>
    Note: All the event data with status code 2xx from ExtractText Processor will be sent to Splunk using TCP Protocol<br>
-*   Splunk HEC Status 3xx-5xx<br>
+
+*   __Splunk HEC Status 3xx-5xx__<br>
    Right Click Splunk HEC Status 3xx-5xx Processor --> Configure --> Properties<br>
    HTTP Method: POST Remote URL: [http://localhost:9088/services/collector/raw?sourcetype=access_combined](http://localhost:9088/services/collector/raw?sourcetype=access_combined)<br>
    Authorization: Splunk {Token Value} (from 8.2 Step 3)<br>
