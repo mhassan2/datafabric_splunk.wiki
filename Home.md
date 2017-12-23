@@ -1260,6 +1260,7 @@ Note:
 
 *   Wait for a few seconds before starting the next one and pay attention to the byte change under Read/Write row.
 *   By default, the TailFile processor only run once to process the data in "access1.log". If you want to re-test the nifi processors, please STOP TailFile processor first, then right click TailFile processor --> Configure --> Properties --> change the “File(s) to Tail” to “/opt/nifi-1.4.0/splunk_sample_data/access2.log” or vice versa. We have the same data in both file “access1.log” and “access2.log” for your testing. You can easily switch between these two files.
+
 ![8.5 Start Nifi Processors](img/8.5.1.png)
 
 Step 2: Validate input on Splunk
@@ -1303,9 +1304,9 @@ __Permissions__: All Apps<br>
 
 On Nifi UI<br>
 
-*   GetSplunk<Br>
+*  __GetSplunk__<Br>
 
-*   PublishKafka<br>
+*   __PublishKafka__<br>
 
 <a class="jump_target" name="8.7"></a>
 
