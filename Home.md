@@ -10,7 +10,7 @@
 <a class="jump_target" name="1."></a>
 ## 1\. Introduction
 
-To assist our customers to integrate Splunk with Hadoop, MySQL RDMBS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, MySQL RDMBS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!
+In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMBS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, MySQL RDMBS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!<br>
 
 ``` diff
 + Everything in this container is pre-configured and all repositories are pre-loaded with
@@ -24,9 +24,11 @@ To assist our customers to integrate Splunk with Hadoop, MySQL RDMBS, Kafka, Nif
 *   Install Docker according to your operating system instructions.
 *   Follow instructions on this GitHub repo to expand the size of docker storage.
 *   Datasets Used: pre-loaded tutorial datasets.
-*   In this tutorial, the sandbox is to be installed on Docker container without GUI (graphical user interface), getting connected remotely using SSH.
-*   The operating system of this container is Debian Jessie.
-*   The IP address of this container is configured to be “127.0.0.1” and password required for all process in this tutorial is preset to be “splunk123” for the root user.
+*   In this tutorial, the sandbox is to be installed on Docker container without GUI (graphical user interface).
+*   The build image uses Debian Jessie.
+*   By default the container is binded to *docker-host's* loopback address 127.0.0.1
+*   Inside the container, many services using *container's* loopback address
+*   Password required for all process in this tutorial is preset to be “splunk123” for the root user.
 
 <a class="jump_target" name="1.2"></a>
 
@@ -65,9 +67,8 @@ Step 2: Data Fabric Integration project can be found here [https://github.com/mh
 ```go
 docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 -p 9090:9090 -p 50070:50070 -p 8042:8042 -p 19888:19888 -e NIFI="NO" -e KAFKA="NO" -e ZK="NO" splunknbox/splunk_datafabric
 ```
-&#x1F535; It takes about 45 seconds for all services to start (and
-configure)<br>
-*   That process takes around 5 minutes (100MB intenet connection) and you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" once you are done
+*   At this point you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" message once you are done.<br>
+&#x1F535; If you enable all services and this is your first run please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immrdiate.<br>
 
 *   Explanation of ports used in docker run command:<br>
     Splunk port: 8000<br>
