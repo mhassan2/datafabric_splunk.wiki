@@ -651,7 +651,7 @@ ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 
 ![6.2 The World Database Schema](img/6.2.1.png)
 
-*   To get familiar with the Sample Data, please run the following commands after SSH into container:
+*   To get familiar with the Sample Data, please run the following commands after logging into container:
 ```perl
 /etc/init.d/mysql start
 mysql -u root -p
@@ -900,7 +900,7 @@ Step 1: Start ZooKeeper Server<br>
 
 Step 2: Start Kafka Server<br>
 
-*   Open ANOTHER Terminal/Shell and SSH into container<br>
+*   Login into container<br>
 ```Ruby
 /etc/init.d/kafka start
 [works but not recommended:  /op/tkafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
@@ -908,7 +908,7 @@ Step 2: Start Kafka Server<br>
 
 Step 3: Create a Topic<br>
 
-*   Open ANOTHER Terminal/Shell and SSH into container<br>
+*   Login into container<br>
 
 ```Ruby
 /opt/tkafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
@@ -922,7 +922,7 @@ Step 3: Create a Topic<br>
 Step 4: Send Some Messages<br>
 
 *   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.<br>
-*   Open ANOTHER Terminal/Shell and SSH into container<br>
+*   Login into container<br>
 ```Ruby
 /opttkafka_2.11-1.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
 ```
@@ -932,7 +932,7 @@ Step 4: Send Some Messages<br>
 Step 5: Start a Consumer<br>
 
 *   Kafka also has a command line consumer that will dump out messages to standard output.<br>
-*   Open ANOTHER Terminal/Shell and SSH into container<Br>
+*   Login into container<Br>
 ```Ruby
 kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
 ```
