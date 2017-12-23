@@ -138,7 +138,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 
 ### 3.1 Description
 
-This lab will enable you to configure Splunk Analytics for Hadoop with Yarn. At the end of this section, you should be able to create a report running MapReduce Job.
+This lab will enable you to configure _Splunk Analytics for Hadoop_ with Yarn. At the end of this section, you should be able to create a report running MapReduce Job.
 
 <a class="jump_target" name="3.2"></a>
 
@@ -206,7 +206,7 @@ Extra Step:<br>
 ```
 <a class="jump_target" name="3.4"></a>
 
-### 3.4 How to Configure Splunk Analytics for Hadoop
+### 3.4 How to Configure _Splunk Analytics for Hadoop_
 
 Step 1: Collect the setting output of the following variables<br>
 
@@ -263,9 +263,9 @@ Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index<br>
 
 <a class="jump_target" name="3.5"></a>
 
-### 3.5 How to Run a Splunk Analytics for Hadoop Search and Validate Effective MapReduce Jobs
+### 3.5 How to Run a _Splunk Analytics for Hadoop_ Search and Validate Effective MapReduce Jobs
 
-Step 1: Run a Splunk Analytics for Hadoop Search
+Step 1: Run a _Splunk Analytics for Hadoop_ Search
 
 :mag_right: Run splunk search [__Time range__: ALL]<br>
 ```Go
