@@ -111,7 +111,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 
 <a class="jump_target" name="2.2"></a>
 
-![line_768px.png](wiki/img/line_768px.png)
+![line_768px.png](wiki/img/line_768px-new.png)
 
 ### 2.2 How to Start / Stop Splunk
 

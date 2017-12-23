@@ -1,5 +1,6 @@
 add shaw to images using imagemagic :
 for filename in ./*;do convert $filename -bordercolor white -border 13 \( +clone -background black -shadow 80x3+2+2 \) +swap -background white -layers merge +repage $filename;done
-
+identify info: img/logo.png
+convert logo.png -resize 600x logo-new.png
 
 git add . ; git commit -m "editing"; git push
