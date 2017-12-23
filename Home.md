@@ -744,7 +744,8 @@ Click “Open in Search”<Br>
 
 Step 2: Process Data Further<br>
 
-*   To demo data processing further, we can calculate popular languages in the world by the following search command:<br>
+*   To demo data processing further, calculate popular languages in the world.<br>
+:mag_right: Run splunk search [__Time range__: ALL]<br>
 ```Ruby
 | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
 ```
