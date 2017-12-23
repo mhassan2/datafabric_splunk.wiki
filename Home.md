@@ -687,7 +687,7 @@ Step 1: General Settings<br>
 
 *   Splunk Web --> Splunk DB Connect --> Configuration --> Settings -->
     General<br>
-    JRE Installation Path(JAVA_HOME): /usr/lib/jvm/java-8-oracle<br>
+    __JRE Installation Path(JAVA_HOME)__: /usr/lib/jvm/java-8-oracle<br>
 
 Step 2: Drivers Settings<br>
 
@@ -698,9 +698,9 @@ Step 3: Databases Identities<br>
 
 *   Splunk Web --> Splunk DB Connect --> Configuration --> Databases --> Identities --> New Identity<br>
 
-    Identity Name: mysql_user<br>
-    Username: root (your MySQL username)<br>
-    Password: splunk123 (your MySQL password)<br>
+    __Identity Name__: mysql_user<br>
+    __Username__: root (your MySQL username)<br>
+    __Password__: splunk123 (your MySQL password)<br>
 
 ![6.3 Database Identity Settings](img/6.3.1.png)
 
@@ -708,21 +708,19 @@ Step 4: Databases Connections<br>
 
 *   Splunk Web --> Splunk DB Connect --> Configuration --> Databases --> Connections --> New Connection<br>
 
-    Settings<br>
-    ```
-    Connection Name: mysql_local
-    Identity: mysql_user
-    Connection Type: MySQL
-    Host: localhost
-    Port: 3306
-    Default Database: world
+Settings<br>
+__Connection Name__: mysql_local<br>
+__Identity__: mysql_user<Br>
+__Connection Type__: MySQL<br>
+__Host__: localhost<Br>
+__Port__: 3306<br>
+__Default Database__: world<br>
 
-    Permissions
-    Application: Splunk DB Connect
-    Sharing: Global
-    ```
+Permissions<br>
+__Application__: Splunk DB Connect<br>
+__Sharing__: Global<Br>
 
-    <div>Click Save</div>
+ <div>Click Save</div>
 
 ![6.3 Database Connection Settings](img/6.3.2.png)
 
@@ -730,16 +728,17 @@ Step 4: Databases Connections<br>
 
 ### 6.4 How to Run dbxquery Command
 
-Splunk DB Connect provides the dbxquery command for executing SQL statements and stored procedures within Splunk Enterprise searches and dashboards. You can use SQL explorer to edit your query or write the dbxquery based on the syntax below.
+Splunk DB Connect provides the dbxquery command for executing SQL statements and stored procedures within Splunk Enterprise searches and dashboards. You can use SQL explorer to edit your query or write the dbxquery based on the syntax below.<br>
 
-Step 1: Create dbxquery
+Step 1: Create dbxquery<br>
 
-*   Splunk Web --> Splunk DB Connect --> Data Lab --> SQL Explorer
+*   Splunk Web --> Splunk DB Connect --> Data Lab --> SQL Explorer<br>
 
-    Connection: mysql_local
-    Catalog: world
-    Table: countrylanguage
-    Click “Open in Search”
+__Connection__: mysql_local<br>
+__Catalog__: world<Br>
+__Table__: countrylanguage<br>
+
+Click “Open in Search”<Br>
 
 ![6.4 Dbxquery](img/6.4.1.png)
 
