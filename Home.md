@@ -532,6 +532,7 @@ Step 3: Index the Raw Data
     Switch to: Index Once
     Input Settings Index: splunkaccesscombine
     Review should look like:<br>
+
 ![5.2 Splunkaccesscombine Input Review](img/5.2.1.png)
 
 Step 4: Examine the Indexer
