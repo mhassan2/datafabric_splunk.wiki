@@ -82,14 +82,14 @@ configure)<br>
     MYSQL<br>
     ZK<br>
 
-*   Login into the container using SSH :
+*   Login into the container using native docker command (preferred):<br>
 ```Go
+docker exec -ti DF01 /bin/bash
+```
+*   Alternativly you can also login into the container using ssh:<br>
+```Ruby
 ssh -p 2122 root@localhost
 password: (enter splunk123)
-```
-*   Alternativly you can also login into the container using:
-```Ruby
-docker exec -ti DF01 /bin/bash
 ```
 &#x1F534;  _PLEASE DO NOT DISALBE SSH. Even though docker best practices is not
 to install sshd,however, Hadoop uses rsync (sshd) to communicate to the nodes.
@@ -128,7 +128,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 <div class="command">Username: admin</div>
 <div class="command">Password: splunk123</div>
 <br>
-&#x1F535; Even though it says “The Splunk web interface is at http://DF01:8000” after you start Splunkd, that IP address is for accessing Splunk Web inside the container. To access Splunk Web on host machine browser, please use [http://localhost:8000/](http://localhost:8000/).
+&#x1F535; When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (ie. laptop) use [http://localhost:8000/](http://localhost:8000/).
 
 <a class="jump_target" name="3."></a>
 
