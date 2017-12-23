@@ -651,7 +651,7 @@ ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 
 ![6.2 The World Database Schema](img/6.2.1.png)
 
-*   To get familiar with the Sample Data, please run the following commands after logging into container:
+*   To get familiar with the Sample Data, please run the following commands after login into container:
 ```perl
 /etc/init.d/mysql start
 mysql -u root -p
