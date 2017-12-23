@@ -59,6 +59,7 @@ Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
 OSX: https://docs.docker.com/docker-for-mac/install/<br>
 *   Click on the Docker icon (OSX)<br>
 *   Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:<br>
+
 ![2.1.2.png](wiki/img/2.1.2.png)
 
 Step 2: Data Fabric Integration project can be found here [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk).
@@ -196,6 +197,7 @@ Step 3: Confirm the data in the file system<br>
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/data
 ```
 ![3.3 Hadoop File Structure](img/3.3.1.png)
+
 *   Option 2 -Using NameNode Web Interface [http://localhost:50070/](http://localhost:50070)<br>
 Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz<br>
 
@@ -390,13 +392,13 @@ Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual 
 <div>Provider: hadoop_provider</div>
 
 *   Path:<br>
-    __Path to data in HDFS__:
+__Path to data in HDFS__:
     ```/user/root/data/avro```<br>
-    __Recursively process the directory__:
-    ```checked```<br>
-    __Whitelist__:
-    ``` \.avro$ ```<br>
-    __Customized timestamp format__:
+__Recursively process the directory__:
+  ```checked```<br>
+ __Whitelist__:
+``` \.avro$ ```<br>
+__Customized timestamp format__:
     ```checked```<br>
 
 *   Time:<br>
@@ -470,9 +472,11 @@ Step 4: Re-inspection
 
 *   Job Inspector
     Job --> Inspect Job --> Check to see whether output comes from erp.hadoop_provider.cache.bytes
+
 ![4.4 Report Acceleration Job Inspector](img/4.4.1.png)
 
 *   Splunk Web --> Settings --> Report Acceleration Summaries --> (click) Summary ID
+
 ![4.4 Report Acceleration Summaries](img/4.4.2.png)
 
 *   Navigate to the HDFS Path “/user/root/splunkmr/cache” to examine the file Splunk created and is storing under this directory using command:
@@ -564,10 +568,11 @@ Step 1:
 ![5.3 Archived Index Setting](img/5.3.1.png)
 
 Step 2:
-*   Settings --> Virtual Indexes --> Archived Indexes --> Max Bandwidth (Provider) --> Get Redirected to Providers Setting Interface --> Change the following settings under Archiving Settings
+*   Settings --> Virtual Indexes --> Archived Indexes --> Max Bandwidth (Provider) --> Get Redirected to Providers Setting Interface --> Change the following settings under Archiving Settings<br>
 
-    Tick: Enable Archive Bandwidth Throtting
-    Max Archiving Bandwidth: 1 Mbit/s
+__Tick__: Enable Archive Bandwidth Throtting<br>
+__Max Archiving Bandwidth__: 1 Mbit/s<br>
+
 ![5.3 Archiving Settings](img/5.3.2.png)
 
 Step 3: Manually Trigger the Archiving Process
@@ -832,6 +837,7 @@ index=summary
 ```
 
 &#x1F535; Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.<br>
+
 ![Report](img/6.6.1.png)
 
 Step 3: Create Lookup<br>
@@ -873,6 +879,7 @@ index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code Cit
 *   Validate the enriched table:<br>
 
 ![Report](img/6.6.4.png)
+
 *   Save As Report: World City Population DB Lookup - MySQL<br>
     Permissions: All Apps<br>
 
@@ -1160,6 +1167,7 @@ Step 2: Index TCP Data<br>
    __Index__: nifidata<br>
 
  Review<br>
+
 ![TCP Data Input Review](img/8.2.1.png)
 
 Done<br>
@@ -1211,6 +1219,7 @@ Step 3: Import an Existing Template<br>
 ![8.3 Upload and Drag the Template](img/8.3.1.png)
 
 *   Zoom in to see the details.<br>
+
 ![8.3 Zoom in for Details](img/8.3.2.png)
 
 <a class="jump_target" name="8.4"></a>
@@ -1270,6 +1279,7 @@ Step 2: Validate input on Splunk
 index=nifidata
 ```
 This is an overview of all data from Nifi. We can notice there are 2 sources.<br>
+
 ![8.5 Overview of All Data from Nifi](img/8.5.2.png)
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
@@ -1277,6 +1287,7 @@ This is an overview of all data from Nifi. We can notice there are 2 sources.<br
 index=nifidata status=2*
 ```
 We can notice there is only 1 source now. All the events with status code 2xx come from source = tcp:9997<br>
+
 ![8.5 Nifi Data with Status Code 2xx](img/8.5.3.png)
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
@@ -1284,6 +1295,7 @@ We can notice there is only 1 source now. All the events with status code 2xx co
 index=nifidata NOT status=2*
 ```
 We can notice there is only 1 source now. All the events with status code 3xx – 5xx come from source = http:nifi_hec.<br>
+
 ![8.5 Nifi Data with Status Code 3xx-5xx](img/8.5.4.png)
 
 Step 3: Create a Splunk Report
