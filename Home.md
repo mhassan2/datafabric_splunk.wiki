@@ -138,7 +138,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 
 ### 3.1 Description
 
-This section will enable you to configure Splunk Analytics for Hadoop with Yarn. At the end of this section, you should be able to create a report running MapReduce Job.
+This lab will enable you to configure Splunk Analytics for Hadoop with Yarn. At the end of this section, you should be able to create a report running MapReduce Job.
 
 <a class="jump_target" name="3.2"></a>
 
@@ -359,7 +359,7 @@ supervisorctl stop all
 
 ### 4.1 Description
 
-This section will enable you to measure the performance improvement you gain with Report Acceleration and with extracting time from HDFS. The goal of the date-time extraction before searching is to improve performance by narrowing down the size of data being searched and analyzed.
+This lab will enable you to measure the performance improvement you gain with Report Acceleration and with extracting time from HDFS. The goal of the date-time extraction before searching is to improve performance by narrowing down the size of data being searched and analyzed.
 
 <a class="jump_target" name="4.2"></a>
 
@@ -497,7 +497,7 @@ Step 4: Re-inspection
 
 ### 5.1 Description
 
-This section will enable you to archive indexed data from Splunk to HDFS to meet your data retention policies without using valuable indexer space. Meanwhile, the archived data will still be searchable, and this section will also show you how to search the archived data.
+This lab will enable you to archive indexed data from Splunk to HDFS to meet your data retention policies without using valuable indexer space. Meanwhile, the archived data will still be searchable, and this section will also show you how to search the archived data.
 
 <a class="jump_target" name="5.2"></a>
 
@@ -624,7 +624,7 @@ Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEED
 
 ### 6.1 Description
 
-This section will enable you to Query MySQL database using Splunk DB Connect. We will configure SQL Explorer (dbxquery), DB Inputs, DB Lookups. In the meanwhile, we should also be able to create a report using data from remote database.
+This lab will enable you to Query MySQL database using Splunk DB Connect. We will configure SQL Explorer (dbxquery), DB Inputs, DB Lookups. In the meanwhile, we should also be able to create a report using data from remote database.
 
 &#x1F535; For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
 *   You can view the settings using CLI under the following path:
@@ -1131,7 +1131,7 @@ index = kafkadata sourcetype=access_combined
 
 ### 8.1 Description
 
-This section we will demonstrate two use cases:<br>
+This lab we will demonstrate two use cases:<br>
 
 The first use case will enable you to consume messages from Apache Nifi with the ability to manipulate the messages before consuming them into Splunk indexer. In this section, we will have sample web access combined data with different status codes. Events with unsuccessful status codes will be sent to Splunk through HTTP Event Collector, others will be sent to Splunk through TCP Protocol.<br>
 
