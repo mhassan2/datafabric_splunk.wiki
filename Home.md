@@ -541,7 +541,7 @@ Run search [__Time range__: ALL]:<br>
 index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
 ```
 ```Ruby
-Select Visualization: Column Chart
+Select __Visualization__: Column Chart
 Save As Report: Top 5 Status Type - Splunk
 Permissions: All Apps
 ```
@@ -600,7 +600,7 @@ Utilities (drop-down menu) --> Browse the file system --> user --> root --> arch
 
 Step 5: Verify the Archived Data are Searchable<br>
 
-Run search [__Time range__: ALL. Visualization: Column Chart]:<br>
+Run search [__Time range__: ALL. __Visualization__: Column Chart]:<br>
 ```Go
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 ```
@@ -1289,7 +1289,7 @@ Run Search [__Time range__: ALL]:<br>
 ```Go
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 ```
-Visualization: Bar Chart<br>
+__Visualization__: Bar Chart<br>
 Save As Report: Top Errors Status Code - Nifi<br>
 Permissions: All Apps<br>
 
