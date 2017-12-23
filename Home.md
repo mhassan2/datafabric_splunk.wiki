@@ -57,17 +57,18 @@ All the sample data have is loaded into the container in this tutorial according
 Step 1: Download and Install on your host operating system<br>
 Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
 OSX: https://docs.docker.com/docker-for-mac/install/<br>
-*   Click on the Docker icon (OSX)
+*   Click on the Docker icon (OSX)<br>
 *   Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:<br>
 ![2.1.2.png](wiki/img/2.1.2.png)
 
 Step 2: Data Fabric Integration project can be found here [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk).
 
-*   Pull the image and run the container (~5 minutes for the first pull):
+*   Pull the image and run the container (~5 minutes for the first pull):<br>
 ```go
 docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 -p 9090:9090 -p 50070:50070 -p 8042:8042 -p 19888:19888 -e NIFI="NO" -e KAFKA="NO" -e ZK="NO" splunknbox/splunk_datafabric
 ```
 *   At this point you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" message once you are done.<br>
+
 &#x1F535; If you enable all services and this is your first run please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immrdiate.<br>
 
 *   Explanation of ports used in docker run command:<br>
