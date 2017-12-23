@@ -902,7 +902,6 @@ Step 1: Start ZooKeeper Server<br>
 
 Step 2: Start Kafka Server<br>
 
-*   Login into container<br>
 ```Ruby
 /etc/init.d/kafka start
 [works but not recommended:  /op/tkafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
