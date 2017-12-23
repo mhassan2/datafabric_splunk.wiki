@@ -94,7 +94,7 @@ ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
 &#x1F534;  _PLEASE DO NOT DISALBE SSH. Even though docker best practices is not
-to install sshd,however, Hadoop uses rsync (sshd) to communicate to the nodes.
+to install sshd,however, Hadoop uses rsync (sshd) to communicate with the nodes.
 It is recommended that you use Docker native commands to login or copy files to
 the container. So instead of "ssh -p 2122 root@localhost use" use "docker exec -ti
 DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
