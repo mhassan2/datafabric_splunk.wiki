@@ -752,7 +752,7 @@ Step 2: Process Data Further<br>
 ```
 
 *   Save As Report:<br>
-```Go
+```
 World Popular Languages - MySQL
 Permissions: All Apps
 ```
