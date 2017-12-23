@@ -470,8 +470,8 @@ Step 4: Re-inspection
 
 ### 4.4 Examine the Runtime of Report Acceleration
 
-*   Job Inspector
-    Job --> Inspect Job --> Check to see whether output comes from erp.hadoop_provider.cache.bytes
+*   Job Inspector<br>
+Job --> Inspect Job --> Check to see whether output comes from erp.hadoop_provider.cache.bytes<br>
 
 ![4.4 Report Acceleration Job Inspector](img/4.4.1.png)
 
