@@ -283,7 +283,7 @@ Run a MapReduce Job search [visualization: Pie Chart]:<br>
 ```Go
 index=orders| top limit=10 "customer.city"
 ```
-Save As Report:
+Save As Report:<br>
 ```Ruby
 Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
@@ -541,9 +541,9 @@ Run search [__Time range__: ALL]:<br>
 index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
 ```
 ```Ruby
-Select __Visualization__: Column Chart
-Save As Report: Top 5 Status Type - Splunk
-Permissions: All Apps
+__Visualization__: Column Chart
+__Save As Report__: Top 5 Status Type - Splunk
+__Permissions__: All Apps
 ```
 <a class="jump_target" name="5.3"></a>
 
@@ -605,7 +605,7 @@ Run search [__Time range__: ALL. __Visualization__: Column Chart]:<br>
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 ```
 *   Save As Report: Top 5 Status Type Archive – Hadoop Data Roll
-            Permissions: All Apps
+    Permissions: All Apps
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) <br>
 Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
 <br>
@@ -748,7 +748,7 @@ Step 2: Process Data Further<br>
 | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
 ```
 
-*   Save As Report:
+*   Save As Report:<br>
 ```Go
 World Popular Languages - MySQL
 Permissions: All Apps
@@ -1290,8 +1290,8 @@ Run Search [__Time range__: ALL]:<br>
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 ```
 __Visualization__: Bar Chart<br>
-Save As Report: Top Errors Status Code - Nifi<br>
-Permissions: All Apps<br>
+__Save As Report__: Top Errors Status Code - Nifi<br>
+__Permissions__: All Apps<br>
 
 ![8.5 Top Nifi Status Code Report](img/8.5.5.png)
 
