@@ -856,7 +856,7 @@ Name (AS) City_Name
 
 Set Properties<br>
 __Name__: MySQL_city_lookup<br>
-_Application__: Search & Reporting<br>
+__Application__: Search & Reporting<br>
 
 Finish/Complete<br>
 You can see the generated dbxlookup command under Summary now<br>
