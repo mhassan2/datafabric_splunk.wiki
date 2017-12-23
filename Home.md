@@ -48,6 +48,7 @@ All the sample data have is loaded into the container in this tutorial according
 
 <a class="jump_target" name="2."></a>
 
+![red-line.png](wiki/img/red-line.png)
 ## 2\. Pre-Configuration Setup
 
 <a class="jump_target" name="2.1"></a>
@@ -137,7 +138,6 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 <a class="jump_target" name="3."></a>
 
 ![red-line.png](wiki/img/red-line.png)
-
 ## 3\. How to Process Data from Hadoop on Splunk
 
 <a class="jump_target" name="3.1"></a>
@@ -360,6 +360,7 @@ supervisorctl stop all
 ```
 <a class="jump_target" name="4."></a>
 
+![red-line.png](wiki/img/red-line.png)
 ## 4\. Hadoop – Best Practice to Improve Performance
 
 <a class="jump_target" name="4.1"></a>
@@ -500,6 +501,7 @@ Job --> Inspect Job --> Check to see whether output comes from erp.hadoop_provid
 ```
 <a class="jump_target" name="5."></a>
 
+![red-line.png](wiki/img/red-line.png)
 ## 5\. Hadoop Data Roll – How to Archive Indexed Data from Splunk into HDFS
 
 <a class="jump_target" name="5.1"></a>
@@ -629,6 +631,7 @@ Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEED
 ```
 <a class="jump_target" name="6."></a>
 
+![red-line.png](wiki/img/red-line.png)
 ## 6\. How to Process Data from MySQL on Splunk
 
 <a class="jump_target" name="6.1"></a>
@@ -889,6 +892,7 @@ index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code Cit
 
 <a class="jump_target" name="7."></a>
 
+![red-line.png](wiki/img/red-line.png)
 ## 7\. How to Process Data from Kafka on Splunk
 
 <a class="jump_target" name="7.1"></a>
@@ -1133,6 +1137,7 @@ index = kafkadata sourcetype=access_combined
 
 <a class="jump_target" name="8."></a>
 
+![red-line.png](wiki/img/red-line.png)
 ## 8\. How to Process Data from Nifi on Splunk
 
 <a class="jump_target" name="8.1"></a>
@@ -1368,6 +1373,7 @@ Step 3: View the data output on Kafka Consumer (Terminal on the bottom right bel
 
 <a class="jump_target" name="9."></a>
 
+![red-line.png](wiki/img/red-line.png)
 ## 9\. Overview
 
 <a class="jump_target" name="9.1"></a>
@@ -1393,6 +1399,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 ![9.2 Dashboard Overview](img/9.2.1.png)
 
+![red-line.png](wiki/img/red-line.png)
 .END OF DOCUMENT
 </div>
 
