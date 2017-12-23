@@ -1359,6 +1359,7 @@ Step 3: View the data output on Kafka Consumer (Terminal on the bottom right bel
 ### 9.1 Report Overview
 
 *   So far, we have created reports from data from Hadoop, MySQL, Nifi, and Splunk itself (index=splunkaccesscombine). We can view them under Splunk Web --> Reports.<br>
+
 ![9.1 Report Overview](img/9.1.1.png)
 
 <a class="jump_target" name="9.2"></a>
@@ -1373,7 +1374,9 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 3.  Top 10 Customer City – Hadoop (Data from Hadoop)
 4.  World Popular Languages – MySQL (Data from MySQL)
 5.  Top Errors Status Code - Nifi (Data from Nifi)
+
 ![9.2 Dashboard Overview](img/9.2.1.png)
 
+.END OF DOCUMENT
 </div>
 
