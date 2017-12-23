@@ -1106,8 +1106,7 @@ curl localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{
 
 ![](img/7.4.3.0.png)
 
-For example, if splunk.hec.max.batch.size is 3 and we have 7 messages in the producer, then we will only be able to see 6 messages on Splunk.<br>
-Only when the number of messages in the producer is equal or greater than 9, we will be able to view the 7th message on Splunk.<br>
+For example, if __splunk.hec.max.batch.size__ is __3__ and we have __7__ messages in the producer, then we will only be able to see 6 messages on Splunk. Only when the number of messages in the producer is equal or greater than __9__, we will be able to view the 7th message on Splunk.<br>
 
 ![](img/7.4.3.1.png)
 
