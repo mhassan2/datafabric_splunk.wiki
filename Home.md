@@ -558,13 +558,13 @@ __Permissions__: All Apps<br>
 
 Step 1:
 
-*   Settings --> Virtual Indexes --> Archived Indexes --> New Archived Indexes --> Change the following settings
-    Splunk Index(es): splunkaccesscombine
-    Archived Index Name Suffix: _archive
-    Destination Provider: Hadoop_provider
-    Destination Path in HDFS: /user/root/archive/
-    Order Than: 1 hour(s)
-    DO NOT check “Enable Unified Search”
+*   Settings --> Virtual Indexes --> Archived Indexes --> New Archived Indexes --> Change the following settings<br>
+__Splunk Index(es)__: splunkaccesscombine<br>
+__Archived Index Name Suffix__: _archive<Br>
+__Destination Provider__: Hadoop_provider<br>
+__Destination Path in HDFS__: /user/root/archive/<br>
+__Order Than__: 1 hour(s)<br>
+DO NOT check “Enable Unified Search”<br>
 
 ![5.3 Archived Index Setting](img/5.3.1.png)
 
