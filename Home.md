@@ -547,11 +547,11 @@ index=splunkaccesscombine
 ```Go
 index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
 ```
-```Ruby
+
 __Visualization__: Column Chart
 __Save As Report__: Top 5 Status Type - Splunk
 __Permissions__: All Apps
-```
+
 <a class="jump_target" name="5.3"></a>
 
 ### 5.3 How to Archive the indexed “splunkaccesscombine” Data into HDFS
