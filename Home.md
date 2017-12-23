@@ -69,7 +69,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 ```
 *   At this point you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" message once you are done.<br>
 
-![](/img/note.png)If you enable all services and this is your first run please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immrdiate.<br>
+![](wiki/img/note.png)If you enable all services and this is your first run please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immrdiate.<br>
 
 *   Explanation of ports used in docker run command:<br>
     Splunk port: 8000<br>
