@@ -10,7 +10,7 @@
 <a class="jump_target" name="1."></a>
 ## 1\. Introduction
 
-To assist our customers to integrate Splunk with Hadoop, RDBMS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, RDBMS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!
+To assist our customers to integrate Splunk with Hadoop, MySQL RDMBS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, MySQL RDMBS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!
 
 ``` diff
 + Everything in this container is pre-configured and all repositories are pre-loaded with
@@ -34,7 +34,7 @@ To assist our customers to integrate Splunk with Hadoop, RDBMS, Kafka, Nifi and 
 
 *   Pre-Configuration
 *   Process data from Hadoop on Splunk
-*   Process data from RDBMS on Splunk
+*   Process data from MySQL RDMBS on Splunk
 *   Process data from Kafka on Splunk
 *   Process data from Nifi on Splunk
 
