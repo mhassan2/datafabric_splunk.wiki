@@ -1169,14 +1169,15 @@ Step 3: Index HTTP Event Collector Data<br>
 *   Settings --> Data Inputs --> HTTP Event Collector --> New Token --> Change the following settings:<br>
 
    Select Source<br>
-   Name: nifi_hec<br>
+   __Name__: nifi_hec<br>
 
    Input Settings<br>
-   Sourcetype: Automatic<br>
-   Select Allowed Indexes: nifidata<br>
-   Default Index: nifidata<br>
+   __Sourcetype__: Automatic<br>
+   __Select Allowed Indexes__: nifidata<br>
+   __Default Index__: nifidata<br>
 
    Review<br>
+
    ![HEC Data Input Review](img/8.2.2.png)
 
    Submit<br>
@@ -1197,9 +1198,8 @@ Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<b
 /etc/init.d/nifi start
 [works but not recommended: /opt/nifi-1.4.0/bin/nifi.sh]
 ```
-Step 2: Browse to Nifi UI<br>
+Step 2: Browse to Nifi UI [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
 
-*   [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
 Note: Additional information on NIFI can be found here:<br>
 [https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
 
