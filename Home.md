@@ -101,13 +101,13 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 
 *   Some docker reference commands:
 
-    <div class="command">stop container: docker stop DF01</div>
-    <div class="command">start container: docker start DF01</div>
-    <div class="command">delete container: docker rm -f DF01</div>
-    <div class="command">see all images: docker images</div>
-    <div class="command">delete image: docker rmi splunknbox/splunk_datafabric</div>
-    <div class="command">see all containers: docker ps –a</div>
-    <div> Additional info: [https://docs.docker.com/engine/reference/commandline/docker/#child-commands](https://docs.docker.com/engine/reference/commandline/docker/#child-commands/)</div>
+   <div class="command">stop container: docker stop DF01</div>
+   <div class="command">start container: docker start DF01</div>
+   <div class="command">delete container: docker rm -f DF01</div>
+   <div class="command">see all images: docker images</div>
+   <div class="command">delete image: docker rmi splunknbox/splunk_datafabric</div>
+   <div class="command">see all containers: docker ps –a</div>
+   Additional info: [https://docs.docker.com/engine/reference/commandline/docker/#child-commands](https://docs.docker.com/engine/reference/commandline/docker/#child-commands/) <br>
 
 <a class="jump_target" name="2.2"></a>
 
