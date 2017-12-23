@@ -1164,6 +1164,7 @@ Step 2: Index TCP Data<br>
 
  Review<br>
 ![TCP Data Input Review](img/8.2.1.png)
+
 Done<br>
 
 Step 3: Index HTTP Event Collector Data<br>
