@@ -910,8 +910,6 @@ Step 2: Start Kafka Server<br>
 
 Step 3: Create a Topic<br>
 
-*   Login into container<br>
-
 ```Ruby
 /opt/tkafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
 ```
@@ -924,7 +922,6 @@ Step 3: Create a Topic<br>
 Step 4: Send Some Messages<br>
 
 *   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.<br>
-*   Login into container<br>
 ```Ruby
 /opttkafka_2.11-1.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
 ```
@@ -934,7 +931,6 @@ Step 4: Send Some Messages<br>
 Step 5: Start a Consumer<br>
 
 *   Kafka also has a command line consumer that will dump out messages to standard output.<br>
-*   Login into container<Br>
 ```Ruby
 kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
 ```
