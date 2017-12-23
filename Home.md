@@ -111,7 +111,6 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 
 <a class="jump_target" name="2.2"></a>
 
-![line_768px.png](wiki/img/line_768px-new.png)
 
 ### 2.2 How to Start / Stop Splunk
 
@@ -136,6 +135,8 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 &#x1F535; When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (ie. laptop) use: http://localhost:8000 <br>
 
 <a class="jump_target" name="3."></a>
+
+![line_768px.png](wiki/img/line_768px-new.png)
 
 ## 3\. How to Process Data from Hadoop on Splunk
 
