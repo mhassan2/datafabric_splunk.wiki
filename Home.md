@@ -1181,6 +1181,7 @@ Step 3: Index HTTP Event Collector Data<br>
 
    Review<br>
    ![HEC Data Input Review](img/8.2.2.png)
+
    Submit<br>
    Note down the HEC Token Value (We will use it inside Nifi)<br>
 
