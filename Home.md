@@ -50,11 +50,11 @@ All the sample data have is loaded into the container in this tutorial according
 
 <a class="jump_target" name="2.1"></a>
 
-### 2.1 SSH into container
+### 2.1 Login into container
 
 Step 1: Download and Install on your host operating system<br>
-        Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
-        OSX: https://docs.docker.com/docker-for-mac/install/<br>
+Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
+OSX: https://docs.docker.com/docker-for-mac/install/<br>
 *   Click on the Docker icon (OSX)
 *   Docker --> Preferences --> Advanced to allocate all avialable  CPU and Memory to docker:<br>
 ![2.1.2.png](wiki/img/2.1.2.png)
@@ -87,11 +87,16 @@ configure)<br>
 ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
-
 *   Alternativly you can also login into the container using:
 ```Ruby
 docker exec -ti DF01 /bin/bash
 ```
+&#x1F534;  _PLEASE DO NOT DISALBE SSH. Even though docker best practices is not
+to install sshd,however, Hadoop uses rsync (sshd) to communicate to the nodes.
+It is recommended that you use Docker native commands to login or copy files to
+the container. So instead of "ssh -p 2122 root@localhost use" use "docker exec -ti
+DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
+
 *   Some docker reference commands:
 
     <div class="command">stop container: docker stop DF01</div>
@@ -122,7 +127,7 @@ docker exec -ti DF01 /bin/bash
 
 <div class="command">Username: admin</div>
 <div class="command">Password: splunk123</div>
-
+<br>
 &#x1F535; Even though it says “The Splunk web interface is at http://DF01:8000” after you start Splunkd, that IP address is for accessing Splunk Web inside the container. To access Splunk Web on host machine browser, please use [http://localhost:8000/](http://localhost:8000/).
 
 <a class="jump_target" name="3."></a>
@@ -175,7 +180,7 @@ wget -O /tmp/Hunkdata.json.gz http://www.splunk.com/web_assets/hunk/Hunkdata.jso
 ```
 
 Step 2: Put the data set into HDFS using the -put command:<br>
-*   From your container, change directory to the folder where you store your sample data, then run the following command:
+*   From your container, change directory to the folder where you stored your sample data, then run the following command:<br>
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put /tmp/Hunkdata.json.gz /user/root/data
 ```
@@ -274,10 +279,9 @@ Step 2: Run a Search requiring MapReduce Job<br>
     1.  A search including Splunk Transforming Commands, such as “stats” or “top”, etc.
     2.  Under “smart mode”
 
-Run a MapReduce Job (search):<br>
+Run a MapReduce Job search [visualization: Pie Chart]:<br>
 ```Go
 index=orders| top limit=10 "customer.city"
-Visualization: Pie Chart
 ```
 Save As Report:
 ```Ruby
