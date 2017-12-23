@@ -267,7 +267,7 @@ Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index<br>
 
 Step 1: Run a Splunk Analytics for Hadoop Search
 
-*   Run Search [__Time range__: ALL]<br>
+*   :mag_right: Run Search [__Time range__: ALL]<br>
 ```Go
 index = orders
 ```
