@@ -855,8 +855,9 @@ Name (AS) City_Name
 ![Report](img/6.6.2.png)
 
 Set Properties<br>
-Name: MySQL_city_lookup<br>
-Application: Search & Reporting<br>
+__Name__: MySQL_city_lookup<br>
+_Application__: Search & Reporting<br>
+
 Finish/Complete<br>
 You can see the generated dbxlookup command under Summary now<br>
 
