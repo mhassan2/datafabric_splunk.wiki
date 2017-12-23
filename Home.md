@@ -548,9 +548,9 @@ index=splunkaccesscombine
 index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
 ```
 
-__Visualization__: Column Chart
-__Save As Report__: Top 5 Status Type - Splunk
-__Permissions__: All Apps
+__Visualization__: Column Chart<br>
+__Save As Report__: Top 5 Status Type - Splunk<br>
+__Permissions__: All Apps<br>
 
 <a class="jump_target" name="5.3"></a>
 
