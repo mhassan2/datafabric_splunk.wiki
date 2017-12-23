@@ -998,7 +998,7 @@ vi kafka_forwarder_credentials.conf
 *   For more information regarding the configuration, please refer to:<br>
    [http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs](http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs)<br>
 
-Step 4: Search Kafka Data on Splunk<br>
+Step 4: Search Kafka Data <br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
 ```Go
