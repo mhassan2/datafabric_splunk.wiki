@@ -1081,13 +1081,13 @@ mkdir -p /opt/kafka_2.11-1.0.0/splunk_kafka_connect
 
 *   Copy Splunk Kafka Connect to the container. From your docker host run:<br>
 ```Ruby
-docker cpkafka-connect-splunk.tar.gz DF01:/tmp/
+docker cp kafka-connect-splunk.tar.gz DF01:/tmp/
 ```
 *   Untar the kafka-connect-splunk.tar.gz package and navigate to splunk_kafka_connect directory<br>
 
 Login into the container and run:<br>
 ```Ruby
-tar /tmp/xvzf kafka-connect-splunk.tar.gz -C /op/kafka_2.11-1.0.0/splunk_kafka_connect
+tar -xvzf /tmp/kafka-connect-splunk.tar.gz -C /op/kafka_2.11-1.0.0/splunk_kafka_connect
 ```
 
 *   Adjust values for bootstrap.servers and plugin.path inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation<br>
@@ -1100,9 +1100,9 @@ cd /opt/kafka_2.11-1.0.0
 *   Run the following command to create connector tasks. Adjust topics , tasks.max , indexes , sources , sourcetypes and hec settings to fit your deployment<br>
 * To POST a new settings based on our Splunk HEC token and port you can use this example:<br>
 <br>
-
+```
 curl localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{ "name": "kafka-connect-splunk", "config": { "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector", "tasks.max": "3", "topics": "kafka_hec", "splunk.sourcetypes": "access_combined", "splunk.hec.uri": "http://localhost:9088", "splunk.hec.token": "47191d09-af13-4de8-a086-c9dd34bdd7bb", "splunk.hec.raw": "false", "splunk.hec.ack.enabled": "false", "splunk.hec.ssl.validate.certs": "false", "splunk.hec.max.batch.size": "3", "splunk.hec.threads": "3", "splunk.hec.track.data": "false" } }'<br>
-
+```
 <br>
 
 ![](img/7.4.3.0.png)
