@@ -107,6 +107,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
     <div class="command">see all images: docker images</div>
     <div class="command">delete image: docker rmi splunknbox/splunk_datafabric</div>
     <div class="command">see all containers: docker ps –a</div>
+    <div> Additional info: [https://docs.docker.com/engine/reference/commandline/docker/#child-commands](https://docs.docker.com/engine/reference/commandline/docker/#child-commands/)</div>
 
 <a class="jump_target" name="2.2"></a>
 
