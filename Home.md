@@ -136,7 +136,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 
 <a class="jump_target" name="3."></a>
 
-![line_768px-new.png](wiki/img/line_768px-new.png)
+![line.jpg](wiki/img/line.jpg)
 
 ## 3\. How to Process Data from Hadoop on Splunk
 
