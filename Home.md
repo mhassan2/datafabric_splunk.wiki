@@ -563,13 +563,13 @@ Step 1:<br>
 
 *   Settings --> Virtual Indexes --> Archived Indexes --> New Archived Indexes<br>
 Change the following settings:<br>
-```
-__Splunk Index(es)__: splunkaccesscombine<br>
-__Archived Index Name Suffix__: _archive<Br>
-__Destination Provider__: Hadoop_provider<br>
-__Destination Path in HDFS__: /user/root/archive/<br>
-__Order Than__: 1 hour(s)<br>
-DO NOT check “Enable Unified Search”<br>
+```Ruby
+Splunk Index(es): "splunkaccesscombine"
+Archived Index Name Suffix: "_archive"
+Destination Provider: "Hadoop_provider"
+Destination Path in HDFS: "/user/root/archive/"
+Order Than: "1 hour(s)"
+Enable Unified Search: "DO NOT SELECT"
 ```
 
 ![5.3 Archived Index Setting](img/5.3.1.png)
