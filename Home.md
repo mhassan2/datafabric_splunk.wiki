@@ -253,7 +253,7 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 :pencil: For better performance, please change the value of “__vix.env.HADOOP_HEAPSIZE__” from __512__ to __1024__ under “Additional Settings”.
 
-*   Click Save.
+*   Click on __Save__
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop<br>
 
@@ -285,7 +285,7 @@ Run a MapReduce Job search [__Visualization__: Pie Chart]:<br>
 ```Go
 index=orders| top limit=10 "customer.city"
 ```
-Save As Report:<br>
+__Save As Report__:<br>
 ```Ruby
 Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
@@ -410,7 +410,7 @@ __Customized timestamp format__:
     __Time Range__:
     ```1 day(s)```<br>
 
-*   Click Save<br>
+*   Click on __Save__<br>
 
 ![New Virtual Index Settings](img/4.2.2.png)
 
@@ -612,7 +612,7 @@ Step 5: Verify the Archived Data are Searchable<br>
 ```Go
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 ```
-Save As Report: <br>
+__Save As Report__: <br>
 ```ruby
 Title: "Top 5 Status Type Archive – Hadoop Data Roll"
 Permissions: "All Apps"
@@ -730,7 +730,7 @@ Permissions<br>
 __Application__: Splunk DB Connect<br>
 __Sharing__: Global<Br>
 
- <div>Click Save</div>
+Click on __Save__ <br>
 
 ![6.3 Database Connection Settings](img/6.3.2.png)
 
@@ -748,7 +748,7 @@ __Connection__: mysql_local<br>
 __Catalog__: world<Br>
 __Table__: countrylanguage<br>
 
-Click “Open in Search”<Br>
+Click __“Open in Search__”<Br>
 
 ![6.4 Dbxquery](img/6.4.1.png)
 
@@ -761,7 +761,7 @@ Step 2: Process Data Further<br>
 | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
 ```
 
-Save As Report:<br>
+__Save As Report__:<br>
 ```Ruby
 Title: "World Popular Languages - MySQL"
 Permissions: "All Apps"
@@ -885,7 +885,7 @@ index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code Cit
 
 ![Report](img/6.6.4.png)
 
-Save As Report: <br>
+__Save As Report__: <br>
 ```Ruby
 Title: "World City Population DB Lookup - MySQL"
 Permissions: "All Apps"
@@ -989,7 +989,7 @@ Add Kafka Cluster<br>
    __Topic Whitelist__: splunkkafka<br>
    __Partition Offset__: Earliest<br>
    __Index__: kafkadata<br>
-   Click on Save<br>
+   Click on __Save__<br>
 
 ![7.3 Kafka Cluster Settings](img/7.3.1.png)
 
@@ -998,7 +998,7 @@ Add Kafka Cluster<br>
    __Heavy Forwarder hostname and Port__: localhost:8089<br>
    __Heavy Forwarder Username__: admin<br>
    __Heavy Forwarder Password__: splunk123<br>
-   Click on Save<br>
+   Click on __Save__<br>
 
 ![7.3 Forwarder Settings](img/7.3.2.png)
 
@@ -1047,10 +1047,10 @@ Input Settings<br>
    __Select Allowed Indexes__: kafkadata<br>
    __Default Index__: kafkadata<br>
 
-Click on Review<br>
+Click on __Review__<br>
 ![HTTP Event Collector Token Settings](img/7.4.1.png)
 
-Click on Submit<br>
+Click on __Submit__<br>
 
 Note down the Token Value (For example: 6F6A1A06-4C52-4208-BD50-9A32885518D6)<br>
 
@@ -1315,9 +1315,11 @@ Step 3: Create a Splunk Report
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 ```
 __Visualization__: Bar Chart<br>
-__Save As Report__: Top Errors Status Code - Nifi<br>
-__Permissions__: All Apps<br>
-
+__Save As Report__: <br>
+```Ruby
+Title: "Top Errors Status Code - Nifi"
+Permissions: "All Apps"
+```
 ![8.5 Top Nifi Status Code Report](img/8.5.5.png)
 
 <a class="jump_target" name="8.6"></a>
