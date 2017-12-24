@@ -430,8 +430,7 @@ index=avrodata | top limit=20 ip
 ```
 
 <div>Job --> Inspect Job --> Note down runtime</div>
-<div>This search has completed and has returned 20 results by scanning 4,319 events in xx seconds</div>
-:warning: The second search should run faster and scan fewer events from HDFS.
+<div>This search has completed and has returned 20 results by scanning 4,319 events in xx seconds.The second search should run faster and scan fewer events from HDFS.</dev>
 
 <a class="jump_target" name="4.3"></a>
 
