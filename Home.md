@@ -612,8 +612,11 @@ Step 5: Verify the Archived Data are Searchable<br>
 ```Go
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 ```
-*   Save As Report: Top 5 Status Type Archive – Hadoop Data Roll
-    Permissions: All Apps
+Save As Report: <br>
+```ruby
+Title: "Top 5 Status Type Archive – Hadoop Data Roll"
+Permissions: "All Apps"
+```
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) <br>
 Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
 <br>
@@ -758,10 +761,10 @@ Step 2: Process Data Further<br>
 | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
 ```
 
-*   Save As Report:<br>
-```
-World Popular Languages - MySQL
-Permissions: All Apps
+Save As Report:<br>
+```Ruby
+Title: "World Popular Languages - MySQL"
+Permissions: "All Apps"
 ```
 <a class="jump_target" name="6.5"></a>
 
@@ -882,8 +885,11 @@ index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code Cit
 
 ![Report](img/6.6.4.png)
 
-*   Save As Report: World City Population DB Lookup - MySQL<br>
-    Permissions: All Apps<br>
+Save As Report: <br>
+```Ruby
+Title: "World City Population DB Lookup - MySQL"
+Permissions: "All Apps"
+```
 
 <a class="jump_target" name="7."></a>
 
