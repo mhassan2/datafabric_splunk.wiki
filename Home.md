@@ -230,17 +230,17 @@ __Output__: Hadoop 2.9.0 (Yarn)<br>
 *   NameNode Port Value (File System)
 
 Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
-Look for the value of “fs.defaultFS”
+Look for the value of “__fs.defaultFS__”
 
 __Output__: hdfs://localhost:8020<br>
 
 Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
-Look for the value of “yarn.resourcemanager.address”<br>
+Look for the value of “__yarn.resourcemanager.address__”<br>
 
 __Output__: DF01:8032  (always replace DF01 with localhost)<br>
 
 Browse to Yarn ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
-Look for the value of “yarn.resourcemanager.scheduler.address”<br>
+Look for the value of “__yarn.resourcemanager.scheduler.address__”<br>
 __Output__: DF01:8030<br>
 
 Step 2: Configure Splunk Provider for Hadoop<br>
@@ -248,19 +248,19 @@ Step 2: Configure Splunk Provider for Hadoop<br>
 Browse to Splunk Web: [http://localhost:8000/](http://localhost:8000/)<br>
 Settings --> Virtual indexes --> Providers --> New Provider<br>
 
-*   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.
+*   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.<br>
 
 ![3.4 Splunk Provider for Hadoop Settings](img/3.4.1.png)
 
-:pencil: For better performance, please change the value of “__vix.env.HADOOP_HEAPSIZE__” from __512__ to __1024__ under “Additional Settings”.
+:pencil: For better performance, please change the value of “__vix.env.HADOOP_HEAPSIZE__” from __512__ to __1024__ under “Additional Settings”.<br>
 
-*   Click on __Save__
+*   Click on __Save__<br>
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop<br>
 
 *   Browse to Splunk Web: ([http://localhost:8000/](http://localhost:8000/))<br>
 Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index<br>
-*   Create a new Virtual Index called “orders”. Point the new Virtual Index to our sample data file (Hunkdata.json.gz) which is under “/user/root/data”.
+*   Create a new Virtual Index called “__orders__”. Point the new Virtual Index to our sample data file (Hunkdata.json.gz) which is under “__/user/root/data__”.<br>
 
 ![3.4 Splunk Virtual Index for Hadoop](img/3.4.3.png)
 
@@ -268,7 +268,7 @@ Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index<br>
 
 ### 3.5 How to Run a *Splunk Analytics for Hadoop* Search and Validate Effective MapReduce Jobs
 
-Step 1: Run a *Splunk Analytics for Hadoop* Search
+Step 1: Run a *Splunk Analytics for Hadoop* Search<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]<br>
 ```Go
@@ -292,19 +292,19 @@ Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
 ```
 
-Error Workaround If you encounter the following error "Name Node is in Safe Mode":
+Error Workaround If you encounter the following error "Name Node is in Safe Mode":<br>
 
 ![3.5 Possible Error when Running MapReduce Job](img/3.5.1.png)
 
-*   Please run the following command to turn off safe mode.
+*   Please run the following command to turn off safe mode.<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
 ```
-*   Re-run the Splunk search
+*   Re-run the Splunk search<br>
 
-Step 3: Validate Effective MapReduce Jobs (or debug other issues)
+Step 3: Validate Effective MapReduce Jobs (or debug other issues)<br>
 
-*   Option 1: On Splunk Web, look for a green check mark in front of the total number of events under the search bar
+*   Option 1: On Splunk Web, look for a green check mark in front of the total number of events under the search bar<br>
 
 ![3.5 MapReduce Job Validation on Splunk Web](img/3.5.2.png)
 
@@ -317,9 +317,9 @@ SUCCEEDED<br>
 
 ### 3.6 How to Examine the Change of File System Structure on HDFS
 
-Step 1: Look under HDFS Working Directory to see what folders it contains
+Step 1: Look under HDFS Working Directory to see what folders it contains<br>
 
-*   Under hadoop_provider, the flag “HDFS Working Directory” is set to path value “/user/root/splunkmr” as Hadoop’s workspace, thus we can look under this newly created directory through the following command:
+*   Under hadoop_provider, the flag “HDFS Working Directory” is set to path value “/user/root/splunkmr” as Hadoop’s workspace, thus we can look under this newly created directory through the following command:<br>
 ```Ruby
 /opt/thadoop-2.9.0/bin/hdfs dfs -ls /user/root/splunkmr
 ```
@@ -331,7 +331,7 @@ Step 1: Look under HDFS Working Directory to see what folders it contains
 
 <div>bundles = location of configurations (will be sent to data nodes)</div>
 
-Step 2: Look under Datanode
+Step 2: Look under Datanode<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls /tmp
 ```
@@ -342,14 +342,14 @@ Step 2: Look under Datanode
 
 <div>Flag = vix.splunk.home.datanode</div>
 
-Error Workaround: if you encounter other types of Errors while running MapReduce jobs, please try the following steps IN ORDER for potential fix:
+Error Workaround: if you encounter other types of Errors while running MapReduce jobs, please try the following steps IN ORDER for potential fix:<br>
 ```Ruby
 /etc/init.d/yarn stop
 /etc/init.d/hadoop stop
 /etc/init.d/yarn start
 /etc/init.d/hadoop start
 ```
-:no_entry: _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following two commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. To stop ALL services in the container at the same time_
+:no_entry: _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following two commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. To stop ALL services in the container at the same time_<Br>
 
 ```Ruby
 supervisorctl stop all
@@ -363,21 +363,21 @@ supervisorctl stop all
 
 ### 4.1 Description
 
-This lab will enable you to measure the performance improvement you gain with Report Acceleration and with extracting time from HDFS. The goal of the date-time extraction before searching is to improve performance by narrowing down the size of data being searched and analyzed.
+This lab will enable you to measure the performance improvement you gain with Report Acceleration and with extracting time from HDFS. The goal of the date-time extraction before searching is to improve performance by narrowing down the size of data being searched and analyzed.<br>
 
 <a class="jump_target" name="4.2"></a>
 
 ### 4.2 How to Extract Time from HDFS
 
-Step 1: Create HDFS Structure with date structure and upload Avro files
+Step 1: Create HDFS Structure with date structure and upload Avro files<br>
 
-We first put two Avro files in HDFS under path: /user/root/data/avro after the following steps:
+We first put two Avro files in HDFS under path: /user/root/data/avro after the following steps:<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -mkdir /user/root/data/avro
 /opt/hadoop-2.9.0/bin/hdfs dfs -mkdir /user/root/data/avro/20170731
 /opt/hadoop-2.9.0/bin/hdfs dfs -mkdir /user/root/data/avro/20170801
 ```
-After the above steps, the final directory will be like this (run the following command):
+After the above steps, the final directory will be like this (run the following command):<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls -R /user/root/data/avro
 ```
@@ -443,8 +443,8 @@ Step 1: Run and Inspect a Search<br>
 ```Go
 index=orders | stats avg(items{}.price) by items{}.category
 ```
-*   Inspect Job: Job (drop-down menu) --> Inspect Job --> Note down runtime
-    This search has completed and has returned 5 results by scanning 684,086 events in 84.194 seconds
+*   Inspect Job: Job (drop-down menu) --> Inspect Job --> Note down runtime<br>
+    This search has completed and has returned 5 results by scanning 684,086 events in 84.194 seconds<br>
 
 Step 2: Enable Acceleration<br>
 __Save As Report__<br>
@@ -456,17 +456,17 @@ Summary Range: "All Time"
 
 ![4.3 Report Acceleration](img/4.3.1.png)
 
-Step 3: Initial Inspection
+Step 3: Initial Inspection<br>
 
-*   Splunk Web --> Reports --> Average Price by Category --> Open in Search --> Job --> Inspect Job --> Note down runtime
-    This search has completed and has returned 5 results by scanning 684,086 events in 60.665 seconds
-    Note: At this moment, the report is not accelerated yet. Please just wait for 5 minutes.
+*   Splunk Web --> Reports --> Average Price by Category --> Open in Search --> Job --> Inspect Job --> Note down runtime<br>
+    This search has completed and has returned 5 results by scanning 684,086 events in 60.665 seconds<br>
+    Note: At this moment, the report is not accelerated yet. Please just wait for 5 minutes.<br>
 
-Step 4: Re-inspection
+Step 4: Re-inspection<br>
 
-*   Splunk Web --> Reports --> Average Price by Category --> Open in Search --> Job --> Inspect Job --> Note down runtime
-    This search has completed and has returned 5 results by scanning 684,086 events in 5.735 seconds
-    Note: This time, the report should be returned within few seconds.
+*   Splunk Web --> Reports --> Average Price by Category --> Open in Search --> Job --> Inspect Job --> Note down runtime<br>
+    This search has completed and has returned 5 results by scanning 684,086 events in 5.735 seconds<br>
+    Note: This time, the report should be returned within few seconds.<br>
 
 <a class="jump_target" name="4.4"></a>
 
@@ -481,15 +481,15 @@ Job --> Inspect Job --> Check to see whether output comes from erp.hadoop_provid
 
 ![4.4 Report Acceleration Summaries](img/4.4.2.png)
 
-*   Navigate to the HDFS Path “/user/root/splunkmr/cache” to examine the file Splunk created and is storing under this directory using command:
+*   Navigate to the HDFS Path “/user/root/splunkmr/cache” to examine the file Splunk created and is storing under this directory using command:<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/splunkmr/cache
 ```
 
 ![4.4 Report Acceleration HDFS Path](img/4.4.3.png)
 
-*   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED
-    Look for jobs started with “SPLK_”, which are based on our first two searches. However, any additional search based on Report Acceleration SHOULD NOT generate any NEW jobs.
+*   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED<br>
+    Look for jobs started with “SPLK_”, which are based on our first two searches. However, any additional search based on Report Acceleration SHOULD NOT generate any NEW jobs.<br>
 
 :no_entry: _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_.<br>
 
@@ -506,7 +506,7 @@ Job --> Inspect Job --> Check to see whether output comes from erp.hadoop_provid
 
 ### 5.1 Description
 
-This lab will enable you to archive indexed data from Splunk to HDFS to meet your data retention policies without using valuable indexer space. Meanwhile, the archived data will still be searchable, and this section will also show you how to search the archived data.
+This lab will enable you to archive indexed data from Splunk to HDFS to meet your data retention policies without using valuable indexer space. Meanwhile, the archived data will still be searchable, and this section will also show you how to search the archived data.<br>
 
 <a class="jump_target" name="5.2"></a>
 
@@ -517,30 +517,30 @@ Step 1: Copy the Data (accesscombined.json) into the container. From your docker
 docker cp accesscombined.json DF01:/tmp
 ```
 
-*   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:
+*   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:<br>
 
 
-Step 2: Create a New Splunk Index
+Step 2: Create a New Splunk Index<br>
 
-*   Settings --> Indexes --> New Index --> Change the following settings:
-    Index Name:splunkaccesscombine
-    Max Size of Entire Index: 500 MB
+*   Settings --> Indexes --> New Index --> Change the following settings:<br>
+    __Index Name__:splunkaccesscombine<Br>
+    __Max Size of Entire Index__: 500 MB<br>
 
-Step 3: Index the Raw Data
+Step 3: Index the Raw Data<br>
 
-*   Settings --> Data Inputs --> Files & directories --> New --> Change the following settings:
+*   Settings --> Data Inputs --> Files & directories --> New --> Change the following settings:<br>
 
-    Select Source
-    File or Directory: /tmp/accesscombined.json
-    Switch to: Index Once
-    Input Settings Index: splunkaccesscombine
+    Select Source<br>
+    __File or Directory__: /tmp/accesscombined.json<br>
+    __Switch to__: Index Once<Br>
+    __Input Settings Index__: splunkaccesscombine<br>
     Review should look like:<br>
 
 ![5.2 Splunkaccesscombine Input Review](img/5.2.1.png)
 
-Step 4: Examine the Indexer
+Step 4: Examine the Indexer<br>
 
-*   Settings --> Indexes --> splunkaccesscombine
+*   Settings --> Indexes --> splunkaccesscombine<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
 ```Go
@@ -562,7 +562,7 @@ Permissions: "All Apps"
 
 ### 5.3 How to Archive the indexed “splunkaccesscombine” Data into HDFS
 
-Step 1:
+Step 1:<br>
 
 *   Settings --> Virtual Indexes --> Archived Indexes --> New Archived Indexes --> Change the following settings<br>
 __Splunk Index(es)__: splunkaccesscombine<br>
@@ -582,17 +582,18 @@ __Max Archiving Bandwidth__: 1 Mbit/s<br>
 
 ![5.3 Archiving Settings](img/5.3.2.png)
 
-Step 3: Manually Trigger the Archiving Process
+Step 3: Manually Trigger the Archiving Process<br>
 
-Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Warm or Cold state. Therefore, we can either wait for one day, or restart Splunk.
+Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Warm or Cold state. Therefore, we can either wait for one day, or restart Splunk.<br>
 
-*   Restart Splunk to force the buckets to change from Hot to Warm: Settings --> Sever Control --> Restart Splunk
-*   Run archivingbuckets manually in the search bar:
+*   Restart Splunk to force the buckets to change from Hot to Warm: Settings --> Sever Control --> Restart Splunk<br>
+*   Run archivingbuckets manually in the search bar:<br>
+:mag_right: Run splunk search [__Time range__: ALL]<br>
 ```Ruby
 | archivebuckets forcerun=1
 ```
 
-Note: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search “= | archivebuckets”. The “| archivebuckets forcerun=1” command will manually trigger bucket copying from the indexer to HDFS, similar to the following command:
+Note: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search “= | archivebuckets”. The “| archivebuckets forcerun=1” command will manually trigger bucket copying from the indexer to HDFS, similar to the following command:<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put bucket /user/root/archive
 ```
@@ -602,7 +603,7 @@ Note: Every 60 minutes, the Splunk Archiver App on each indexer should execute t
 
 Step 4: Examine the Archived Data<br>
 
-*   Splunk archiver Overview: Settings --> Virtual Indexes --> Archived Indexes --> View Dashboards
+*   Splunk archiver Overview: Settings --> Virtual Indexes --> Archived Indexes --> View Dashboards<br>
     This option directs you to the Splunk Archiver App interface to examine the archiving process.<br>
 
 ![5.3 Splunk Archiver Overview](img/5.3.4.png)
@@ -642,10 +643,10 @@ Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEED
 
 ### 6.1 Description
 
-This lab will enable you to Query MySQL database using Splunk DB Connect. We will configure SQL Explorer (dbxquery), DB Inputs, DB Lookups. In the meanwhile, we should also be able to create a report using data from remote database.
+This lab will enable you to Query MySQL database using Splunk DB Connect. We will configure SQL Explorer (dbxquery), DB Inputs, DB Lookups. In the meanwhile, we should also be able to create a report using data from remote database.<br>
 
-:pencil: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
-*   You can view the settings using CLI under the following path:
+:pencil: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.<br>
+*   You can view the settings using CLI under the following path:<br>
 ```Ruby
 ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
 ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
@@ -667,7 +668,7 @@ ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 
 ![6.2 The World Database Schema](img/6.2.1.png)
 
-*   To get familiar with the Sample Data, please run the following commands after login into container:
+*   To get familiar with the Sample Data, please run the following commands after login into container:<br>
 ```perl
 /etc/init.d/mysql start
 mysql -u root -p
