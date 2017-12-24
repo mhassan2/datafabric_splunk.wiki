@@ -241,7 +241,7 @@ __Output__: DF01:8032  (always replace DF01 with localhost)<br>
 
 Browse to Yarn ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “__yarn.resourcemanager.scheduler.address__”<br>
-__Output__: DF01:8030<br>
+__Output__: DF01:8030   (always replace DF01 with localhost)<br>
 
 Step 2: Configure Splunk Provider for Hadoop<br>
 
