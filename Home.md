@@ -125,10 +125,9 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 ```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
+    Username: admin<br>
+    Password: splunk123<br>
 
-<div class="command">Username: admin</div>
-<div class="command">Password: splunk123</div>
-<br>
 :pencil: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (ie. laptop) use: http://localhost:8000 <br>
 
 <a class="jump_target" name="3."></a>
