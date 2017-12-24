@@ -130,7 +130,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 <div class="command">Username: admin</div>
 <div class="command">Password: splunk123</div>
 <br>
-&#x1F535; When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (ie. laptop) use: http://localhost:8000 <br>
+:large_blue_circle: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (ie. laptop) use: http://localhost:8000 <br>
 
 <a class="jump_target" name="3."></a>
 
@@ -175,7 +175,7 @@ YARN
 
 ### 3.3 How to Load Data into HDFS
 
-&#x1F535; As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps.<br>
+:large_blue_circle: As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps.<br>
 
 Step 1: Install Data (Hunkdata.json.gz) on the container<br>
 ```Ruby
@@ -187,7 +187,7 @@ Step 2: Put the data set into HDFS using the -put command:<br>
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put /tmp/Hunkdata.json.gz /user/root/data
 ```
-&#x1F535; hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
+:large_blue_circle: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
 [https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)<br>
 
 Step 3: Confirm the data in the file system<br>
@@ -253,7 +253,7 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 ![3.4 Splunk Provider for Hadoop Settings](img/3.4.1.png)
 
-&#x1F535; For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
+:large_blue_circle: For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
 
 *   Click Save.
 
@@ -432,7 +432,7 @@ index=avrodata | top limit=20 ip
 
 <div>Job --> Inspect Job --> Note down runtime</div>
 <div>This search has completed and has returned 20 results by scanning 4,319 events in xx seconds</div>
-&#x1F535; The second search should run faster and scan fewer events from HDFS.
+:large_blue_circle: The second search should run faster and scan fewer events from HDFS.
 
 <a class="jump_target" name="4.3"></a>
 
@@ -637,7 +637,7 @@ Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEED
 
 This lab will enable you to Query MySQL database using Splunk DB Connect. We will configure SQL Explorer (dbxquery), DB Inputs, DB Lookups. In the meanwhile, we should also be able to create a report using data from remote database.
 
-&#x1F535; For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
+:large_blue_circle: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.
 *   You can view the settings using CLI under the following path:
 ```Ruby
 ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
@@ -831,7 +831,7 @@ Step 1: Populate the “summary” index
 | dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" |table ID|collect
 ```
 
-&#x1F535; The __collect__ command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
+:large_blue_circle: The __collect__ command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
 
 Step 2: View the current fields under summary index
 
@@ -840,7 +840,7 @@ Step 2: View the current fields under summary index
 index=summary
 ```
 
-&#x1F535; Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.<br>
+:large_blue_circle: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.<br>
 
 ![Report](img/6.6.1.png)
 
@@ -902,7 +902,7 @@ This lab will enable you to consume messages from Kafka into a Splunk Indexer, a
 
 ### 7.2 Start, Configure and Populate Kafka Server
 
-&#x1F535; If you pre-started ZooKeeper and Kafka, you can skip right into Creating a Topic or Populating an existing Topic sections<br>
+:large_blue_circle: If you pre-started ZooKeeper and Kafka, you can skip right into Creating a Topic or Populating an existing Topic sections<br>
 
 Step 1: Start ZooKeeper Server<br>
 
