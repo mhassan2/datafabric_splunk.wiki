@@ -449,7 +449,7 @@ Step 2: Enable Acceleration<br>
 __Save As Report__<br>
 ```Ruby
 Title: "Average Price by Category"
-Accelerate Report: Check (to enable)
+Accelerate Report: "Check (to enable)"
 Summary Range: "All Time"
 ```
 
