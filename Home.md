@@ -480,7 +480,7 @@ Job --> Inspect Job --> Check to see whether output comes from __erp.hadoop_prov
 
 ![4.4 Report Acceleration Summaries](img/4.4.2.png)
 
-*   Navigate to the HDFS Path “/user/root/splunkmr/cache” to examine the file Splunk created and is storing under this directory using command:<br>
+*   Navigate to the HDFS Path “__/user/root/splunkmr/cache__” to examine the file Splunk created and is storing under this directory using command:<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -ls /user/root/splunkmr/cache
 ```
