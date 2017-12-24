@@ -61,7 +61,7 @@ Allocate all avialable  CPU and Memory to docker<br>
 
 ![2.1.2.png](wiki/img/2.1.2.png)
 
-Step 2: Data Fabric Integration project can be found here [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk).
+:link: Data Fabric Integration project can be found here [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk)<br>
 
 *   Pull the image and run the container (~5 minutes for the first pull):<br>
 ```go
