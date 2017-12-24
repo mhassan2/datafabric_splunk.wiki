@@ -472,11 +472,11 @@ Step 4: Re-inspection<br>
 ### 4.4 Examine the Runtime of Report Acceleration
 
 *   Job Inspector<br>
-Job --> Inspect Job --> Check to see whether output comes from erp.hadoop_provider.cache.bytes<br>
+Job --> Inspect Job --> Check to see whether output comes from __erp.hadoop_provider.cache.bytes__<br>
 
 ![4.4 Report Acceleration Job Inspector](img/4.4.1.png)
 
-*   Splunk Web --> Settings --> Report Acceleration Summaries --> (click) Summary ID
+*   Splunk Web --> Settings --> Report Acceleration Summaries --> (click) Summary ID<br>
 
 ![4.4 Report Acceleration Summaries](img/4.4.2.png)
 
