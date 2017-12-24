@@ -643,9 +643,9 @@ This lab will enable you to Query MySQL database using Splunk DB Connect. We wil
 ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
 ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 ```
-:link: Additional info for deploying and using Splunk DB Connect:
+:link: Additional info on deploying and using Splunk DB Connect:
     [http://docs.splunk.com/Documentation/DBX/3.1.0/DeployDBX/Checklist](http://docs.splunk.com/Documentation/DBX/3.1.0/DeployDBX/Checklist)<br>
-:link: Additional info for installing database driver:
+:link: Additional info on installing database driver:
     [http://docs.splunk.com/Documentation/DBX/latest/DeployDBX/Installdatabasedrivers](http://docs.splunk.com/Documentation/DBX/latest/DeployDBX/Installdatabasedrivers)<br>
 
 <a class="jump_target" name="6.2"></a>
@@ -1007,7 +1007,7 @@ vi kafka_credentials.conf
 vi kafka_forwarder_credentials.conf
 ```
 
-:link: For more information regarding the configuration, please refer to:<br>
+:link: Additional info for configuration, please refer to:<br>
    [http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs](http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs)<br>
 
 Step 4: Search Kafka Data <br>
@@ -1214,7 +1214,7 @@ Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<b
 ```
 Step 2: Browse to Nifi UI [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
 
-:link: Additional information on NIFI can be found here:<br>
+:link: Additional info on NIFI can be found here:<br>
 [https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
 
 Step 3: Import an Existing Template<br>
