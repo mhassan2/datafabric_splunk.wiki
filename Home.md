@@ -1007,7 +1007,7 @@ vi kafka_credentials.conf
 vi kafka_forwarder_credentials.conf
 ```
 
-*   For more information regarding the configuration, please refer to:<br>
+:link: For more information regarding the configuration, please refer to:<br>
    [http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs](http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs)<br>
 
 Step 4: Search Kafka Data <br>
@@ -1214,7 +1214,7 @@ Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<b
 ```
 Step 2: Browse to Nifi UI [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
 
-Note: Additional information on NIFI can be found here:<br>
+:link: Additional information on NIFI can be found here:<br>
 [https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
 
 Step 3: Import an Existing Template<br>
