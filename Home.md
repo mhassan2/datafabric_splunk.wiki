@@ -578,7 +578,7 @@ Step 2:
 *   Settings --> Virtual Indexes --> Select Archived Indexes Tab --> In Max Bandwidth (Provider) Column click on "unlimited" --> Find Archiving Settings section (middle)<br>
 Change the following settings:<br>
 
-__Enable Archive Bandwidth Throtting__: Sel3ct<br>
+__Enable Archive Bandwidth Throtting__: Select<br>
 __Max Archiving Bandwidth__: 1 Mbit/s<br>
 
 ![5.3 Archiving Settings](img/5.3.2.png)
@@ -594,11 +594,11 @@ Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Wa
 | archivebuckets forcerun=1
 ```
 
-Note: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search “= | archivebuckets”. The “| archivebuckets forcerun=1” command will manually trigger bucket copying from the indexer to HDFS, similar to the following command:<br>
+*   Wait until you see the Green Checkmark under the search bar. It might take a few minutes.<br>
+:pencil: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search "__| archivebuckets__”. Manually running this seach command “__| archivebuckets forcerun=1__” will trigger bucket copying from the indexer to HDFS. Forcing archiving is similar to this hadoop command:<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put bucket /user/root/archive
 ```
-*   Wait until you see the Green Checkmark under the search bar. It might take a few minutes.<br>
 
 ![5.3 Manually Trigger the Archiving Process](img/5.3.3.png)
 
