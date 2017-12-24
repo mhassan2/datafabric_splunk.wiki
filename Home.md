@@ -575,9 +575,10 @@ Enable Unified Search: "DO NOT SELECT"
 ![5.3 Archived Index Setting](img/5.3.1.png)
 
 Step 2:
-*   Settings --> Virtual Indexes --> Archived Indexes --> Max Bandwidth (Provider) --> Get Redirected to Providers Setting Interface --> Change the following settings under Archiving Settings<br>
+*   Settings --> Virtual Indexes --> Select Archived Indexes Tab --> In Max Bandwidth (Provider)Column click on "unlimited" --> Find Archiving Settings section<br>
+Change the following settings:<br>
 
-__Tick__: Enable Archive Bandwidth Throtting<br>
+__Enable Archive Bandwidth Throtting__: Sel3ct<br>
 __Max Archiving Bandwidth__: 1 Mbit/s<br>
 
 ![5.3 Archiving Settings](img/5.3.2.png)
