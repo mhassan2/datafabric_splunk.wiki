@@ -350,7 +350,7 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 /etc/init.d/yarn start
 /etc/init.d/hadoop start
 ```
-&#x1F534;  _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following two commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. To stop ALL services in the container at the same time_
+:no_entry: _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following two commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. To stop ALL services in the container at the same time_
 
 ```Ruby
 supervisorctl stop all
@@ -490,7 +490,7 @@ Job --> Inspect Job --> Check to see whether output comes from erp.hadoop_provid
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED
     Look for jobs started with “SPLK_”, which are based on our first two searches. However, any additional search based on Report Acceleration SHOULD NOT generate any NEW jobs.
 
-&#X1F534; _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_.<br>
+:no_entry: _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_.<br>
 
 ```Ruby
 /etc/init.d/yarn stop
@@ -620,7 +620,7 @@ index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEEDED
 <br>
 
-&#x1F534; _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_. <br>
+:no_entry: _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_. <br>
 
 ```Ruby
 /etc/init.d/yarn stop
