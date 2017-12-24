@@ -99,7 +99,7 @@ It is recommended that you use Docker native commands to login or copy files to
 the container. So instead of "ssh -p 2122 root@localhost use" use "docker exec -ti
 DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 
-*   Docker reference commands:<br>
+:link: Docker reference command: [https://docs.docker.com/engine/reference/commandline/docker/](https://docs.docker.com/engine/reference/commandline/docker/)<br>
     Stop container: docker stop DF01<br>
     Start container: docker start DF01<br>
     Delete container: docker rm -f DF01<br>
