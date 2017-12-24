@@ -595,6 +595,7 @@ Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Wa
 ```
 
 Wait until you see the Green Checkmark under the search bar. It might take a few minutes.<br>
+
 :pencil: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search "__| archivebuckets__”. Manually running this seach command “__| archivebuckets forcerun=1__” will trigger bucket copying from the indexer to HDFS. Forcing archiving is similar to this hadoop command:<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put bucket /user/root/archive
