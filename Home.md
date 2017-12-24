@@ -1317,11 +1317,10 @@ We can notice there is only 1 source now. All the events with status code 3xx â€
 
 Step 3: Create a Splunk Report
 
-:mag_right: Run splunk search [__Time range__: ALL]:<br>
+:mag_right: Run splunk search [__Time range__: ALL. __Visualization__: Bar Chart]<br>
 ```Go
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 ```
-__Visualization__: Bar Chart<br>
 __Save As Report__: <br>
 ```Ruby
 Title: "Top Errors Status Code - Nifi"
