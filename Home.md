@@ -446,10 +446,12 @@ index=orders | stats avg(items{}.price) by items{}.category
     This search has completed and has returned 5 results by scanning 684,086 events in 84.194 seconds
 
 Step 2: Enable Acceleration<br>
-
-*   Save As --> Report --> Average Price by Category --> Acceleration<br>
-    Accelerate Report: Check<br>
-    Summary Range: All Time<br>
+__Save As Report__<br>
+```Ruby
+Title: "Average Price by Category"
+Accelerate Report: Check (to enable)
+Summary Range: "All Time"
+```
 
 ![4.3 Report Acceleration](img/4.3.1.png)
 
