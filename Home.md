@@ -251,7 +251,7 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 ![3.4 Splunk Provider for Hadoop Settings](img/3.4.1.png)
 
-:pencil: For better performance, please change the value of “vix.env.HADOOP_HEAPSIZE” from 512 to 1024 under “Additional Settings”.
+:pencil: For better performance, please change the value of “__vix.env.HADOOP_HEAPSIZE__” from __512_ to __1024__ under “Additional Settings”.
 
 *   Click Save.
 
