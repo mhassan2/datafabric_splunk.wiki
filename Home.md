@@ -648,8 +648,8 @@ Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEED
 
 This lab will enable you to Query MySQL database using Splunk DB Connect. We will configure SQL Explorer (dbxquery), DB Inputs, DB Lookups. In the meanwhile, we should also be able to create a report using data from remote database.<br>
 
-:warning: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this section, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.<br>
-*   You can view the settings using CLI under the following path:<br>
+:warning: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this docker container, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.<br>
+*   You can view dbconnect app settings using CLI under the following paths:<br>
 ```Ruby
 ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
 ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
