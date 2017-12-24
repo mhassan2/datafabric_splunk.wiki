@@ -58,7 +58,7 @@ Step 1: Download and Install on your host operating system<br>
 :link: Data Fabric Integration project: [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk)<br>
 *   Click on the Docker icon (OSX)<br>
 *   Docker --> Preferences --> Advanced<br>
-Allocate all avialable  CPU and Memory to docker<br>
+Allocate all avialable  CPU and warningry to docker<br>
 
 ![2.1.2.png](wiki/img/2.1.2.png)
 
@@ -69,7 +69,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 ```
 *   At this point you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" message once you are done.<br>
 
-:memo: If you enable all services and this is your first run please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immediate.<br>
+:warning: If you enable all services and this is your first run please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immediate.<br>
 
 *   Explanation of ports used in docker run command:<br>
     Splunk port: 8000<br>
