@@ -561,7 +561,8 @@ Permissions: "All Apps"
 
 Step 1:<br>
 
-*   Settings --> Virtual Indexes --> Archived Indexes --> New Archived Indexes --> Change the following settings<br>
+*   Settings --> Virtual Indexes --> Archived Indexes --> New Archived Indexes<br>
+Change the following settings:<br>
 __Splunk Index(es)__: splunkaccesscombine<br>
 __Archived Index Name Suffix__: _archive<Br>
 __Destination Provider__: Hadoop_provider<br>
