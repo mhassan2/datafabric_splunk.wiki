@@ -547,7 +547,7 @@ index=splunkaccesscombine
 ```
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
 ```Go
-index=splunkaccesscombine | top limit=5 "result.status_type", time range picker “All time”
+index=splunkaccesscombine | top limit=5 "result.status_type"
 ```
 
 __Visualization__: Column Chart<br>
