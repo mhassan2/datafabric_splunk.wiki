@@ -282,7 +282,7 @@ Step 2: Run a Search requiring MapReduce Job<br>
     1.  A search including Splunk Transforming Commands, such as “stats” or “top”, etc.
     2.  Under “smart mode”
 
-Run a MapReduce Job search [__Visualization__: Pie Chart]:<br>
+Run a MapReduce Job search [__Time range: ALL__. __Visualization__: Pie Chart]:<br>
 ```Go
 index=orders| top limit=10 "customer.city"
 ```
