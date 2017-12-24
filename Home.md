@@ -53,15 +53,15 @@ All the sample data have is loaded into the container in this tutorial according
 ### 2.1 Login into container
 
 Step 1: Download and Install on your host operating system<br>
-Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
-OSX: https://docs.docker.com/docker-for-mac/install/<br>
+:link: Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
+:link: OSX: https://docs.docker.com/docker-for-mac/install/<br>
+:link: Data Fabric Integration project: [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk)<br>
 *   Click on the Docker icon (OSX)<br>
 *   Docker --> Preferences --> Advanced<br>
 Allocate all avialable  CPU and Memory to docker<br>
 
 ![2.1.2.png](wiki/img/2.1.2.png)
 
-:link: Data Fabric Integration project can be found here [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk)<br>
 
 *   Pull the image and run the container (~5 minutes for the first pull):<br>
 ```go
