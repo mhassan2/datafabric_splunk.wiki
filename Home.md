@@ -124,7 +124,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._
 /etc/init/d/splunk status    [works but not recommended: /opt/splunk/bin/splunk status]
 ```
 
-*   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)
+*   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)<br>
     Username: admin<br>
     Password: splunk123<br>
 
