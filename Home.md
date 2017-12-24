@@ -792,7 +792,7 @@ Step 2: Configure DB Inputs<br>
 set SQL Query<br>
 __Connection__: mysql_local<br>
 __Catalog__: world<br>
-SQL Editor:
+__SQL Editor__:
 SELECT * FROM \`world.city\` WHERE ID > ? ORDER BY ID ASC<br>
 __Input Type__: Rising<br>
 __Rising Column__: ID<br>
