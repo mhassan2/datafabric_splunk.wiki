@@ -643,9 +643,9 @@ This lab will enable you to Query MySQL database using Splunk DB Connect. We wil
 ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
 ls -l /opt/splunk/etc/apps/splunk_app_db_connect/drivers
 ```
-:link: For instructions of deploying and using Splunk DB Connect:
+:link: Additional info for deploying and using Splunk DB Connect:
     [http://docs.splunk.com/Documentation/DBX/3.1.0/DeployDBX/Checklist](http://docs.splunk.com/Documentation/DBX/3.1.0/DeployDBX/Checklist)<br>
-:link: For instructions of installing database driver:
+:link: Additional info for installing database driver:
     [http://docs.splunk.com/Documentation/DBX/latest/DeployDBX/Installdatabasedrivers](http://docs.splunk.com/Documentation/DBX/latest/DeployDBX/Installdatabasedrivers)<br>
 
 <a class="jump_target" name="6.2"></a>
