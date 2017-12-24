@@ -867,11 +867,13 @@ __Connection__ : mysql_local<br>
 __Catalog__ : world<br>
 __Table__ : city<br>
 
-Field Mapping
-__Search Fields Mapping__ : ID (Match) ID
-__Lookup Fields__ : Population (AS) City_Population
-CountryCode (AS) Country_Code
-Name (AS) City_Name
+Field Mapping<br>
+__Search Fields Mapping__ : ID (Match) ID<br>
+
+__Lookup Fields__ :<br>
+Population (AS) City_Population<br>
+CountryCode (AS) Country_Code<br>
+Name (AS) City_Name<br>
 
 ![Report](img/6.6.2.png)
 
