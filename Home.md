@@ -545,12 +545,10 @@ Step 4: Examine the Indexer<br>
 ```Go
 index=splunkaccesscombine
 ```
-:mag_right: Run splunk search [__Time range__: ALL]:<br>
+:mag_right: Run splunk search [__Time range__: ALL. __Visualization__: Column Chart]:<br>
 ```Go
 index=splunkaccesscombine | top limit=5 "result.status_type"
 ```
-
-__Visualization__: Column Chart<br>
 __Save As Report__:<br>
 ```Ruby
 Title: "Top 5 Status Type - Splunk"
