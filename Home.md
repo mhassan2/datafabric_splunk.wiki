@@ -22,9 +22,9 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 *   Follow instructions on this GitHub repo to expand the size of docker storage.
 *   Datasets Used: pre-loaded tutorial datasets.
 *   In this tutorial, the sandbox is to be installed on Docker container without GUI (graphical user interface).
-*   The build image uses Debian Jessie.
-*   By default the container is binded to *docker-host's* loopback address 127.0.0.1
-*   Inside the container, many services using *container's* loopback address
+*   Docker build image uses Debian Jessie.
+*   By default the container is binded to *docker-host's* (laptop) loopback address 127.0.0.1
+*   Inside the container, many services are using *container's* loopback address
 *   Password required for all process in this tutorial is preset to be “splunk123” for the root user.
 
 <a class="jump_target" name="1.2"></a>
@@ -41,7 +41,7 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 ### 1.3 Note
 
-All the sample data have is loaded into the container in this tutorial according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.
+All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.
 
 <a class="jump_target" name="2."></a>
 
