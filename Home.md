@@ -490,12 +490,12 @@ Job --> Inspect Job --> Check to see whether output comes from __erp.hadoop_prov
 *   ResourceManager Web ([http://localhost:8088/cluster](http://localhost:8088/cluster)) --> Cluster --> FINISHED<br>
     Look for jobs started with “SPLK_”, which are based on our first two searches. However, any additional search based on Report Acceleration SHOULD NOT generate any NEW jobs.<br>
 
-:no_entry: _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_.<br>
-
 ```Ruby
 /etc/init.d/yarn stop
 /etc/init.d/hadoop stop
 ```
+:no_entry: _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_.<br>
+
 <a class="jump_target" name="5."></a>
 
 ![red-line.png](wiki/img/red-line.png)
