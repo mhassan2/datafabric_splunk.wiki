@@ -242,14 +242,14 @@ Browse to ResourceManager Conf file: http://localhost:8088/conf
 Look for the value of “fs.defaultFS”
 ```
 *   Find ResourceManager Address [should be http://localhost:8032] <br>
-```go
+```Ruby
 Browse to ResourceManager Conf file: http://localhost:8088/conf
 Look for the value of “yarn.resourcemanager.address”
 Always replace DF01 with localhost
 ```
 
 *   Find Resource Scheduler Address [should be http://localhost:8020]<br>
-```vim
+```Ruby
 Browse to Yarn ResourceManager Conf file: http://localhost:8088/conf
 Look for the value of “yarn.resourcemanager.scheduler.address”
 Always replace DF01 with localhost
