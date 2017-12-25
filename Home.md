@@ -39,18 +39,18 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 <a class="jump_target" name="1.3"></a>
 
-### 1.3 :hand: Note
+### 1.3 :hand: Very Important Note
 
 All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.<br>
 
-Through out this document there are reference to stopping /starting services. There are
-two methods to accomplish this task. Either using the native command (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom script created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may or may not need, here is the difference:
-1. If this is the first run; it will force importing the sample dataset for this
+Through out this document there are references to stopping /starting services. There are
+two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not need), here are the difference:
+1. In case of /etc/init.d/hadoop it will automatically start yarn
+2. In case of /etc/init.d/kafka, it will automatically start zookeeper
+3. If this is the first run; it will force importing the sample dataset for this
    particular service.
-2. Will sync the status of the service with supervisord (process 1)
-3. Used by supervisord to detect the status of the service
-4. In case of /etc/init.d/hadoop it will automatically start yarn
-5. In case of /etc/init.d/kafka, it will automatically start zookeeper
+4. Will sync the status of the service with supervisord (process 1)
+5. Used by supervisord to detect the status of the service
 
 <a class="jump_target" name="2."></a>
 
