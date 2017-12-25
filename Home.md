@@ -931,7 +931,7 @@ This lab will enable you to consume messages from Kafka into a Splunk Indexer, a
 
 ### 7.2 Start, Configure and Populate Kafka Server
 
-:warning: If you pre-started ZooKeeper and Kafka, you can skip right into Creating a Topic or Populating an existing Topic sections<br>
+:bulb: If you pre-started ZooKeeper and Kafka, you can skip right into Creating a Topic or Populating an existing Topic sections<br>
 
 Step 1: Start ZooKeeper Server<br>
 
