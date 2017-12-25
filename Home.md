@@ -600,7 +600,7 @@ Step 3: Manually Trigger the Archiving Process<br>
 
 Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Warm or Cold state. Therefore, we can either wait for one day, or restart Splunk.<br>
 
-*   Restart Splunk to force the buckets to change from Hot to Warm: Settings --> Sever Control --> Restart Splunk<br>
+*   Restart Splunk to force the buckets to change from Hot to Warm: Settings --> Server Control --> Restart Splunk<br>
 *   Run archivingbuckets manually in the search bar:<br>
 :mag_right: Run splunk search [__Time range__: ALL]<br>
 ```Ruby
