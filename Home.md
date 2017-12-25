@@ -275,7 +275,8 @@ Click ![](img/save.png){: .align-center}<b>
 
 text1
 ![[img/save.png|center|200px|caption]]
-text2
+text2<br>
+![Flowers](img/save.png) | I am text to the right |
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop<br>
 
