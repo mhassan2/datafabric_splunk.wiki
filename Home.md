@@ -426,7 +426,7 @@ __Customized timestamp format__:
     __Time Range__:
     ```1 day(s)```<br>
 
-*   Click on __Save__<br>
+*   Click on  ![](img/save.png)<br>
 
 ![New Virtual Index Settings](img/4.2.2.png)
 
@@ -753,7 +753,7 @@ Permissions<br>
 __Application__: Splunk DB Connect<br>
 __Sharing__: Global<Br>
 
-Click on __Save__ <br>
+Click on  ![](img/save.png)<br>
 
 ![6.3 Database Connection Settings](img/6.3.2.png)
 
@@ -1014,7 +1014,7 @@ Add Kafka Cluster<br>
    __Topic Whitelist__: splunkkafka<br>
    __Partition Offset__: Earliest<br>
    __Index__: kafkadata<br>
-   Click on __Save__<br>
+   Click on  ![](img/save.png)<br>
 
 ![7.3 Kafka Cluster Settings](img/7.3.1.png)
 
@@ -1023,7 +1023,7 @@ Add Kafka Cluster<br>
    __Heavy Forwarder hostname and Port__: localhost:8089<br>
    __Heavy Forwarder Username__: admin<br>
    __Heavy Forwarder Password__: splunk123<br>
-   Click on __Save__<br>
+   Click on  ![](img/save.png)<br>
 
 ![7.3 Forwarder Settings](img/7.3.2.png)
 
@@ -1075,7 +1075,7 @@ Input Settings<br>
 Click on __Review__<br>
 ![HTTP Event Collector Token Settings](img/7.4.1.png)
 
-Click on __Submit__<br>
+Click on  ![](img/sumbit.png)<br>
 
 Note down the Token Value (For example: 6F6A1A06-4C52-4208-BD50-9A32885518D6)<br>
 
@@ -1225,7 +1225,7 @@ Change the following settings:<br>
 
    ![HEC Data Input Review](img/8.2.2.png)
 
-   Click on __Submit__<br>
+   Click on  ![](img/sumbit.png)<br>
 
    :bulb: Note down the HEC Token Value (We will use it inside Nifi)<br>
 
