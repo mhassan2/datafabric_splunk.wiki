@@ -221,17 +221,17 @@ Extra Step:<br>
 
 Step 1: Collect the setting output of the following variables<br>
 
-*  Find Java Home [should be: /usr/bin/java]<br>
+*  Find Java Home [should be: __/usr/bin/java__]<br>
 ```ruby
 which java
 ```
 
-*   Find Hadoop Home [should be /opt/hadoop-2.9.0]<br>
+*   Find Hadoop Home [should be __/opt/hadoop-2.9.0__]<br>
 ```Ruby
 echo $HADOOP_HOME
 ```
 
-*   Find Hadoop (Yarn) Version [should be 2.9.0]<br>
+*   Find Hadoop (Yarn) Version [should be __2.9.0__]<br>
 ```Ruby
 ls -l /opt/
 ```
