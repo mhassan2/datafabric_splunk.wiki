@@ -194,7 +194,7 @@ Step 2: Put the data set into HDFS using hadoop __-put__ command:<br>
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put /tmp/Hunkdata.json.gz /user/root/data
 ```
-:warning: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
+:link: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
 [https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)<br>
 
 Step 3: Confirm the data in the file system<br>
