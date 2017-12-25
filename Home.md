@@ -271,7 +271,7 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 *   Click on __Save__<br>
 click on ![](img/save.png)<br>
-Click ![](img/save.png){: .align-center}<b>
+Click ![](img/save.png){: style="float:right"}<b>
 
 text1
 ![[img/save.png|center|200px|caption]]
