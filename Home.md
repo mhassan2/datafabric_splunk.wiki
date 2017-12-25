@@ -273,7 +273,7 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 click on ![](img/save.png)<br>
 Click ![](img/save.png){: .align-center}<b>
 
-clickit
+clickit<br>
 ![[img/save.png|center|100px|caption]]
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop<br>
