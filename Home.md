@@ -1225,7 +1225,7 @@ Change the following settings:<br>
 
    ![HEC Data Input Review](img/8.2.2.png)
 
-   Click on __Submit_<br>
+   Click on __Submit__<br>
 
    :bulb: Note down the HEC Token Value (We will use it inside Nifi)<br>
 
