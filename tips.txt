@@ -4,3 +4,12 @@ identify info: img/logo.png
 convert logo.png -resize 600x logo-new.png
 
 git add . ; git commit -m "editing"; git push
+
+git describe
+git tag -a v1.0 -m 'Version 1.0'
+git push --tags
+git describe --tags --long
+git describe --long --tags --dirty --always
+git add . ; git commit -m "changed Home.md"; git push
+git describe --long --tags --dirty --always
+
