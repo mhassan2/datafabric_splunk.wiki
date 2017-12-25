@@ -221,23 +221,20 @@ Extra Step:<br>
 
 Step 1: Collect the setting output of the following variables<br>
 
-*   Java Home<br>
+*  Find Java Home (should be: /usr/bin/java)<br>
 ```ruby
 which java
 ```
-__Output__: /usr/bin/java<br>
 
-*   Hadoop Home<br>
+*   Find Hadoop Home (should be /opt/hadoop-2.9.0)<br>
 ```Ruby
 echo $HADOOP_HOME
 ```
-__Output__: /opt/hadoop-2.9.0<br>
 
-*   Hadoop Version<br>
+*   Find Hadoop (Yarn) Version (should be 2.9.0)<br>
 ```Ruby
 ls -l /opt/
 ```
-__Output__: Hadoop 2.9.0 (Yarn)<br>
 
 *   NameNode Port Value (File System)<br>
 
@@ -255,7 +252,7 @@ __Output__: DF01:8030   (always replace DF01 with localhost)<br>
 
 Step 2: Configure Splunk Provider for Hadoop<br>
 
-Browse to Splunk Web: [http://localhost:8000/](http://localhost:8000/)<br>
+*   Browse to Splunk Web: [http://localhost:8000/](http://localhost:8000/)<br>
 Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 *   Then we can configure it based on the above setting output we have collected. We will assign path value “/user/root/splunkmr” to HDFS Working Directory as Hadoop’s workspace.<br>
