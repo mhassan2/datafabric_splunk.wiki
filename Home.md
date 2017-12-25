@@ -1172,9 +1172,11 @@ index=kafkadata sourcetype=access_combined
 
 This lab we will demonstrate two use cases:<br>
 
-The first use case will enable you to consume messages from Apache Nifi with the ability to manipulate the messages before consuming them into Splunk indexer. In this section, we will have sample web access combined data with different status codes. Events with unsuccessful status codes will be sent to Splunk through HTTP Event Collector, others will be sent to Splunk through TCP Protocol.<br>
+1.  The first use case will enable you to consume messages from Apache Nifi with the ability to manipulate the messages before consuming them into Splunk indexer. In this section, we will have sample web access combined data with different status codes. Events with unsuccessful status codes will be sent to Splunk through HTTP Event Collector, others will be sent to Splunk through TCP Protocol.<br>
 
-The second use case will demonstrate how to use Apache Nifi to extract data from Splunk (REST API) to populate data into external platforms, such as Hadoop, Databases, etc. In this specific case, we extract data from Splunk to populate data into Kafka. We will be able to see the extracted data on our Kafka consumer on Terminal.<br>
+2.  The second use case will demonstrate how to use Apache Nifi to extract data from Splunk (REST API) to populate data into external platforms, such as Hadoop, Databases, etc. In this specific case, we extract data from Splunk to populate data into Kafka. We will be able to see the extracted data on our Kafka consumer on Terminal.<br>
+
+:link: Additional info on NIFI can be found here: [https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
 
 <a class="jump_target" name="8.2"></a>
 
@@ -1231,8 +1233,6 @@ Step 3: Index HTTP Event Collector Data<br>
 
 ### 8.3 Start Nifi UI
 
-:link: Additional info on NIFI can be found here:<br>
-[https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
 
 Step 1: Pre-configuration<br>
 ```Ruby
