@@ -309,7 +309,7 @@ Step 2: Run a Search requiring MapReduce Job<br>
 ```Ruby
 index=orders| top limit=10 "customer.city"
 ```
-:bar_chart: :chart_with_upwards_trend: __Save As Report__:<br>
+:bar_chart: :chart_with_upwards_trend: :bar_chart: __Save As Report__:<br>
 ```Ruby
 Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
@@ -469,7 +469,7 @@ index=orders | stats avg(items{}.price) by items{}.category
     This search has completed and has returned 5 results by scanning 684,086 events in 84.194 seconds<br>
 
 Step 2: Enable Acceleration<br>
-__Save As Report__<br>
+:bar_chart: __Save As Report__<br>
 ```Ruby
 Title: "Average Price by Category"
 Accelerate Report: "Check (to enable)"
@@ -569,7 +569,7 @@ index=splunkaccesscombine
 ```Ruby
 index=splunkaccesscombine | top limit=5 "result.status_type"
 ```
-__Save As Report__:<br>
+:bar_chart: __Save As Report__:<br>
 ```Ruby
 Title: "Top 5 Status Type - Splunk"
 Permissions: "All Apps"
@@ -641,7 +641,7 @@ Step 5: Verify the Archived Data are Searchable<br>
 ```Ruby
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 ```
-__Save As Report__: <br>
+:bar_chart: __Save As Report__: <br>
 ```ruby
 Title: "Top 5 Status Type Archive – Hadoop Data Roll"
 Permissions: "All Apps"
@@ -791,7 +791,7 @@ Step 2: Process Data Further<br>
 | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
 ```
 
-__Save As Report__:<br>
+:bar_chart: __Save As Report__:<br>
 ```Ruby
 Title: "World Popular Languages - MySQL"
 Permissions: "All Apps"
@@ -917,7 +917,7 @@ index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code Cit
 
 ![Report](img/6.6.4.png)
 
-__Save As Report__: <br>
+:bar_chart: __Save As Report__: <br>
 ```Ruby
 Title: "World City Population DB Lookup - MySQL"
 Permissions: "All Apps"
@@ -1347,7 +1347,7 @@ Step 3: Create a Splunk Report
 ```Ruby
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 ```
-__Save As Report__: <br>
+:bar_chart: __Save As Report__: <br>
 ```Ruby
 Title: "Top Errors Status Code - Nifi"
 Permissions: "All Apps"
