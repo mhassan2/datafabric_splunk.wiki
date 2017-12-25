@@ -768,7 +768,7 @@ Step 2: Process Data Further<br>
 *   To demo data processing further, calculate popular languages in the world.<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]<br>
-```Ruby
+```SQL
 | dbxquery query="SELECT * FROM `world`.`countrylanguage`" connection="mysql_local | top Language"
 ```
 
