@@ -179,7 +179,7 @@ YARN:<br>
 
 ### 3.3 How to Load Data into HDFS
 
-:warning: As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps.<br>
+:warning: As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps. Login into the container then:<br>
 
 Step 1: Install Data (Hunkdata.json.gz) on the container<br>
 ```Ruby
