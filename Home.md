@@ -945,7 +945,7 @@ Step 2: Start Kafka Server<br>
 
 ```Ruby
 /etc/init.d/kafka start
-[Not recommended:  /op/tkafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
+[Not recommended:  /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 Step 3: Create a Topic<br>
