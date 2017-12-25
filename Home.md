@@ -39,12 +39,12 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 __*All sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.*__<br>
 
-__*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not need), here are the difference:*__
-*1. In case of /etc/init.d/hadoop it will automatically start yarn*
-*2. In case of /etc/init.d/kafka, the init.d script will automatically start zookeeper*
-*3. If this is the first run; it will force importing the sample dataset for this particular service.*
-*4. Init.d scripts will sync the status of the service with supervisord (process 1).*
-*5. Init.d script are used by supervisord to detect the status of the service.*
+__*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not need), here are the difference:*__ <br>
+*1. In case of /etc/init.d/hadoop it will automatically start yarn*<Br>
+*2. In case of /etc/init.d/kafka, the init.d script will automatically start zookeeper*<br>
+*3. If this is the first run; it will force importing the sample dataset for this particular service.*<br>
+*4. Init.d scripts will sync the status of the service with supervisord (process 1).*<br>
+*5. Init.d script are used by supervisord to detect the status of the service.*<br>
 
 <a class="jump_target" name="2."></a>
 
