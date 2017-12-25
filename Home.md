@@ -101,11 +101,6 @@ docker exec -ti DF01 /bin/bash
 ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
-:no_entry: _PLEASE DO NOT DISABLE SSH. Even though docker best practices is not
-to install sshd, however, Hadoop uses rsync (sshd) to communicate with the nodes.
-It is recommended that you use Docker native commands to login or copy files to
-the container. So instead of "ssh -p 2122 root@localhost use" use "docker exec -ti
-DF01:/bin/bash". Instead of using "scp" use "docker cp" command._<br>
 
 :link: Docker reference commands: [https://docs.docker.com/engine/reference/commandline/docker/](https://docs.docker.com/engine/reference/commandline/docker/)<br>
     Stop container: docker stop DF01<br>
@@ -114,6 +109,8 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._<br>
     See all images: docker images<br>
     Delete image: docker rmi splunknbox/splunk_datafabric<br>
     List all containers: docker ps –a<br>
+
+:no_entry: _PLEASE DO NOT DISABLE SSH. Even though docker best practices is not to install sshd, however, Hadoop uses rsync (sshd) to communicate with the nodes. It is recommended that you use Docker native commands to login or copy files to the container. So instead of "ssh -p 2122 root@localhost use" use "docker exec -ti DF01:/bin/bash". Instead of using "scp" use "docker cp" command._ <br>
 
 <a class="jump_target" name="2.2"></a>
 
