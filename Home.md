@@ -951,7 +951,7 @@ Step 2: Start Kafka Server<br>
 Step 3: Create a Topic<br>
 
 ```Ruby
-/opt/tkafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
+/opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
 ```
 <div>To view the topics that we have created, we can run the list topic command:</div>
 
@@ -963,7 +963,7 @@ Step 4: Send Some Messages<br>
 
 *   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.<br>
 ```Ruby
-/opttkafka_2.11-1.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
+/opt/kafka_2.11-1.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
 ```
 \>\> This is splunkkafka message 1<br>
 \>\> This is splunkkafka message 2<br>
