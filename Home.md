@@ -271,7 +271,7 @@ Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index<br>
 Step 1: Run a *Splunk Analytics for Hadoop* Search<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]<br>
-```Go
+```Ruby
 index = orders
 ```
 We will be able to see all the field/value pairs.<br>
@@ -418,7 +418,8 @@ __Customized timestamp format__:
 Step 3: Validate Performance Improvement<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+
+```Ruby
 index=avrodata | top limit=20 ip
 ```
 <div>Job --> Inspect Job --> Note down runtime</div>
@@ -439,7 +440,7 @@ index=avrodata | top limit=20 ip
 Step 1: Run and Inspect a Search<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+```Ruby
 index=orders | stats avg(items{}.price) by items{}.category
 ```
 *   Inspect Job: Job (drop-down menu) --> Inspect Job --> Note down runtime<br>
@@ -542,11 +543,11 @@ Step 4: Examine the Indexer<br>
 *   Settings --> Indexes --> splunkaccesscombine<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+```Ruby
 index=splunkaccesscombine
 ```
 :mag_right: Run splunk search [__Time range__: ALL. __Visualization__: Column Chart]:<br>
-```Go
+```Ruby
 index=splunkaccesscombine | top limit=5 "result.status_type"
 ```
 __Save As Report__:<br>
@@ -618,7 +619,7 @@ Utilities (drop-down menu) --> Browse the file system --> user --> root --> arch
 Step 5: Verify the Archived Data are Searchable<br>
 
 :mag_right: Run splunk search [__Time range__: ALL. __Visualization__: Column Chart]:<br>
-```Go
+```Ruby
 index=splunkaccesscombine_archive| top limit=5 "result.status_type"
 ```
 __Save As Report__: <br>
@@ -816,7 +817,7 @@ Finish<br>
 Step 3: Validate DB Inputs<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```
+```Ruby
 index=mysqldata
 ```
 You should be able to see the event data from city table.<br>
@@ -847,7 +848,7 @@ Step 1: Populate the “summary” index
 Step 2: View the current fields under summary index
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+```Ruby
 index=summary
 ```
 
@@ -889,7 +890,7 @@ You can see the generated dbxlookup command under Summary now<br>
 Step 4: Enrich the indexed events under summary Index by running lookup against remote database<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-``` Go
+```Ruby
 index="summary" | dbxlookup lookup=MySQL_city_lookup | table ID Country_Code City_Name City_Population | sort - City_Population
 ```
 
@@ -1029,7 +1030,7 @@ vi kafka_forwarder_credentials.conf
 Step 4: Search Kafka Data <br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+```Ruby
 index=kafkadata sourcetype="kafka:topicEvent"
 ```
 
@@ -1143,7 +1144,7 @@ Note: For mass message input, please refer to the HA section of the documentatio
 Step 4: Validate Kafka HEC Input on Splunk<Br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+```Ruby
 index = kafkadata sourcetype=access_combined
 ```
 ![](img/7.4.4.png)
@@ -1297,7 +1298,7 @@ Note:
 Step 2: Validate input on Splunk
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+```Ruby
 index=nifidata
 ```
 This is an overview of all data from Nifi. We can notice there are 2 sources.<br>
@@ -1305,7 +1306,7 @@ This is an overview of all data from Nifi. We can notice there are 2 sources.<br
 ![8.5 Overview of All Data from Nifi](img/8.5.2.png)
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+```Ruby
 index=nifidata status=2*
 ```
 We can notice there is only 1 source now. All the events with status code 2xx come from source = tcp:9997<br>
@@ -1313,7 +1314,7 @@ We can notice there is only 1 source now. All the events with status code 2xx co
 ![8.5 Nifi Data with Status Code 2xx](img/8.5.3.png)
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
-```Go
+```Ruby
 index=nifidata NOT status=2*
 ```
 We can notice there is only 1 source now. All the events with status code 3xx – 5xx come from source = http:nifi_hec.<br>
@@ -1323,7 +1324,7 @@ We can notice there is only 1 source now. All the events with status code 3xx �
 Step 3: Create a Splunk Report
 
 :mag_right: Run splunk search [__Time range__: ALL. __Visualization__: Bar Chart]<br>
-```Go
+```Ruby
 index="nifidata" source="http:nifi_hec" | top limit=10 status
 ```
 __Save As Report__: <br>
