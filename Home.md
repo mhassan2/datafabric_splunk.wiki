@@ -39,9 +39,18 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 <a class="jump_target" name="1.3"></a>
 
-### :hand: 1.3 Note
+### 1.3 :hand: Note
 
-All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.
+All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.<br>
+
+Through out this document there are reference to stopping /starting services. There are
+two methods to accomplish this task. Either using the native command (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom script created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may or may not need, here is the difference:
+1. If this is the first run; it will force importing the sample dataset for this
+   particular service.
+2. Will sync the status of the service with supervisord (process 1)
+3. Used by supervisord to detect the status of the service
+4. In case of /etc/init.d/hadoop it will automatically start yarn
+5. In case of /etc/init.d/kafka, it will automatically start zookeeper
 
 <a class="jump_target" name="2."></a>
 
@@ -88,7 +97,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 ```Go
 docker exec -ti DF01 /bin/bash
 ```
-*   Alternativly you can also login into the container using ssh:<br>
+*   Alternatively you can also login into the container using ssh:<br>
 ```Ruby
 ssh -p 2122 root@localhost
 password: (enter splunk123)
@@ -114,15 +123,15 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._<br>
 
 *   Start Splunk
 ```vim
-/etc/init.d/splunk start    [works but not recommended: /opt/splunk/bin/splunk start]
+/etc/init.d/splunk start    [Not recommended: /opt/splunk/bin/splunk start]
 ```
 *   Stop Splunk
 ``` vim
-/etc/init.d/splunk stop     [works but not recommended: /opt/splunk/bin/splunk start]
+/etc/init.d/splunk stop     [Not recommended: /opt/splunk/bin/splunk start]
 ```
 *   Check Splunk Status
 ```vim
-/etc/init/d/splunk status    [works but not recommended: /opt/splunk/bin/splunk status]
+/etc/init/d/splunk status    [Not recommended: /opt/splunk/bin/splunk status]
 ```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)<br>
@@ -150,11 +159,11 @@ Hadoop Distributed File System
 
 *   Start NameNode daemon and DataNode daemon
 ```ruby
-/etc/init.d/hadoop start    [works but not recommended: /opt/hadoop-2.9.0/sbin/start-dfs.sh]
+/etc/init.d/hadoop start    [Not recommended: /opt/hadoop-2.9.0/sbin/start-dfs.sh]
 ```
 *   Stop NameNode daemon and DataNode daemon
 ```ruby
-/etc/init.d/hadoop stop    [works but not recommended: /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
+/etc/init.d/hadoop stop    [Not recommended: /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
 ```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
 
@@ -162,11 +171,11 @@ YARN
 
 *   Start ResourceManager daemon and NodeManager daemon
 ```ruby
-/etc/init.d/yarn start  [works but not recommended: /opt/hadoop-2.9.0/sbin/start-yarn.sh]
+/etc/init.d/yarn start  [Not recommended: /opt/hadoop-2.9.0/sbin/start-yarn.sh]
 ```
 *   Stop ResourceManager daemon and NodeManager daemon
 ```ruby
-/etc/init.d/yarn stop  [works but not recommended: /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
+/etc/init.d/yarn stop  [Not recommended: /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
 ```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
 
@@ -319,7 +328,7 @@ SUCCEEDED<br>
 
 Step 1: Look under HDFS Working Directory to see what folders it contains<br>
 
-*   Under hadoop_provider, the flag “HDFS Working Directory” is set to path value “/user/root/splunkmr” as Hadoop’s workspace, thus we can look under this newly created directory through the following command:<br>
+*   Under hadoop_provider, the flag “__HDFS Working Directory__” is set to path value “/user/root/splunkmr” as Hadoop’s workspace, thus we can look under this newly created directory through the following command:<br>
 ```Ruby
 /opt/thadoop-2.9.0/bin/hdfs dfs -ls /user/root/splunkmr
 ```
@@ -749,7 +758,7 @@ Click on __Save__ <br>
 
 ### 6.4 How to Run dbxquery Command
 
-Splunk DB Connect provides the dbxquery command for executing SQL statements and stored procedures within Splunk Enterprise searches and dashboards. You can use SQL explorer to edit your query or write the dbxquery based on the syntax below.<br>
+Splunk DB Connect provides the *dbxquery* command for executing SQL statements and stored procedures within Splunk Enterprise searches and dashboards. You can use SQL explorer to edit your query or write the *dbxquery* based on the syntax below.<br>
 
 Step 1: Create dbxquery<br>
 
@@ -926,14 +935,14 @@ Step 1: Start ZooKeeper Server<br>
 *   Kafka uses Zookeeper, so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.<br>
 ```Ruby
 /etc/init.d/zookeeper start
-[works but not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[Not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 
 Step 2: Start Kafka Server<br>
 
 ```Ruby
 /etc/init.d/kafka start
-[works but not recommended:  /op/tkafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
+[Not recommended:  /op/tkafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 Step 3: Create a Topic<br>
@@ -1074,12 +1083,12 @@ Step 2: Create Topic and Start Producer/Consumer<br>
 *   Start ZooKeeper Server<br>
 ```Ruby
 /etc/init.d/zookeeper start
-[works but not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[Not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 *   Start Kafka Server<br>
 ```Ruby
 /etc/init.d/kafka start
-[works but not recommended:  /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
+[Not recommended:  /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 *   Create a Topic<br>
@@ -1227,7 +1236,7 @@ change settings: nifi.web.http.port=9090
 Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<br>
 ```Ruby
 /etc/init.d/nifi start
-[works but not recommended: /opt/nifi-1.4.0/bin/nifi.sh]
+[Not recommended: /opt/nifi-1.4.0/bin/nifi.sh]
 ```
 Step 2: Browse to Nifi UI [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
 
