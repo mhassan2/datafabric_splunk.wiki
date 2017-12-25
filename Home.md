@@ -145,35 +145,35 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._<br>
 
 ### 3.1 Description
 
-This lab will enable you to configure *Splunk Analytics for Hadoop* with Yarn. At the end of this section, you should be able to create a report running MapReduce Job.
+This lab will enable you to configure *Splunk Analytics for Hadoop* with Yarn. At the end of this section, you should be able to create a report running MapReduce Job.<br>
 
 <a class="jump_target" name="3.2"></a>
 
 ### 3.2 How to start / stop Hadoop
 
-Hadoop Distributed File System
+Hadoop Distributed File System (HDFS):<br>
 
-*   Start NameNode daemon and DataNode daemon
+*   Start NameNode daemon and DataNode daemon<br>
 ```ruby
 /etc/init.d/hadoop start    [Not recommended: /opt/hadoop-2.9.0/sbin/start-dfs.sh]
 ```
-*   Stop NameNode daemon and DataNode daemon
+*   Stop NameNode daemon and DataNode daemon<br>
 ```ruby
 /etc/init.d/hadoop stop    [Not recommended: /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
 ```
-*   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)
+*   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)<br>
 
-YARN
+YARN:<br>
 
-*   Start ResourceManager daemon and NodeManager daemon
+*   Start ResourceManager daemon and NodeManager daemon<br>
 ```ruby
 /etc/init.d/yarn start  [Not recommended: /opt/hadoop-2.9.0/sbin/start-yarn.sh]
 ```
-*   Stop ResourceManager daemon and NodeManager daemon
+*   Stop ResourceManager daemon and NodeManager daemon<br>
 ```ruby
 /etc/init.d/yarn stop  [Not recommended: /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
 ```
-*   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)
+*   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)<br>
 
 <a class="jump_target" name="3.3"></a>
 
