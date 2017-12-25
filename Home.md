@@ -272,7 +272,7 @@ Step 1: Run a *Splunk Analytics for Hadoop* Search<br>
 
 :mag_right: Run splunk search [__Time range__: ALL]<br>
 ```Ruby
-index = orders
+index=orders
 ```
 We will be able to see all the field/value pairs.<br>
 
@@ -1145,7 +1145,7 @@ Step 4: Validate Kafka HEC Input on Splunk<Br>
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
 ```Ruby
-index = kafkadata sourcetype=access_combined
+index=kafkadata sourcetype=access_combined
 ```
 ![](img/7.4.4.png)
 
