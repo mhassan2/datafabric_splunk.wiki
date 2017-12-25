@@ -92,7 +92,8 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 ```Go
 docker exec -ti DF01 /bin/bash
 ```
-*   Alternatively you can also login into the container using ssh:<br>
+*   Alternatively you can also login into the container using ssh (on port 2122)
+):<br>
 ```Ruby
 ssh -p 2122 root@localhost
 password: (enter splunk123)
