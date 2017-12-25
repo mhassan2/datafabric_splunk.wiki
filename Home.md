@@ -193,6 +193,8 @@ wget -O /tmp/Hunkdata.json.gz http://www.splunk.com/web_assets/hunk/Hunkdata.jso
 Step 2: Put the data set into HDFS using hadoop __-put__ command:<br>
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put /tmp/Hunkdata.json.gz /user/root/data
+/opt/hadoop-2.9.0/bin/hdfs dfs -chmod -R 777 /user
+/opt/hadoop-2.9.0/bin/hadoop fs -chown -R splunk:splunk hdfs://localhost:8020/user/
 ```
 :link: hdfs dfs <args> is a synonym for Hadoop fs <args> if HDFS is being used. For more Hadoop File System (FS) shell commands, please refer to:
 [https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls](https://hadoop.apache.org/docs/r2.9.0/hadoop-project-dist/hadoop-common/FileSystemShell.html#ls)<br>
