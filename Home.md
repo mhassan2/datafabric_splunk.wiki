@@ -1230,21 +1230,22 @@ Step 3: Index HTTP Event Collector Data<br>
 
 ### 8.3 Start Nifi UI
 
+:link: Additional info on NIFI can be found here:<br>
+[https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
+
 Step 1: Pre-configuration<br>
 ```Ruby
 vi /opt/nifi-1.4.0/bin/nifi-env.sh
 vi /opt/nifi-1.4.0/conf/nifi.properties
 change settings: nifi.web.http.port=9090
 ```
-Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<br>
+:bulb: Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<br>
 ```Ruby
 /etc/init.d/nifi start
 [Not recommended: /opt/nifi-1.4.0/bin/nifi.sh]
 ```
 Step 2: Browse to Nifi UI [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
 
-:link: Additional info on NIFI can be found here:<br>
-[https://nifi.apache.org/docs/nifi-docs/html/getting-started.html](https://nifi.apache.org/docs/nifi-docs/html/getting-started.html)
 
 Step 3: Import an Existing Template<br>
 
@@ -1261,7 +1262,7 @@ Step 3: Import an Existing Template<br>
 
 ### 8.4 How to Configure Nifi Processors for Use Case – Manipulating Data before Consuming into Splunk
 
-On Nifi UI<br>
+On Nifi UI, the processors should be configured as follows:<br>
 
 *   __TailFile__<br>
    Right Click TailFile Processor --> Configure --> Properties<br>
@@ -1300,10 +1301,9 @@ Step 1: Start (right click each processor --> Start) the following processors IN
 
 *   TailFile --> SplitText --> ExtractText --> PutSplunk TCP Status 2xx --> Splunk HEC Status 3xx-5xx
 
-Note:
 
-*   Wait for a few seconds before starting the next one and pay attention to the byte change under Read/Write row.
-*   By default, the TailFile processor only run once to process the data in "access1.log". If you want to re-test the nifi processors, please STOP TailFile processor first, then right click TailFile processor --> Configure --> Properties --> change the “File(s) to Tail” to “/opt/nifi-1.4.0/splunk_sample_data/access2.log” or vice versa. We have the same data in both file “access1.log” and “access2.log” for your testing. You can easily switch between these two files.
+*   :bulb: Wait for a few seconds before starting the next one and *pay attention to the byte change under Read/Write row.*<br>
+*   By default, the TailFile processor only run once to process the data in "access1.log". If you want to re-test the nifi processors, please STOP TailFile processor first, then right click TailFile processor --> Configure --> Properties --> change the “File(s) to Tail” to “/opt/nifi-1.4.0/splunk_sample_data/access2.log” or vice versa. We have the same data in both file “access1.log” and “access2.log” for your testing. You can easily switch between these two files.<br>
 
 ![8.5 Start Nifi Processors](img/8.5.1.png)
 
