@@ -1079,7 +1079,8 @@ Input Settings<br>
    __Select Allowed Indexes__: kafkadata<br>
    __Default Index__: kafkadata<br>
 
-Click on __Review__<br>
+Click on <img align="center"  src="img/review. png"><br>
+
 ![HTTP Event Collector Token Settings](img/7.4.1.png)
 
    Click on <img align="center"  src="img/sumbit.png">
