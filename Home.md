@@ -221,34 +221,39 @@ Extra Step:<br>
 
 Step 1: Collect the setting output of the following variables<br>
 
-*  Find Java Home (should be: /usr/bin/java)<br>
+*  Find Java Home [should be: /usr/bin/java]<br>
 ```ruby
 which java
 ```
 
-*   Find Hadoop Home (should be /opt/hadoop-2.9.0)<br>
+*   Find Hadoop Home [should be /opt/hadoop-2.9.0]<br>
 ```Ruby
 echo $HADOOP_HOME
 ```
 
-*   Find Hadoop (Yarn) Version (should be 2.9.0)<br>
+*   Find Hadoop (Yarn) Version [should be 2.9.0]<br>
 ```Ruby
 ls -l /opt/
 ```
 
-*   NameNode Port Value (File System)<br>
-
-*   Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+*   Find NameNode File System [should be hdfs://localhost:8020]<br>
+```Ruby
+Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)
 Look for the value of “__fs.defaultFS__”
-__Output__: hdfs://localhost:8020<br>
+```
+*   Find ResourceManager Address [should be http://localhost:8032] <br>
+```Ruby
+Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)
+Look for the value of “__yarn.resourcemanager.address__”
+Always replace DF01 with localhost
+```
 
-*   Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
-Look for the value of “__yarn.resourcemanager.address__”<br>
-__Output__: DF01:8032  (always replace DF01 with localhost)<br>
-
-*   Browse to Yarn ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
-Look for the value of “__yarn.resourcemanager.scheduler.address__”<br>
-__Output__: DF01:8030   (always replace DF01 with localhost)<br>
+*   Find Resource Scheduler Address [should be http://localhost:8020]<br>
+```Ruby
+Browse to Yarn ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)
+Look for the value of “__yarn.resourcemanager.scheduler.address__”
+Always replace DF01 with localhost
+```
 
 Step 2: Configure Splunk Provider for Hadoop<br>
 
