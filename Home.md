@@ -1230,9 +1230,9 @@ Change the following settings:<br>
 
    Review<br>
 
-   ![HEC Data Input Review](img/8.2.2.png)
+   ![HEC Data Input Review](img/8.2.2.png)<br>
 
-    Click on <img align="center"  src="img/sumbit.png">
+Click on <img align="center"  src="img/sumbit.png"><br>
 
    :bulb: Note down the HEC Token Value (We will use it inside Nifi)<br>
 
