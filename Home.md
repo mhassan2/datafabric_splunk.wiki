@@ -45,6 +45,7 @@ __*Through out this document there are references to stopping /starting services
 *3. If this is the first startup; init.d script will force importing the sample dataset for this particular service.*<br>
 *4. Init.d scripts will sync the status of the service with supervisord (process 1).*<br>
 *5. Init.d scripts are used by supervisord to detect the status of the service.*<br>
+*6. Init.d scripts will refuse to start the service if the passed ENV varialble (during docker run) is set to "NO" (ex: MYSQL=NO, will prevent mysqld from starting).*<br>
 
 <a class="jump_target" name="2."></a>
 
