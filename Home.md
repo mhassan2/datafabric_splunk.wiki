@@ -3,7 +3,7 @@
 
 ![logo.png](img/logo.png)
 # Splunk Data Fabric Integration Sandbox Tutorial
-<div style="font-size:12pt;color:#FF0000;">Splunk Data Fabric Integration Sandbox Tutorial</div>
+<div style="font-size:20pt;color:#FF0000;">Splunk Data Fabric Integration Sandbox Tutorial</div>
 
 ![red-line.png](img/red-line.png)
 <a class="jump_target" name="1.">
