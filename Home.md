@@ -1036,7 +1036,7 @@ vi kafka_credentials.conf
 vi kafka_forwarder_credentials.conf
 ```
 
-:link: Additional info for configuration, please refer to:<br>
+:link: Additional info for Splunk_TA_kafka, please refer to:<br>
    [http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs](http://docs.splunk.com/Documentation/AddOns/released/Kafka/Configuremodularinputs)<br>
 
 Step 4: Search Kafka Data <br>
