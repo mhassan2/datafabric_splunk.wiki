@@ -9,10 +9,6 @@
 ## 1\. Introduction
 In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMBS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, MySQL RDMBS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!<br>
 
-``` diff
-+ Everything in this container is pre-configured and all repositories are pre-loaded with
-+ sample dataset.The exercises described below are for demonstration
-```
 
 <a class="jump_target" name="1.1"></a>
 
@@ -41,7 +37,7 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 ### 1.3 :hand: Very Important Note
 
-All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.<br>
+__All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.<br>
 
 Through out this document there are references to stopping /starting services. There are
 two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not need), here are the difference:
@@ -50,7 +46,7 @@ two methods to accomplish this task. Either using the native commands (ex: /opt/
 3. If this is the first run; it will force importing the sample dataset for this
    particular service.
 4. Will sync the status of the service with supervisord (process 1)
-5. Used by supervisord to detect the status of the service
+5. Used by supervisord to detect the status of the service__
 
 <a class="jump_target" name="2."></a>
 
