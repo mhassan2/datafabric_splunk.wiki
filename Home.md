@@ -304,7 +304,7 @@ Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
 ```
 
-Error Workaround If you encounter the following error "Name Node is in Safe Mode":<br>
+Error Workaround If you encounter the following error "*Name Node is in Safe Mode*":<br>
 
 ![3.5 Possible Error when Running MapReduce Job](img/3.5.1.png)
 
@@ -331,16 +331,14 @@ SUCCEEDED<br>
 
 Step 1: Look under HDFS Working Directory to see what folders it contains<br>
 
-*   Under hadoop_provider, the flag “__HDFS Working Directory__” is set to path value “/user/root/splunkmr” as Hadoop’s workspace, thus we can look under this newly created directory through the following command:<br>
+*   Under hadoop_provider, the flag “__HDFS Working Directory__” is set to path value *“/user/root/splunkmr*” as Hadoop’s workspace, thus we can look under this newly created directory through the following hadoop command:<br>
 ```Ruby
 /opt/thadoop-2.9.0/bin/hdfs dfs -ls /user/root/splunkmr
 ```
 ![3.6 HDFS Working Directory](img/3.6.1.png)
 
 <div>dispatch = location of temp results from MR Jobs</div>
-
 <div>packages = location of SplunkD (will be sent to data nodes)</div>
-
 <div>bundles = location of configurations (will be sent to data nodes)</div>
 
 Step 2: Look under Datanode<br>
@@ -351,7 +349,6 @@ Step 2: Look under Datanode<br>
 ![3.6 Datanode File Structure](img/3.6.2.png)
 
 <div>/tmp/splunk is the location of Splunkd on each datanode</div>
-
 <div>Flag = vix.splunk.home.datanode</div>
 
 Error Workaround: if you encounter other types of Errors while running MapReduce jobs, please try the following steps IN ORDER for potential fix:<br>
@@ -361,11 +358,14 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 /etc/init.d/yarn start
 /etc/init.d/hadoop start
 ```
-:no_entry: _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following two commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data. To stop ALL services in the container at the same time_<Br>
+:no_entry: _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following two commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data__.<br>
+
+:bulb: To stop ALL services in the container at the same time (kafka,hdfs,zookeeper, mysql,splunk...etc):<Br>
 
 ```Ruby
 supervisorctl stop all
 ```
+
 <a class="jump_target" name="4."></a>
 
 ![red-line.png](wiki/img/red-line.png)
