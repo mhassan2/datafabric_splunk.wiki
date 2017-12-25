@@ -1083,7 +1083,7 @@ Click on <img align="center"  src="img/review.png"><br>
 
 ![HTTP Event Collector Token Settings](img/7.4.1.png)
 
-   Click on <img align="center"  src="img/sumbit.png">
+Click on <img align="center"  src="img/sumbit.png">
 
 Note down the Token Value (For example: 6F6A1A06-4C52-4208-BD50-9A32885518D6)<br>
 
