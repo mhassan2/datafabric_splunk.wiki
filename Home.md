@@ -90,7 +90,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
     MYSQL<br>
     ZK<br>
 
-:warning: If you enable all services (by omitting all ENV VARs in docker run) and this is your first run, please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immediate.<br>
+:hand: If you enable all services (by omitting all ENV VARs in docker run) and this is your first run, please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immediate.<br>
 
 *   Login into the container using native docker command (preferred):<br>
 ```Go
@@ -309,7 +309,7 @@ Step 2: Run a Search requiring MapReduce Job<br>
 ```Ruby
 index=orders| top limit=10 "customer.city"
 ```
-__Save As Report__:<br>
+:bar_chart: __Save As Report__:<br>
 ```Ruby
 Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
