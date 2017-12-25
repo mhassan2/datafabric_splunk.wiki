@@ -104,6 +104,8 @@ password: (enter splunk123)
 
 :link: Docker reference commands: [https://docs.docker.com/engine/reference/commandline/docker/](https://docs.docker.com/engine/reference/commandline/docker/)<br>
 
+
+
 | Action | Example |
 |--------|--------|
 | Stop container: | docker stop DF01|
@@ -339,7 +341,7 @@ SUCCEEDED<br>
 
 Step 1: Look at HDFS Working Directory to see what folders it contains<br>
 
-*   Under hadoop_provider, the flag “__HDFS Working Directory__” is set to path value *“/user/root/splunkmr*” as Hadoop’s workspace, thus we can look under this newly created directory through the following hadoop command:<br>
+*   Under hadoop_provider, the flag “__HDFS Working Directory__” is set to path value ==/user/root/splunkmr== as Hadoop’s workspace, thus we can look under this newly created directory through the following hadoop command:<br>
 ```Ruby
 /opt/thadoop-2.9.0/bin/hdfs dfs -ls /user/root/splunkmr
 ```
