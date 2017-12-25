@@ -279,11 +279,11 @@ We will be able to see all the field/value pairs.<br>
 Step 2: Run a Search requiring MapReduce Job<br>
 
 *   To validate that we are running MapReduce jobs we need to meet the following two requirements:
-    1.  A search including Splunk Transforming Commands, such as “stats” or “top”, etc.
+    1.  A search including Splunk Transforming Commands, such as “__stats__” or “__top__”, etc.
     2.  Under “smart mode”
 
-Run a MapReduce Job search [__Time range: ALL__. __Visualization__: Pie Chart]:<br>
-```Go
+:mag_right:Run a MapReduce Job search [__Time range__: ALL. __Visualization__: Pie Chart. __Mode__: Smart]:<br>
+```Ruby
 index=orders| top limit=10 "customer.city"
 ```
 __Save As Report__:<br>
