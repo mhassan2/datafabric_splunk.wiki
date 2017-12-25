@@ -39,7 +39,7 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 <a class="jump_target" name="1.3"></a>
 
-### 1.3 Note
+### :hand" 1.3 Note
 
 All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.
 
