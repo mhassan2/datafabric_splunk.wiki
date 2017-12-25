@@ -1223,8 +1223,9 @@ Step 3: Index HTTP Event Collector Data<br>
 
    ![HEC Data Input Review](img/8.2.2.png)
 
-   Submit<br>
-   Note down the HEC Token Value (We will use it inside Nifi)<br>
+   Click on __Submit_<br>
+
+   :bulb: Note down the HEC Token Value (We will use it inside Nifi)<br>
 
 <a class="jump_target" name="8.3"></a>
 
