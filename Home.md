@@ -63,7 +63,7 @@ Step 1: Download and Install on your host operating system<br>
 *   Click on the Docker icon (OSX)<br>
 *   Docker --> Preferences --> Advanced<br>
 
-![docker-preferences.png](/img/img/docker-preferences.png)
+![docker-preferences.png](img/docker-preferences.png)
 
 Allocate all avialable  CPU and memory to docker<br>
 
