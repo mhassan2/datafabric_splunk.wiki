@@ -274,7 +274,7 @@ click on ![](img/save.png)<br>
 Click ![](img/save.png){: .align-center}<b>
 
 clickit
-![[img/save.png|none|100px|caption]]
+![[img/save.png|none|200px|caption]]
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop<br>
 
