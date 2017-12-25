@@ -272,6 +272,7 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 *   Click on __Save__<br>
 click on ![](img/save.png)<br>
 Click ![](img/save.png){: style="float:right"}<b>
+<center>![Alt test](img/save.png)</center>
 
 text1
 ![[img/save.png|center|200px|caption]]
