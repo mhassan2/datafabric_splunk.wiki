@@ -6,9 +6,7 @@
 <div style="font-size:20pt;color:#FF0000;">Splunk Data Fabric Integration Sandbox Tutorial</div>
 <span style="color:red;">TEXT</span>
 
-<div style="background-color:green; text-align:center; vertical-align: middle; padding:40px 0;">
- <a href="/donate">DONATE</a>
- </div>
+<div style="background-color:green; text-align:center; vertical-align: middle; padding:40px 0;">Hello </div>
 
 ![red-line.png](img/red-line.png)
 <a class="jump_target" name="1.">
