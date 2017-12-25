@@ -1131,11 +1131,11 @@ Login into the container and run:<br>
 tar -xvzf /tmp/kafka-connect-splunk.tar.gz -C /op/kafka_2.11-1.0.0/splunk_kafka_connect
 ```
 
-*   Adjust values for bootstrap.servers and plugin.path inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation<br>
+*   Adjust values for __bootstrap.servers__ and __plugin.path__ inside config/connect-distributed-quickstart.properties to fit your environment. Default values should work for experimentation<br>
 
 *   Start Kafka Connect<br>
 ```Ruby
-cd /opt/kafka_2.11-1.0.0
+cd /opt/splunk/etc/apps/splunk_kafka_connect
 ./bin/connect-distributed.sh config/connect-distributed-quickstart.properties
 ```
 *   Run the following command to create connector tasks. Adjust topics , tasks.max , indexes , sources , sourcetypes and hec settings to fit your deployment<br>
