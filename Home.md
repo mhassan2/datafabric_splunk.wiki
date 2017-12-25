@@ -6,7 +6,7 @@
 <div style="font-size:20pt;color:#FF0000;">Splunk Data Fabric Integration Sandbox Tutorial</div>
 <span style="color:red;">TEXT</span>
 
-<div style="background-color:rgba(0, 0, 0, 0.0470588); text-align:center; vertical-align: middle; padding:40px 0;">
+<div style="background-color:green; text-align:center; vertical-align: middle; padding:40px 0;">
  <a href="/donate">DONATE</a>
  </div>
 
