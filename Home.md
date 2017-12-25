@@ -269,15 +269,7 @@ Settings --> Virtual indexes --> Providers --> New Provider<br>
 
 :bulb: For better performance, please change the value of “__vix.env.HADOOP_HEAPSIZE__” from __512__ to __1024__ under “Additional Settings”.<br>
 
-*   Click on __Save__<br>
-click on ![](img/save.png)<br>
-Click ![](img/save.png){: style="float:right"}<b>
-<div>![Alt save.png](img/save.png)</div>
-
-text1
-![[img/save.png|center|200px|caption]]
-text2<br>
-![Flowers](img/save.png) | I am text to the right |
+*   click on  ![](img/save.png)<br>
 
 Step 3: Configure Splunk Virtual Index (vidx) for Hadoop<br>
 
