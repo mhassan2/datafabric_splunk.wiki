@@ -1184,15 +1184,15 @@ This lab we will demonstrate two use cases:<br>
 
 Step 1: Create a New Splunk Index<br>
 
-*   Settings --> Indexes --> New Index --> Change the following settings:<br>
-
+*   Splunkweb --> Settings --> Indexes --> New Index<br>
+Change the following settings:<br>
 __Index Name__: nifidata<br>
 __Max Size of Entire Index__: 500 MB<br>
 
 Step 2: Index TCP Data<br>
 
-*   Settings --> Data Inputs --> TCP --> New --> Change the following settings:<br>
-
+*   Splunkweb --> Settings --> Data Inputs --> TCP --> New<br>
+Change the following settings:<br>
    Select Source<br>
    TCP<Br>
    Port: 9997<br>
@@ -1211,8 +1211,8 @@ Done<br>
 
 Step 3: Index HTTP Event Collector Data<br>
 
-*   Settings --> Data Inputs --> HTTP Event Collector --> New Token --> Change the following settings:<br>
-
+*   Splunkweb --> Settings --> Data Inputs --> HTTP Event Collector --> New Token<br>
+Change the following settings:<br>
    Select Source<br>
    __Name__: nifi_hec<br>
 
