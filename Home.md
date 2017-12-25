@@ -210,7 +210,7 @@ Utilities (drop-down menu) --> Browse the file system --> user --> root --> data
 
 Extra Step:<br>
 
-*   If you encounter errors like “Cannot delete xxx (file) Name node is in safe mode.” when trying to remove directory or file, please run the following command to turn off safe mode.
+*   If you encounter errors like *“Cannot delete xxx (file) Name node is in safe mode.”* when trying to remove directory or file, please run the following command to turn off safe mode.
 *   From the container run:<br>
 ```ruby
 /opt/hadoop-2.9.0/bin/hdfs dfsadmin -safemode leave
