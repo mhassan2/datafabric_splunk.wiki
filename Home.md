@@ -61,11 +61,11 @@ Step 1: Download and Install on your host operating system<br>
 :link: OSX: https://docs.docker.com/docker-for-mac/install/<br>
 :link: Data Fabric Integration project: [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk)<br>
 
-Click on Docker --> Preferences --> Advanced<br>
+*   Click on Docker --> Preferences --> Advanced<br>
 
 ![docker-preferences.png](img/docker-preferences.png)<br>
 
-Allocate all avialable  CPU and memory to docker<br>
+*   Allocate all avialable  CPU and memory to docker<br>
 
 ![2.1.2.png](img/2.1.2.png)<br>
 
@@ -343,9 +343,9 @@ Step 1: Look under HDFS Working Directory to see what folders it contains<br>
 ```
 ![3.6 HDFS Working Directory](img/3.6.1.png)
 
-<div>dispatch = location of temp results from MR Jobs</div>
-<div>packages = location of SplunkD (will be sent to data nodes)</div>
-<div>bundles = location of configurations (will be sent to data nodes)</div>
+dispatch = location of temp results from MR Jobs<br>
+packages = location of SplunkD (will be sent to data nodes)<br>
+bundles = location of configurations (will be sent to data nodes)<br>
 
 Step 2: Look under Datanode<br>
 ```Ruby
@@ -354,8 +354,8 @@ Step 2: Look under Datanode<br>
 
 ![3.6 Datanode File Structure](img/3.6.2.png)
 
-<div>/tmp/splunk is the location of Splunkd on each datanode</div>
-<div>Flag = vix.splunk.home.datanode</div>
+/tmp/splunk is the location of Splunkd on each datanode<br>
+Flag = vix.splunk.home.datanode<br>
 
 Error Workaround: if you encounter other types of Errors while running MapReduce jobs, please try the following steps IN ORDER for potential fix:<br>
 ```Ruby
@@ -405,9 +405,8 @@ Step 2: Create Virtual Index and configure date extraction<br>
 
 Splunk Web --> Settings --> Virtual indexes --> Virtual Indexes --> New Virtual Index --> Change the following settings:<br>
 
-<div>Name: avrodata</div>
-
-<div>Provider: hadoop_provider</div>
+Name: avrodata<br>
+Provider: hadoop_provider<br>
 
 *   Path:<br>
 __Path to data in HDFS__:
@@ -440,16 +439,16 @@ Step 3: Validate Performance Improvement<br>
 ```Ruby
 index=avrodata | top limit=20 ip
 ```
-<div>Job --> Inspect Job --> Note down runtime</div>
-<div>This search has completed and has returned 20 results by scanning 8,649 events in xx seconds</div>
+Job --> Inspect Job --> Note down runtime<br>
+This search has completed and has returned 20 results by scanning 8,649 events in xx seconds<br>
 
 :mag_right: Run splunk search [__Time range__: since 8/1/17]:<br>
 ```Ruby
 index=avrodata | top limit=20 ip
 ```
 
-<div>Job --> Inspect Job --> Note down runtime</div>
-<div>This search has completed and has returned 20 results by scanning 4,319 events in xx seconds.The second search should run faster and scan fewer events from HDFS.</dev>
+Job --> Inspect Job --> Note down runtime<br>
+This search has completed and has returned 20 results by scanning 4,319 events in xx seconds.The second search should run faster and scan fewer events from HDFS.<br>
 
 <a class="jump_target" name="4.3"></a>
 
@@ -700,13 +699,13 @@ mysql> SHOW tables;
 mysql> SELECT * FROM city;
 mysql> exit;
 ```
-<div>To stop MySQL server, run</div>
+To stop MySQL server, run<br>
 
 ```Ruby
 /etc/init.d/mysql stop
 ```
 
-<div>To check the status of MySQL server, run</div>
+To check the status of MySQL server, run<br>
 
 ```Ruby
 /etc/init.d/mysql status
@@ -956,7 +955,7 @@ Step 3: Create a Topic<br>
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunkkafka
 ```
-<div>To view the topics that we have created, we can run the list topic command:</div>
+To view the topics that we have created, we can run the list topic command:<br>
 
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
@@ -1102,7 +1101,7 @@ Step 2: Create Topic and Start Producer/Consumer<br>
 /opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic kafka_hec
 ```
 
-<div>To view the topics that we have created, we can run the list topic command:</div>
+To view the topics that we have created, we can run the list topic command:<br>
 
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
@@ -1381,7 +1380,7 @@ Step 1: Start ZooKeeper/Kafka Server, Create Topic, Start Consumer on Terminal<b
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic splunknifi
 ```
-<div>To view the topics that we have created, we can run the list topic command:</div>
+To view the topics that we have created, we can run the list topic command:<br>
 
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/kafka-topics.sh --list --zookeeper localhost:2181
@@ -1432,5 +1431,5 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 ![red-line.png](img/red-line.png)
 .END OF DOCUMENT
-</div>
+
 
