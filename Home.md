@@ -1437,7 +1437,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 ![red-line.png](img/red-line.png)
 .END OF DOCUMENT
 
-😀 ® ™
 
-http://www.splunk.com
-💾Lastupdate: December 25, 2017 12:10 PM
+
+http://www.splunk.com<br>
+💾 December 25, 2017 12:10 PM
