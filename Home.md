@@ -532,9 +532,6 @@ Step 1: Copy the Data (accesscombined.json) into the container. From your docker
 docker cp accesscombined.json DF01:/tmp
 ```
 
-*   Open another terminal on your host machine, change directory to the folder where you store your sample data, then run the following command:<br>
-
-
 Step 2: Create a New Splunk Index<br>
 
 *   Settings --> Indexes --> New Index --> Change the following settings:<br>
