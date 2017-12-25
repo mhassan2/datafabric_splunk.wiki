@@ -239,19 +239,19 @@ ls -l /opt/
 *   Find NameNode File System [should be hdfs://localhost:8020]<br>
 ```Ruby
 Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)
-Look for the value of “__fs.defaultFS__”
+Look for the value of “fs.defaultFS”
 ```
 *   Find ResourceManager Address [should be http://localhost:8032] <br>
 ```Ruby
 Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)
-Look for the value of “__yarn.resourcemanager.address__”
+Look for the value of “yarn.resourcemanager.address”
 Always replace DF01 with localhost
 ```
 
 *   Find Resource Scheduler Address [should be http://localhost:8020]<br>
 ```Ruby
 Browse to Yarn ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)
-Look for the value of “__yarn.resourcemanager.scheduler.address__”
+Look for the value of “yarn.resourcemanager.scheduler.address”
 Always replace DF01 with localhost
 ```
 
