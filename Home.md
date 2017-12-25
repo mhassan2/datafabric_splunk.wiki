@@ -1,7 +1,7 @@
 
 <div class="main">
 
-![logo.png](img/logo.png)
+![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
 
 ![red-line.png](img/red-line.png)
