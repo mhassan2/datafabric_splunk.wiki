@@ -309,7 +309,7 @@ Step 2: Run a Search requiring MapReduce Job<br>
 ```Ruby
 index=orders| top limit=10 "customer.city"
 ```
-:bar_chart: __Save As Report__:<br>
+:bar_chart: :chart_with_upwards_trend: __Save As Report__:<br>
 ```Ruby
 Title: "Top 10 Customer City - Hadoop"
 Permissions: "All Apps"
