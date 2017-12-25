@@ -972,7 +972,7 @@ Step 5: Start a Consumer<br>
 
 *   Kafka also has a command line consumer that will dump out messages to standard output.<br>
 ```Ruby
-kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
+/opt/kafka_2.11-1.0.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic splunkkafka --from-beginning
 ```
 
 \>This is splunkkafka message 1<br>
