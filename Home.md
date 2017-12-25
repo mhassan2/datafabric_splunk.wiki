@@ -211,7 +211,7 @@ Step 3: Confirm the data in the file system<br>
 *   Option 2 -Using NameNode Web Interface [http://localhost:50070/](http://localhost:50070)<br>
 Utilities (drop-down menu) --> Browse the file system --> user --> root --> data --> Hunkdata.json.gz<br>
 
-Extra Step:<br>
+:bulb: Extra Step For Debugging:<br>
 
 *   If you encounter errors like *“Cannot delete xxx (file) Name node is in safe mode.”* when trying to remove directory or file, please run the following command to turn off safe mode.
 *   From the container run:<br>
@@ -836,7 +836,7 @@ You should be able to see the event data from city table.<br>
 
 ![6.5 Validate DB Inputs](img/6.5.2.png)
 
-Extra Step for Debugging
+:bulb: Extra Step For Debugging:
 
 *   If you cannot find any event results from the above search, go to:
     Splunk Web --> Splunk DB Connect --> Health --> DB Connect Input Health
