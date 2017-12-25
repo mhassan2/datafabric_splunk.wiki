@@ -7,7 +7,7 @@
 ![red-line.png](img/red-line.png)
 <a class="jump_target" name="1.">
 ## 1\. Introduction
-In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMBS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, MySQL RDMBS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!<br>
+In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDBMS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, MySQL RDBMS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!<br>
 
 
 <a class="jump_target" name="1.1"></a>
@@ -37,15 +37,15 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 ### 1.3 :hand: Very Important Note
 
-__*All sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own datasets.*__<br>
+__*All sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your datasets.*__<br>
 
-__*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not) need! Here are the difference:*__ <br>
+__*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not) need! Here is the difference:*__ <br>
 *1. In case of /etc/init.d/hadoop, this init.d script it will automatically start yarn*<Br>
 *2. In case of /etc/init.d/kafka, this init.d script will automatically start zookeeper*<br>
 *3. If this is the first startup; init.d script will force importing the sample dataset for this particular service.*<br>
 *4. Init.d scripts will sync the status of the service with supervisord (process 1).*<br>
 *5. Init.d scripts are used by supervisord to detect the status of the service.*<br>
-*6. Init.d scripts will refuse to start the service if the passed ENV varialble (during docker run) is set to "NO" (ex: MYSQL=NO, will prevent mysqld from starting).*<br>
+*6. Init.d scripts will refuse to start the service if the passed ENV variable (during docker run) is set to "NO" (ex: MYSQL=NO, will prevent mysqld from starting).*<br>
 
 <a class="jump_target" name="2."></a>
 
@@ -65,7 +65,7 @@ Step 1: Download and Install on your host operating system<br>
 
 ![docker-preferences.png](img/docker-preferences.png)<br>
 
-*   Allocate all avialable  CPU and memory to docker<br>
+*   Allocate all available  CPU and memory to docker<br>
 
 ![2.1.2.png](img/2.1.2.png)<br>
 
@@ -76,7 +76,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 ```
 *   At this point you should see "Status: Downloaded newer image for splunknbox/splunk_datafabric:latest" message once you are done.<br>
 
-:warning: If you enable all services and this is your first run please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immediate.<br>
+:warning: If you enable all services and this is your first run, please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immediate.<br>
 
 *   Explanation of ports used in docker run command:<br>
     Splunk port: 8000<br>
@@ -101,8 +101,8 @@ docker exec -ti DF01 /bin/bash
 ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
-:no_entry: _PLEASE DO NOT DISALBE SSH. Even though docker best practices is not
-to install sshd,however, Hadoop uses rsync (sshd) to communicate with the nodes.
+:no_entry: _PLEASE DO NOT DISABLE SSH. Even though docker best practices is not
+to install sshd, however, Hadoop uses rsync (sshd) to communicate with the nodes.
 It is recommended that you use Docker native commands to login or copy files to
 the container. So instead of "ssh -p 2122 root@localhost use" use "docker exec -ti
 DF01:/bin/bash". Instead of using "scp" use "docker cp" command._<br>
@@ -137,7 +137,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._<br>
     Username: admin<br>
     Password: splunk123<br>
 
-:warning: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (ie. laptop) use: http://localhost:8000 <br>
+:warning: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (i.e. laptop) use: http://localhost:8000 <br>
 
 <a class="jump_target" name="3."></a>
 
@@ -335,7 +335,7 @@ SUCCEEDED<br>
 
 ### 3.6 How to Examine the Change of File System Structure on HDFS
 
-Step 1: Look under HDFS Working Directory to see what folders it contains<br>
+Step 1: Look at HDFS Working Directory to see what folders it contains<br>
 
 *   Under hadoop_provider, the flag “__HDFS Working Directory__” is set to path value *“/user/root/splunkmr*” as Hadoop’s workspace, thus we can look under this newly created directory through the following hadoop command:<br>
 ```Ruby
@@ -366,7 +366,7 @@ Error Workaround: if you encounter other types of Errors while running MapReduce
 ```
 :no_entry: _PLEASE DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following two commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data__.<br>
 
-:bulb: To stop ALL services in the container at the same time (kafka,hdfs,zookeeper, mysql,splunk...etc):<Br>
+:bulb: To stop ALL services in the container at the same time (kafka,hdfs, zookeeper, MySQL,splunk...etc):<Br>
 
 ```Ruby
 supervisorctl stop all
@@ -600,7 +600,7 @@ __Max Archiving Bandwidth__: 1 Mbit/s<br>
 
 Step 3: Manually Trigger the Archiving Process<br>
 
-Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Warm or Cold state. Therefore, we can either wait for one day, or restart Splunk.<br>
+Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in the Warm or Cold state. Therefore, we can either wait for one day or restart Splunk.<br>
 
 *   Restart Splunk to force the buckets to change from Hot to Warm: Settings --> Server Control --> Restart Splunk<br>
 *   Run archivingbuckets manually in the search bar:<br>
@@ -609,9 +609,9 @@ Note: Archiving indexed data from Splunk to HDFS requires the bucket to be in Wa
 | archivebuckets forcerun=1
 ```
 
-Please make sure you wait until the search job is completely finished. It might take a few minutes.<br>
+Please make sure you wait until the search job is finished. It might take a few minutes.<br>
 
-:pencil: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search "__| archivebuckets__”. Manually running this seach command “__| archivebuckets forcerun=1__” will trigger bucket copying from the indexer to HDFS. Forcing archiving is similar to this hadoop command:<br>
+:pencil: Every 60 minutes, the Splunk Archiver App on each indexer should execute the search "__| archivebuckets__”. Manually running this search command “__| archivebuckets forcerun=1__” will trigger bucket copying from the indexer to HDFS. Forcing archiving is similar to this hadoop command:<br>
 ```Ruby
 /opt/hadoop-2.9.0/bin/hdfs dfs -put bucket /user/root/archive
 ```
@@ -937,7 +937,7 @@ This lab will enable you to consume messages from Kafka into a Splunk Indexer, a
 
 Step 1: Start ZooKeeper Server<br>
 
-*   Kafka uses Zookeeper, so you need to first start a Zookeeper server if you don’t already have one. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.<br>
+*   Kafka uses Zookeeper, so you need to first start a Zookeeper server if not running. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.<br>
 ```Ruby
 /etc/init.d/zookeeper start
 [Not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
@@ -963,7 +963,7 @@ To view the topics that we have created, we can run the list topic command:<br>
 
 Step 4: Send Some Messages<br>
 
-*   Kafka comes with a command line client that will take input from a file or from standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.<br>
+*   Kafka comes with a command line client that will take input from a file or standard input and send it out as messages to the Kafka cluster. By default, each line will be sent as a separate message.<br>
 ```Ruby
 /opt/kafka_2.11-1.0.0/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
 ```
@@ -1149,7 +1149,7 @@ curl localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{
 
 ![](img/7.4.3.0.png)
 
-For example, if __splunk.hec.max.batch.size__ is __3__ and we have __7__ messages in the producer, then we will only be able to see 6 messages on Splunk. Only when the number of messages in the producer is equal or greater than __9__, we will be able to view the 7th message on Splunk.<br>
+For example, if __splunk.hec.max.batch.size__ is __3__ and we have __7__ messages in the producer, then we will only be able to see __6__ messages on Splunk. Only when the number of messages in the producer is equal or greater than __9__, we will be able to view the 7th message on Splunk.<br>
 
 ![](img/7.4.3.1.png)
 
@@ -1174,7 +1174,7 @@ index=kafkadata sourcetype=access_combined
 
 This lab we will demonstrate two use cases:<br>
 
-1.  The first use case will enable you to consume messages from Apache Nifi with the ability to manipulate the messages before consuming them into Splunk indexer. In this section, we will have sample web access combined data with different status codes. Events with unsuccessful status codes will be sent to Splunk through HTTP Event Collector, others will be sent to Splunk through TCP Protocol.<br>
+1.  The first use case will enable you to consume messages from Apache Nifi with the ability to manipulate the messages before consuming them into Splunk indexer. In this section, we will have sample web access combined data with different status codes. Events with unsuccessful status codes will be sent to Splunk through HTTP Event Collector; others will be sent to Splunk through TCP Protocol.<br>
 
 2.  The second use case will demonstrate how to use Apache Nifi to extract data from Splunk (REST API) to populate data into external platforms, such as Hadoop, Databases, etc. In this specific case, we extract data from Splunk to populate data into Kafka. We will be able to see the extracted data on our Kafka consumer on Terminal.<br>
 
