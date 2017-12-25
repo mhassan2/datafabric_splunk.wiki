@@ -1,4 +1,4 @@
-
+$Format:%ci$ ($Format:%h$)
 <div class="main">
 
 ![logo.png](img/logo.png)®
@@ -1442,4 +1442,3 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 http://www.splunk.com<br>
 💾 December 25, 2017 12:10 PM
-$Format:%ci$ ($Format:%h$)
