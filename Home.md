@@ -62,6 +62,9 @@ Step 1: Download and Install on your host operating system<br>
 :link: Data Fabric Integration project: [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk)<br>
 *   Click on the Docker icon (OSX)<br>
 *   Docker --> Preferences --> Advanced<br>
+
+![docker-preferences.png(/img/img/docker-preferences.png)]
+
 Allocate all avialable  CPU and memory to docker<br>
 
 ![2.1.2.png](img/2.1.2.png)
