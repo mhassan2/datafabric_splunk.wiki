@@ -221,33 +221,35 @@ Extra Step:<br>
 
 Step 1: Collect the setting output of the following variables<br>
 
-*   Java Home
+*   Java Home<br>
 ```ruby
 which java
 ```
 __Output__: /usr/bin/java<br>
 
-*   Hadoop Home
-
+*   Hadoop Home<br>
+```Ruby
+echo $HADOOP_HOME
+```
 __Output__: /opt/hadoop-2.9.0<br>
 
-*   Hadoop Version
-
+*   Hadoop Version<br>
+```Ruby
+ls -l /opt/
+```
 __Output__: Hadoop 2.9.0 (Yarn)<br>
 
-*   NameNode Port Value (File System)
+*   NameNode Port Value (File System)<br>
 
-Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+*   Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “__fs.defaultFS__”
-
 __Output__: hdfs://localhost:8020<br>
 
-Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+*   Browse to ResourceManager Conf file: [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “__yarn.resourcemanager.address__”<br>
-
 __Output__: DF01:8032  (always replace DF01 with localhost)<br>
 
-Browse to Yarn ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
+*   Browse to Yarn ResourceManager Conf file [http://localhost:8088/conf](http://localhost:8088/conf)<br>
 Look for the value of “__yarn.resourcemanager.scheduler.address__”<br>
 __Output__: DF01:8030   (always replace DF01 with localhost)<br>
 
