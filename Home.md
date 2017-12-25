@@ -1443,4 +1443,4 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 
 
-_footer http://www.splunk.com
+_Footer http://www.splunk.com
