@@ -37,10 +37,10 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 ### 1.3 :hand: Very Important Note
 
-__All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.<br>
+__All the sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your own data sets.__<br>
 
-Through out this document there are references to stopping /starting services. There are
-two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not need), here are the difference:
+__Through out this document there are references to stopping /starting services. There are
+two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not need), here are the difference:__
 1. In case of /etc/init.d/hadoop it will automatically start yarn
 2. In case of /etc/init.d/kafka, it will automatically start zookeeper
 3. If this is the first run; it will force importing the sample dataset for this
