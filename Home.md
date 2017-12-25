@@ -848,14 +848,14 @@ You should be able to see the event data from city table.<br>
 
 ### 6.6 How to Use DB Lookup
 
+:bulb: Splunk __*collect*__ command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the __*collect*__ command.
+
 Step 1: Populate the “summary” index
 
 :mag_right: Run splunk search [__Time range__: ALL]:<br>
 ```Ruby
 | dbxquery query="SELECT * FROM `world`.`city` " connection="mysql_local" |table ID|collect
 ```
-
-:warning: The __collect__ command adds the results of a search to a summary index that you specify. You must create the summary index before you invoke the collect command.
 
 Step 2: View the current fields under summary index
 
