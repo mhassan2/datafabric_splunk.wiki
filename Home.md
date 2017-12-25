@@ -221,9 +221,9 @@ Extra Step:<br>
 
 Step 1: Collect the setting output of the following variables<br>
 
-*  Find Java Home [should be: __/usr/bin/java__]<br>
+*  Find Java Home [should be: __/usr/lib/jvm/oracle-8-oracle__]<br>
 ```ruby
-which java
+which java  OR  $echo JAVA_HOME
 ```
 
 *   Find Hadoop Home [should be __/opt/hadoop-2.9.0__]<br>
