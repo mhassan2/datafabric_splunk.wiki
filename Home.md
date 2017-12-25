@@ -1,11 +1,11 @@
 
 <div class="main">
 
-![logo.png](wiki/img/logo.png)
+![logo.png](img/logo.png)
 # Splunk Data Fabric Integration Sandbox Tutorial
 
-![red-line.png](wiki/img/red-line.png)
-<a class="jump_target" name="1."></a>
+![red-line.png](img/red-line.png)
+<a class="jump_target" name="1.">
 ## 1\. Introduction
 In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMBS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, MySQL RDMBS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!<br>
 
@@ -14,24 +14,24 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDMB
 
 ### 1.1 Prerequisites
 
-*   Install Docker according to your operating system instructions.
-*   Follow instructions on this GitHub repo to expand the size of docker storage.
-*   Datasets Used: pre-loaded tutorial datasets.
-*   In this tutorial, the sandbox is to be installed on Docker container without GUI (graphical user interface).
-*   Docker build image uses Debian Jessie.
-*   By default the container is binded to *docker-host's* (laptop) loopback address 127.0.0.1
-*   Inside the container, many services are using *container's* loopback address
-*   Password required for all process in this tutorial is preset to be “splunk123” for the root user.
+*   Install Docker according to your operating system instructions.<br>
+*   Follow instructions on this GitHub repo to expand the size of docker storage.<br>
+*   Datasets Used: pre-loaded tutorial datasets.<br>
+*   In this tutorial, the sandbox is to be installed on Docker container without GUI (graphical user interface).<br>
+*   Docker build image uses Debian Jessie.<br>
+*   By default the container is binded to *docker-host's* (laptop) loopback address 127.0.0.1<br>
+*   Inside the container, many services are using *container's* loopback address.<br>
+*   Password required for all process in this tutorial is preset to be “splunk123” for the root user.<br>
 
 <a class="jump_target" name="1.2"></a>
 
 ### 1.2 Outline
 
-*   Pre-Configuration
-*   Process data from Hadoop on Splunk
-*   Process data from MySQL RDMBS on Splunk
-*   Process data from Kafka on Splunk
-*   Process data from Nifi on Splunk
+*   Pre-Configuration<br>
+*   Process data from Hadoop on Splunk<br>
+*   Process data from MySQL RDMBS on Splunk<br>
+*   Process data from Kafka on Splunk<br>
+*   Process data from Nifi on Splunk<br>
 
 <a class="jump_target" name="1.3"></a>
 
@@ -49,7 +49,7 @@ __*Through out this document there are references to stopping /starting services
 
 <a class="jump_target" name="2."></a>
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 ## 2\. Pre-Configuration Setup
 
 <a class="jump_target" name="2.1"></a>
@@ -64,7 +64,7 @@ Step 1: Download and Install on your host operating system<br>
 *   Docker --> Preferences --> Advanced<br>
 Allocate all avialable  CPU and memory to docker<br>
 
-![2.1.2.png](wiki/img/2.1.2.png)
+![2.1.2.png](img/2.1.2.png)
 
 
 *   Pull the image and run the container (~5 minutes for the first pull):<br>
@@ -138,7 +138,7 @@ DF01:/bin/bash". Instead of using "scp" use "docker cp" command._<br>
 
 <a class="jump_target" name="3."></a>
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 ## 3\. How to Process Data from Hadoop on Splunk
 
 <a class="jump_target" name="3.1"></a>
@@ -371,7 +371,7 @@ supervisorctl stop all
 
 <a class="jump_target" name="4."></a>
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 ## 4\. Hadoop – Best Practice to Improve Performance
 
 <a class="jump_target" name="4.1"></a>
@@ -514,7 +514,7 @@ Job --> Inspect Job --> Check to see whether output comes from __erp.hadoop_prov
 
 <a class="jump_target" name="5."></a>
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 ## 5\. Hadoop Data Roll – How to Archive Indexed Data from Splunk into HDFS
 
 <a class="jump_target" name="5.1"></a>
@@ -652,7 +652,7 @@ Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEED
 
 :no_entry: _Please DO NOT POWER OFF the container without stopping the dfs and yarn daemons first. It’s always a good practice to stop all the running processes before turning off the container (please refer to the following 2 commands). This can help eliminate potential errors after restarting search on Splunk for Hadoop data_. <br>
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 ## 6\. How to Process Data from MySQL on Splunk
 
 <a class="jump_target" name="6.1"></a>
@@ -918,7 +918,7 @@ Permissions: "All Apps"
 
 <a class="jump_target" name="7."></a>
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 ## 7\. How to Process Data from Kafka on Splunk
 
 <a class="jump_target" name="7.1"></a>
@@ -980,7 +980,7 @@ Step 5: Start a Consumer<br>
 
 *   Note: If you have each of the above commands running in a different terminal then you should now be able to type messages into the producer terminal and see them appear in the consumer terminal. The final layout should be similar to:<br>
 
-![7.2.1.png](wiki/img/7.2.1.png)
+![7.2.1.png](img/7.2.1.png)
 
 <a class="jump_target" name="7.3"></a>
 
@@ -1163,7 +1163,7 @@ index=kafkadata sourcetype=access_combined
 
 <a class="jump_target" name="8."></a>
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 ## 8\. How to Process Data from Nifi on Splunk
 
 <a class="jump_target" name="8.1"></a>
@@ -1401,7 +1401,7 @@ Step 3: View the data output on Kafka Consumer (Terminal on the bottom right bel
 
 <a class="jump_target" name="9."></a>
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 ## 9\. Overview
 
 <a class="jump_target" name="9.1"></a>
@@ -1427,7 +1427,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 ![9.2 Dashboard Overview](img/9.2.1.png)
 
-![red-line.png](wiki/img/red-line.png)
+![red-line.png](img/red-line.png)
 .END OF DOCUMENT
 </div>
 
