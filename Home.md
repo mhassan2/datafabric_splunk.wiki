@@ -60,14 +60,13 @@ Step 1: Download and Install on your host operating system<br>
 :link: Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
 :link: OSX: https://docs.docker.com/docker-for-mac/install/<br>
 :link: Data Fabric Integration project: [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk)<br>
-*   Click on the Docker icon (OSX)<br>
-*   Docker --> Preferences --> Advanced<br>
 
-![docker-preferences.png](img/docker-preferences.png)
+Click on Docker --> Preferences --> Advanced<br>
+![docker-preferences.png](img/docker-preferences.png)<br>
 
 Allocate all avialable  CPU and memory to docker<br>
 
-![2.1.2.png](img/2.1.2.png)
+![2.1.2.png](img/2.1.2.png)<br>
 
 
 *   Pull the image and run the container (~5 minutes for the first pull):<br>
