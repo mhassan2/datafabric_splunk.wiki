@@ -1,16 +1,16 @@
 <div class="main">
 
-<!---> $VERSION$    $DATE$ --->
+<!---> $VERSION$
 
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
 
 ![red-line.png](img/red-line.png)
 <a class="jump_target" name="1.">
+
 ## 1\. Introduction
 In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDBMS, Kafka, Nifi and other software components, we developed Splunk Data Fabric Integration Sandbox virtual environment. The purpose of the Sandbox is to correlate the components that make up the Splunk data fabric embrace initiative process. The practitioners can now immediately try and experience the power of a Splunk integration with different external software components like Hadoop, MySQL RDBMS, Kafka, and Nifi, with the ability to search, visualize and analyze the pre-populated data. There is no hassle of setting them up separately!<br>
 
-[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg)](http://www.youtube.com/watch?v=YOUTUBE_VIDEO_ID_HERE)
 
 <a class="jump_target" name="1.1"></a>
 
