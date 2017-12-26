@@ -1,7 +1,7 @@
 <div class="main">
 
-[//]: # ( $VERSION$
-[//]: # ( $DATE$
+[//]: # ( $Version: v1.1-10$ )
+[//]: # ( $Date: Tue Dec 26 09:36:33 CST 2017$ )
 
 
 
