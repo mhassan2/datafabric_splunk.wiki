@@ -1,5 +1,6 @@
 <div class="main">
 
+
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
 
