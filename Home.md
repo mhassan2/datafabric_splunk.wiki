@@ -2886,5 +2886,5 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 $Date: Tue Dec 26 00:02:26 CST 2017$
 $VERSION
 -->
-$DATE$<br>
-$VERSION$<br>
+$DATE$
+$VERSION$
