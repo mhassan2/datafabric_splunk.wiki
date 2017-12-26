@@ -2880,10 +2880,10 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 ![9.2 Dashboard Overview](img/9.2.1.png)
 
 ![red-line.png](img/red-line.png)
-
+<br><br>
 Document last update:<br>
 |------|
-|$Version: v1.1-28$<br>|
-|$Date:   Tue Dec 26,2017 - 10:57:56AM (-0600) $<br>|
+|$Version: v1.1-29$<br>|
+|$Date:   Tue Dec 26,2017 - 11:04:46AM (-0600) $<br>|
 |$Author: mhassan2 <mhassan@splunk.com>$<br>|
 
