@@ -1,7 +1,8 @@
 <div class="main">
 
-[//]: # ( $VERSION$ )
-[//]: # ( $DATE$ )
+[//]: # ( $VERSION$
+[//]: # ( $DATE$
+
 
 
 ![logo.png](img/logo.png)®
