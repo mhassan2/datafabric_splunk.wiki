@@ -2885,6 +2885,6 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 
 http://www.splunk.com<br>
-# $DATE$ <br>
-# $VERSION$ <br>
+$DATE$ <br>
+$VERSION$ <br>
 
