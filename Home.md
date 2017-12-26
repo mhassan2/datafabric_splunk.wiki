@@ -1,6 +1,6 @@
 <div class="main">
 
-[//]: # (This may be the most platform independent comment)
+[//]: # ( $VERSION$  $DATE$ )
 
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
