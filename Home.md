@@ -2883,6 +2883,6 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 ![red-line.png](img/red-line.png)
 .END OF DOCUMENT
 
-# $DATE: Mon Dec 25 21:08:41 2017 -0600$
+# $DATE$
 $VERSION$ <br>
 
