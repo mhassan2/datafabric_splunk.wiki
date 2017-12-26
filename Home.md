@@ -1,6 +1,8 @@
 <div class="main">
 
-<!---> $VERSION$
+<!---> $VERSION$ <br>
+$DATE$
+--->
 
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
