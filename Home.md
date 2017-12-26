@@ -1,7 +1,8 @@
 <div class="main">
-$Version: v1.1-23$
-$Date: Date:   Tue Dec 26,2017 - 10:41:09AM (-0600) $
-$Author: Author: mhassan2 <mhassan@splunk.com>$
+
+$Version: v1.1-24$<br>
+$Date: Date:   Tue Dec 26,2017 - 10:44:59AM (-0600) $<br>
+$Author: Author: mhassan2 <mhassan@splunk.com>$<br>
 
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
