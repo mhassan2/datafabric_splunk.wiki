@@ -1,4 +1,3 @@
-$Format:%ci$ ($Format:%h$)
 <div class="main">
 
 ![logo.png](img/logo.png)®
@@ -2883,7 +2882,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 ![red-line.png](img/red-line.png)
 .END OF DOCUMENT
 <!---
-$Date: Tue Dec 26 00:02:26 CST 2017$
+$DATE$
 $VERSION
 -->
 $DATE$
