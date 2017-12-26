@@ -1441,5 +1441,4 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 
 http://www.splunk.com<br>
-💾 December 25, 2017 12:10 PM
-# $Date$
+# Last update: $Date$
