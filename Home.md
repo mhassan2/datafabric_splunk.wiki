@@ -2883,5 +2883,6 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 .END OF DOCUMENT
 
 <!--- $DATE$  $VERSION  -->
-$DATE$
-$VERSION$
+$DATE$<br>
+$VERSION<br>
+
