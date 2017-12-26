@@ -1,9 +1,7 @@
 <div class="main">
 
-$Version: v1.1-12$<br>
-$Date: Tue Dec 26 09:39:44 CST 2017$<br>
-
-
+$Version: v1.1-13$<br>
+$Date: Tue Dec 26 09:39:44 2017 -0600$<br>
 
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
