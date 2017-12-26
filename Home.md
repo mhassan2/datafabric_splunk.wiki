@@ -1,7 +1,6 @@
 <div class="main">
-
-$Version: v1.1-19$ <br>
-$Date: Date:   Tue Dec 26,2017 - 10:26:26AM (-0600) $<br>
+$Version: v1.1-20$
+$Date: Date:   Tue Dec 26,2017 - 10:33:03AM (-0600) $
 
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
@@ -2884,3 +2883,4 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 ![red-line.png](img/red-line.png)
 
+Author: Author: mhassan2 <mhassan@splunk.com>
