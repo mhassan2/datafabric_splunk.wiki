@@ -1,6 +1,7 @@
 <div class="main">
-$Version: v1.1-16$
-$Date: $
+
+$Version: v1.1-17$
+$Date: %a   (HEAD -> master),%Y - %Xb965bfc (%Z)$
 
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
