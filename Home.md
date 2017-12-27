@@ -1438,14 +1438,12 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 ![red-line.png](img/red-line.png)
 .END OF DOCUMENT
 
-
-
 ![red-line.png](img/red-line.png)
 ![red-line.png](img/red-line.png)<br><br>
 
 Document last update:<br>
 |------|
-|$Version: v1.1-32$<br>|
-|$Date:   Tue Dec 26,2017 - 06:59:50PM (-0600) $<br>|
-|$Author: mhassan2 <mhassan@splunk.com>$<br>|
+|$Version$:[v1.1-33]<br>|
+|$Date$:[Tue Dec 26,2017 - 07:19:01PM -0600]<br>|
+|$Author$:[mhassan2 <mhassan@splunk.com>]<br>|
 
