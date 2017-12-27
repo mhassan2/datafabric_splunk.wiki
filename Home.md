@@ -1441,10 +1441,9 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 ![red-line.png](img/red-line.png)
 ![red-line.png](img/red-line.png)<br><br>
 
-
 Revisions:<br>
 |------|
-|$VERSION$<br>|
-|$DATE$<br>|
-|$AUTHOR$<br>|
+|$Version$:[v1.1-37]<br>|
+|$Date$:[Tue Dec 26,2017 - 11:23:00PM -0600]<br>|
+|$GIT_AUTHOR$:[]<br>|
 
