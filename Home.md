@@ -103,7 +103,6 @@ docker exec -ti DF01 /bin/bash
 ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
-![login.png](img/login.png)
 
 :link: Docker reference commands: [https://docs.docker.com/engine/reference/commandline/docker/](https://docs.docker.com/engine/reference/commandline/docker/)<br>
 
@@ -145,6 +144,8 @@ password: (enter splunk123)
     Password: splunk123<br>
 
 :warning: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (i.e. laptop) use: http://localhost:8000 <br>
+
+![login.png](img/login.png)
 
 <a class="jump_target" name="3."></a>
 
@@ -1452,7 +1453,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-42] $|
-|$DATE:    [Wed Jan 03,2018 - 05:17:31PM -0600] $|
+|$VERSION: [v1.1-43] $|
+|$DATE:    [Wed Jan 03,2018 - 05:17:34PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
