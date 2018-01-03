@@ -127,15 +127,15 @@ password: (enter splunk123)
 
 *   Start Splunk
 ```vim
-/etc/init.d/splunk start    [Not recommended: /opt/splunk/bin/splunk start]
+/etc/init.d/splunk start    [native command: /opt/splunk/bin/splunk start]
 ```
 *   Stop Splunk
 ``` vim
-/etc/init.d/splunk stop     [Not recommended: /opt/splunk/bin/splunk start]
+/etc/init.d/splunk stop     [native command: /opt/splunk/bin/splunk start]
 ```
 *   Check Splunk Status
 ```vim
-/etc/init/d/splunk status    [Not recommended: /opt/splunk/bin/splunk status]
+/etc/init/d/splunk status    [native command: /opt/splunk/bin/splunk status]
 ```
 
 *   Browse Splunk Web interface: [http://localhost:8000/](http://localhost:8000/)<br>
@@ -163,11 +163,11 @@ Hadoop Distributed File System (HDFS):<br>
 
 *   Start NameNode daemon and DataNode daemon<br>
 ```ruby
-/etc/init.d/hadoop start    [Not recommended: /opt/hadoop-2.9.0/sbin/start-dfs.sh]
+/etc/init.d/hadoop start    [native command: /opt/hadoop-2.9.0/sbin/start-dfs.sh]
 ```
 *   Stop NameNode daemon and DataNode daemon<br>
 ```ruby
-/etc/init.d/hadoop stop    [Not recommended: /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
+/etc/init.d/hadoop stop    [native command: /opt/hadoop-2.9.0/sbin/stop-dfs.sh]
 ```
 *   Browse the web interface for the NameNode: [http://localhost:50070/](http://localhost:50070/)<br>
 
@@ -175,11 +175,11 @@ YARN:<br>
 
 *   Start ResourceManager daemon and NodeManager daemon<br>
 ```ruby
-/etc/init.d/yarn start  [Not recommended: /opt/hadoop-2.9.0/sbin/start-yarn.sh]
+/etc/init.d/yarn start  [native command: /opt/hadoop-2.9.0/sbin/start-yarn.sh]
 ```
 *   Stop ResourceManager daemon and NodeManager daemon<br>
 ```ruby
-/etc/init.d/yarn stop  [Not recommended: /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
+/etc/init.d/yarn stop  [native command: /opt/hadoop-2.9.0/sbin/stop-yarn.sh]
 ```
 *   Browse the web interface for the ResourceManager: [http://localhost:8088/cluster](http://localhost:8088/cluster)<br>
 
@@ -945,14 +945,14 @@ Step 1: Start ZooKeeper Server<br>
 *   Kafka uses Zookeeper, so you need to first start a Zookeeper server if not running. You can use the convenience script packaged with kafka to get a quick-and-dirty single-node ZooKeeper instance.<br>
 ```Ruby
 /etc/init.d/zookeeper start
-[Not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[native command: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 
 Step 2: Start Kafka Server<br>
 
 ```Ruby
 /etc/init.d/kafka start
-[Not recommended:  /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
+[native command:  /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 Step 3: Create a Topic<br>
@@ -974,6 +974,11 @@ Step 4: Send Some Messages<br>
 ```
 \>\> This is splunkkafka message 1<br>
 \>\> This is splunkkafka message 2<br>
+:bulb: For bulk load you can cat a text file directly. Example:
+```ruby
+cat mydata.txt | $KAFKA_HOME/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
+```
+
 
 Step 5: Start a Consumer<br>
 
@@ -1094,12 +1099,12 @@ Step 2: Create Topic and Start Producer/Consumer<br>
 *   Start ZooKeeper Server<br>
 ```Ruby
 /etc/init.d/zookeeper start
-[Not recommended: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
+[native command: /opt/kafka_2.11-1.0.0/bin/zookeeper-server-start.sh config/zookeeper.properties]
 ```
 *   Start Kafka Server<br>
 ```Ruby
 /etc/init.d/kafka start
-[Not recommended:  /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
+[native command:  /opt/kafka_2.11-1.0.0/bin/kafka-server-start.sh config/server.properties]
 ```
 
 *   Create a Topic<br>
@@ -1251,7 +1256,7 @@ change settings: nifi.web.http.port=9090
 :bulb: Note: Nifi default port 8080 is already taken, so we assign port 9090 to Nifi.<br>
 ```Ruby
 /etc/init.d/nifi start
-[Not recommended: /opt/nifi-1.4.0/bin/nifi.sh]
+[native command: /opt/nifi-1.4.0/bin/nifi.sh]
 ```
 Step 2: Browse to Nifi UI [http://localhost:9090/nifi/](http://localhost:9090/nifi/)<br>
 
@@ -1443,7 +1448,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-39] $|
-|$DATE:    [Wed Dec 27,2017 - 01:01:47AM -0600] $|
+|$VERSION: [v1.1-40] $|
+|$DATE:    [Wed Dec 27,2017 - 01:01:50AM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
