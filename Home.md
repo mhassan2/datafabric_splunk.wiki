@@ -40,13 +40,15 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDBM
 
 __*All sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your datasets.*__<br>
 
-__*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not) need! Here is the difference:*__ <br>
-*1. In case of /etc/init.d/hadoop, this init.d script it will automatically start yarn*<Br>
-*2. In case of /etc/init.d/kafka, this init.d script will automatically start zookeeper*<br>
-*3. If this is the first startup; init.d script will force importing the sample dataset for this particular service.*<br>
-*4. Init.d scripts will sync the status of the service with supervisord (process 1).*<br>
-*5. Init.d scripts are used by supervisord to detect the status of the service.*<br>
-*6. Init.d scripts will refuse to start the service if the passed ENV variable (during docker run) is set to "NO" (ex: MYSQL=NO, will prevent mysqld from starting).*<br>
+__*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not) need!
+
+Here are the differences:*__ <br>
+*1. Init.d scripts will sync the status of the service with supervisord (process 1).*<br>
+*2. Init.d scripts are used by supervisord to detect the status of the service.*<br>
+*3. Init.d scripts will refuse to start the service if the passed ENV variable (during docker run) is set to "NO" (ex: MYSQL=NO, will prevent mysqld from starting).*<br>
+*4. If this is the first startup; init.d script will force importing the sample dataset for this particular service.*<br>
+*5. In case of /etc/init.d/hadoop, this init.d script it will also start yarn*<Br>
+*6. In case of /etc/init.d/kafka, this init.d script will also start zookeeper*<br>
 
 <a class="jump_target" name="2."></a>
 
@@ -102,6 +104,7 @@ docker exec -ti DF01 /bin/bash
 ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
+![login.png](img/login.png)
 
 :link: Docker reference commands: [https://docs.docker.com/engine/reference/commandline/docker/](https://docs.docker.com/engine/reference/commandline/docker/)<br>
 
@@ -974,7 +977,9 @@ Step 4: Send Some Messages<br>
 ```
 \>\> This is splunkkafka message 1<br>
 \>\> This is splunkkafka message 2<br>
-:bulb: For bulk load you can cat a text file directly. Example:
+
+:bulb: For bulk load you can cat a text file directly.<br>
+Example:<br>
 ```ruby
 cat mydata.txt | $KAFKA_HOME/bin/kafka-console-producer.sh --broker-list localhost:9092 --topic splunkkafka
 ```
@@ -1448,7 +1453,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-40] $|
-|$DATE:    [Wed Dec 27,2017 - 01:01:50AM -0600] $|
+|$VERSION: [v1.1-41] $|
+|$DATE:    [Wed Jan 03,2018 - 03:15:49PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
