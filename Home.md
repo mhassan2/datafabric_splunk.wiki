@@ -40,9 +40,9 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDBM
 
 __*All sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your datasets.*__<br>
 
-__*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not) need!
+__*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not) need!*__ <br>
 
-Here are the differences:*__ <br>
+Here are the differences: <br>
 *1. Init.d scripts will sync the status of the service with supervisord (process 1).*<br>
 *2. Init.d scripts are used by supervisord to detect the status of the service.*<br>
 *3. Init.d scripts will refuse to start the service if the passed ENV variable (during docker run) is set to "NO" (ex: MYSQL=NO, will prevent mysqld from starting).*<br>
@@ -98,8 +98,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
 ```Go
 docker exec -ti DF01 /bin/bash
 ```
-*   Alternatively you can also login into the container using ssh (on port 2122)
-):<br>
+*   Alternatively you can also login into the container using ssh (on port 2122)<br>
 ```Ruby
 ssh -p 2122 root@localhost
 password: (enter splunk123)
@@ -1453,7 +1452,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-41] $|
-|$DATE:    [Wed Jan 03,2018 - 03:15:49PM -0600] $|
+|$VERSION: [v1.1-42] $|
+|$DATE:    [Wed Jan 03,2018 - 05:17:31PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
