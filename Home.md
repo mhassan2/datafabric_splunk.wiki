@@ -1444,14 +1444,21 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 5.  Top Errors Status Code - Nifi (Data from Nifi)
 
 ![9.2 Dashboard Overview](img/9.2.1.png)
+![red-line.png](img/red-line.png)<br><br>
+
+### Credits:
+-Rannan Dagan, for creating the VM version of this sandbox and for authoring
+significant portion of this content.
+-Scott Haskell, for creating part of Apache NiFi template.
+-Mohamad Hassan, for creating the Docker version of this sandbox and for
+modifying the tutorial to match the container's environment.
 
 .END OF DOCUMENT
-
 ![red-line.png](img/red-line.png)<br><br>
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-79] $|
-|$DATE:    [Thu Jan 04,2018 - 08:08:56AM -0600] $|
+|$VERSION: [v1.1-80] $|
+|$DATE:    [Thu Jan 04,2018 - 08:08:58AM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
