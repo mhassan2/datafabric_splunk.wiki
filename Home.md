@@ -145,11 +145,11 @@ password: (enter splunk123)
 
 :warning: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (i.e. laptop) use: http://localhost:8000 <br>
 
-![login.png](img/login.png)<br>
+![red-line.png](img/red-line.png)
+![login.png](img/login.png)
 
 <a class="jump_target" name="3."></a>
 
-![red-line.png](img/red-line.png)
 ## 3\. How to Process Data from Hadoop on Splunk
 
 <a class="jump_target" name="3.1"></a>
@@ -1453,7 +1453,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-47] $|
-|$DATE:    [Wed Jan 03,2018 - 08:20:47PM -0600] $|
+|$VERSION: [v1.1-48] $|
+|$DATE:    [Wed Jan 03,2018 - 08:20:54PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
