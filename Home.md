@@ -1448,17 +1448,17 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 ### Credits:
 -Rannan Dagan, for creating the VM version of this sandbox and for authoring
-significant portion of this content.
--Scott Haskell, for creating part of Apache NiFi template.
+significant portion of this content.<br>
+-Scott Haskell, for creating part of Apache NiFi template.<br>
 -Mohamad Hassan, for creating the Docker version of this sandbox and for
-modifying the tutorial to match the container's environment.
+modifying the tutorial to match the container's environment.<br>
 
 .END OF DOCUMENT
 ![red-line.png](img/red-line.png)<br><br>
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-80] $|
-|$DATE:    [Thu Jan 04,2018 - 08:08:58AM -0600] $|
+|$VERSION: [v1.1-81] $|
+|$DATE:    [Thu Jan 04,2018 - 09:09:09AM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
