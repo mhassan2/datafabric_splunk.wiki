@@ -1,6 +1,5 @@
 <div class="main">
 
-
 ![logo.png](img/logo.png)®
 # Splunk Data Fabric Integration Sandbox Tutorial
 
@@ -1456,7 +1455,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-69] $|
-|$DATE:    [Wed Jan 03,2018 - 10:22:29PM -0600] $|
+|$VERSION: [v1.1-70] $|
+|$DATE:    [Wed Jan 03,2018 - 10:22:30PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
