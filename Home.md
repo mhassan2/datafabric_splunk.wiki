@@ -1455,11 +1455,11 @@ modifying the tutorial to match the container's environment.<br>
 
 .END OF DOCUMENT
 ![red-line.png](img/red-line.png)<br><br>
-This material is licensed under Apache 2. All rights reserved Splunk Inc 2005-2018. Copyright:copyright: 2015-2018
+This material is licensed under Apache 2.0. All rights reserved Splunk Inc 2005-2018. Copyright:copyright: 2015-2018
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-84] $|
-|$DATE:    [Thu Jan 04,2018 - 01:13:32PM -0600] $|
+|$VERSION: [v1.1-85] $|
+|$DATE:    [Thu Jan 04,2018 - 01:13:33PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
