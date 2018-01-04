@@ -1132,7 +1132,7 @@ To view the topics that we have created, we can run the list topic command:<br>
 >> This is kafka_hec message 2
 >> This is kafka_hec message 3
 ```
-Step 3: Configure Kafka Connect (__beta product replacing kafa add-on__)<br>
+Step 3: Configure Kafka Connect (__Unreleased beta product replacing kafa add-on__)<br>
 
 ```Ruby
 mkdir -p /opt/kafka_2.11-1.0.0/splunk_kafka_connect
@@ -1459,7 +1459,7 @@ This material is licensed under Apache 2.0. All rights reserved Splunk Inc 2005-
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-85] $|
-|$DATE:    [Thu Jan 04,2018 - 01:13:33PM -0600] $|
+|$VERSION: [v1.1-86] $|
+|$DATE:    [Thu Jan 04,2018 - 01:13:34PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
