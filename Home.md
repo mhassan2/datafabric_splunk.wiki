@@ -61,7 +61,7 @@ Here are the differences: <br>
 Step 1: Download and Install on your host operating system<br>
 :link: Linux: https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/<br>
 :link: OSX: https://docs.docker.com/docker-for-mac/install/<br>
-:link: Data Fabric Integration project: [https://github.com/mhassan2/datafabric_splunk](datafabric_splunk)<br>
+:link: Data Fabric Integration project: [https://github.com/mhassan2/datafabric_splunk](https://github.com/mhassan2/datafabric_splunk)<br>
 
 *   Click on Docker --> Preferences --> Advanced<br>
 
@@ -1459,7 +1459,7 @@ This material is licensed under Apache 2.0. All rights reserved Splunk Inc 2005-
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-89] $|
-|$DATE:    [Thu Jan 04,2018 - 01:13:49PM -0600] $|
+|$VERSION: [v1.1-90] $|
+|$DATE:    [Thu Jan 04,2018 - 01:13:50PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
