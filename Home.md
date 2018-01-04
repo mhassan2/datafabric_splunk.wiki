@@ -91,7 +91,7 @@ docker run -d --name=DF01 --hostname=DF01 -p 2122:22 -p 8000:8000  -p 8088:8088 
     MYSQL<br>
     ZK<br>
 
-:hand: If you enable all services (by omitting all ENV VARs in docker run) and this is your first run, please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immediate.<br>
+:bulb: If you enable all services (by omitting all ENV VARs in docker run) and this is your first run, please allow 45 seconds for all services to start and load the datasets. Subsequent starts are immediate.<br>
 
 *   Login into the container using native docker command (preferred):<br>
 ```Go
@@ -1459,7 +1459,7 @@ This material is licensed under Apache 2.0. All rights reserved Splunk Inc 2005-
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-87] $|
-|$DATE:    [Thu Jan 04,2018 - 01:13:36PM -0600] $|
+|$VERSION: [v1.1-88] $|
+|$DATE:    [Thu Jan 04,2018 - 01:13:47PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
