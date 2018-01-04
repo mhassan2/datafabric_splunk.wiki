@@ -2,6 +2,7 @@
 
 ![logo.png](img/logo.png):registered:
 # Splunk Data Fabric Integration Sandbox Tutorial
+This material is licensed under Apache 2. All rights reserved Splunk Inc 2005-2018. Copywrite:copywrite: 2015-2018
 
 ![red-line.png](img/red-line.png)
 <a class="jump_target" name="1.">
@@ -1458,7 +1459,7 @@ modifying the tutorial to match the container's environment.<br>
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-81] $|
-|$DATE:    [Thu Jan 04,2018 - 09:09:09AM -0600] $|
+|$VERSION: [v1.1-82] $|
+|$DATE:    [Thu Jan 04,2018 - 09:09:10AM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
