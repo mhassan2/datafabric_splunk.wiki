@@ -147,7 +147,7 @@ password: (enter splunk123)
 
 ![red-line.png](img/red-line.png)
 ![login.png](img/login.png)
-
+![login.png](img/login.png)
 <a class="jump_target" name="3."></a>
 
 ## 3\. How to Process Data from Hadoop on Splunk
