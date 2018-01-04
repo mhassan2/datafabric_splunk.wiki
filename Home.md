@@ -149,7 +149,6 @@ password: (enter splunk123)
 ![red-line.png](img/red-line.png)
 
 <a class="jump_target" name="3."></a>
-
 ## 3\. How to Process Data from Hadoop on Splunk
 
 <a class="jump_target" name="3.1"></a>
@@ -1453,7 +1452,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-49] $|
-|$DATE:    [Wed Jan 03,2018 - 08:20:57PM -0600] $|
+|$VERSION: [v1.1-75] $|
+|$DATE:    [Wed Jan 03,2018 - 10:22:44PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
