@@ -103,7 +103,7 @@ ssh -p 2122 root@localhost
 password: (enter splunk123)
 ```
 
-:link: Docker reference commands: [https://docs.docker.com/engine/reference/commandline/docker/](https://docs.docker.com/engine/reference/commandline/docker/)<br>
+:link: Docker commands reference: [https://docs.docker.com/engine/reference/commandline/docker/](https://docs.docker.com/engine/reference/commandline/docker/)<br>
 
 
 
@@ -1459,7 +1459,7 @@ This material is licensed under Apache 2.0. All rights reserved Splunk Inc 2005-
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-88] $|
-|$DATE:    [Thu Jan 04,2018 - 01:13:47PM -0600] $|
+|$VERSION: [v1.1-89] $|
+|$DATE:    [Thu Jan 04,2018 - 01:13:49PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
