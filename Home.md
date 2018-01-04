@@ -1456,7 +1456,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-55] $|
-|$DATE:    [Wed Jan 03,2018 - 09:21:22PM -0600] $|
+|$VERSION: [v1.1-59] $|
+|$DATE:    [Wed Jan 03,2018 - 09:21:38PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
