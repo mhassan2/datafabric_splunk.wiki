@@ -146,6 +146,7 @@ password: (enter splunk123)
 :warning: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (i.e. laptop) use: http://localhost:8000 <br>
 
 ![login.png](img/login.png)<br>
+
 ![screen1.png](img/screen1.png)<br>
 
 ![red-line.png](img/red-line.png)
