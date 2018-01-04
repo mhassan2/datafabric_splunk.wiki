@@ -1,6 +1,6 @@
 <div class="main">
 
-![logo.png](img/logo.png)®
+![logo.png](img/logo.png)®:registered:
 # Splunk Data Fabric Integration Sandbox Tutorial
 
 ![red-line.png](img/red-line.png)
@@ -42,12 +42,12 @@ __*All sample data already loaded into the container according to the following 
 __*Through out this document there are references to stopping /starting services. There are two methods to accomplish this task. Either using the native commands (ex: /opt/hadoop-2.9.0/sbin/start-dfs.sh) or using custom init.d scripts created for this container under /etc/init.d/ (ex: /etc/init.d/hadoop start). Startup scripts under /etc/init.d add additional functionality you may (or may not) need!*__ <br>
 
 Here are the differences: <br>
-*1. Init.d scripts will sync the status of the service with supervisord (process 1).*<br>
-*2. Init.d scripts are used by supervisord to detect the status of the service.*<br>
-*3. Init.d scripts will refuse to start the service if the passed ENV variable (during docker run) is set to "NO" (ex: MYSQL=NO, will prevent mysqld from starting).*<br>
-*4. If this is the first startup; init.d script will force importing the sample dataset for this particular service.*<br>
-*5. In case of /etc/init.d/hadoop, this init.d script it will also start yarn*<Br>
-*6. In case of /etc/init.d/kafka, this init.d script will also start zookeeper*<br>
+*:one: Init.d scripts will sync the status of the service with supervisord (process 1).*<br>
+*:two: Init.d scripts are used by supervisord to detect the status of the service.*<br>
+*:three: Init.d scripts will refuse to start the service if the passed ENV variable (during docker run) is set to "NO" (ex: MYSQL=NO, will prevent mysqld from starting).*<br>
+*:four: If this is the first startup; init.d script will force importing the sample dataset for this particular service.*<br>
+*:five: In case of /etc/init.d/hadoop, this init.d script it will also start yarn*<Br>
+*:six: In case of /etc/init.d/kafka, this init.d script will also start zookeeper*<br>
 
 <a class="jump_target" name="2."></a>
 
@@ -1451,7 +1451,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-77] $|
-|$DATE:    [Wed Jan 03,2018 - 10:22:49PM -0600] $|
+|$VERSION: [v1.1-78] $|
+|$DATE:    [Wed Jan 03,2018 - 10:22:58PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
