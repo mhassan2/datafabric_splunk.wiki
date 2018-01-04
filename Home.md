@@ -142,9 +142,10 @@ password: (enter splunk123)
     Username: admin<br>
     Password: splunk123<br>
 
+![login.png](img/login.png)<br>
+
 :warning: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (i.e. laptop) use: http://localhost:8000 <br>
 
-![login.png](img/login.png)<br>
 
 ![red-line.png](img/red-line.png)
 
@@ -1444,15 +1445,13 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 ![9.2 Dashboard Overview](img/9.2.1.png)
 
-![red-line.png](img/red-line.png)
 .END OF DOCUMENT
 
-![red-line.png](img/red-line.png)
 ![red-line.png](img/red-line.png)<br><br>
 
-Revisions:<br>
+Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-75] $|
-|$DATE:    [Wed Jan 03,2018 - 10:22:44PM -0600] $|
+|$VERSION: [v1.1-77] $|
+|$DATE:    [Wed Jan 03,2018 - 10:22:49PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
