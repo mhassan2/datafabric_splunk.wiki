@@ -35,7 +35,7 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDBM
 
 <a class="jump_target" name="1.3"></a>
 
-###:hand: 1.3 Very Important Note
+### :hand: 1.3 Very Important Note
 
 __*All sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your datasets.*__<br>
 
@@ -1459,7 +1459,7 @@ This material is licensed under Apache 2.0. All rights reserved Splunk Inc 2005-
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-86] $|
-|$DATE:    [Thu Jan 04,2018 - 01:13:34PM -0600] $|
+|$VERSION: [v1.1-87] $|
+|$DATE:    [Thu Jan 04,2018 - 01:13:36PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
