@@ -146,8 +146,6 @@ password: (enter splunk123)
 
 ![login.png](img/login.png)<br>
 
-![screen1.png](img/screen1.png)<br>
-
 ![red-line.png](img/red-line.png)
 
 <a class="jump_target" name="3."></a>
@@ -1455,7 +1453,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Revisions:<br>
 |------------|
-|$VERSION: [v1.1-70] $|
-|$DATE:    [Wed Jan 03,2018 - 10:22:30PM -0600] $|
+|$VERSION: [v1.1-49] $|
+|$DATE:    [Wed Jan 03,2018 - 08:20:57PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
