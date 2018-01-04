@@ -1,6 +1,6 @@
 <div class="main">
 
-![logo.png](img/logo.png)®:registered:
+![logo.png](img/logo.png):registered:
 # Splunk Data Fabric Integration Sandbox Tutorial
 
 ![red-line.png](img/red-line.png)
@@ -35,7 +35,7 @@ In an effort to assist our customers to integrate Splunk with Hadoop, MySQL RDBM
 
 <a class="jump_target" name="1.3"></a>
 
-### 1.3 :hand: Very Important Note
+###:hand: 1.3 Very Important Note
 
 __*All sample data already loaded into the container according to the following tutorial steps. For practice or customization purpose, you are welcome to follow the steps and change the variables accordingly with your datasets.*__<br>
 
@@ -144,7 +144,7 @@ password: (enter splunk123)
 
 ![login.png](img/login.png)<br>
 
-:warning: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (i.e. laptop) use: http://localhost:8000 <br>
+:white_flower: When splunkd starts you will see this message “The Splunk web interface is at http://DF01:8000”. Please be aware that DF01 hostname is only visible inside the container. To access Splunk Web from your host machine (i.e. laptop) use: http://localhost:8000 <br>
 
 
 ![red-line.png](img/red-line.png)
@@ -190,7 +190,7 @@ YARN:<br>
 
 ### 3.3 How to Load Data into HDFS
 
-:warning: As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps (after you Login into the container).<br>
+:white_flower: As mention in Section 1.3, the data in this tutorial have been loaded in HDFS already, which means the following steps have been implemented. You can change the variables accordingly with your own data sets to follow the steps (after you Login into the container).<br>
 
 ```ruby
 docker exec DF01 /bin/bash    OR  ssh -p 2122 root@localhost
@@ -671,7 +671,7 @@ Cluster --> FINISHED --> job starts with “SPLK_” --> FinalStatus --> SUCCEED
 
 This lab will enable you to Query MySQL database using Splunk DB Connect. We will configure SQL Explorer (dbxquery), DB Inputs, DB Lookups. In the meanwhile, we should also be able to create a report using data from remote database.<br>
 
-:warning: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this docker container, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.<br>
+:white_flower: For working with databases from Splunk, it requires Splunk DB Connect App to help integrate structured data source with Splunk real-time machine data collection. After you’ve downloaded and installed Splunk DB Connect, the first step in the DB Connect setup process is installing a Java Database Connectivity (JDBC) database driver. In this docker container, we have pre-installed and pre-configured both Splunk DB Connect App and MySQL JDBC driver.<br>
 *   You can view dbconnect app settings using CLI under the following paths:<br>
 ```Ruby
 ls -l  /opt/splunk/etc/apps/splunk_app_db_connect/local
@@ -874,7 +874,7 @@ Step 2: View the current fields under summary index
 index=summary
 ```
 
-:warning: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.<br>
+:white_flower: Currently, there is only “ID” field from the original world table, “CountryCode”, “Name” and “Population” fields are not included.<br>
 
 ![Report](img/6.6.1.png)
 
@@ -1451,7 +1451,7 @@ Splunk Web --> Dashboards --> Create New Dashboards --> “Splunk Data Fabric In
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-78] $|
-|$DATE:    [Wed Jan 03,2018 - 10:22:58PM -0600] $|
+|$VERSION: [v1.1-79] $|
+|$DATE:    [Thu Jan 04,2018 - 08:08:56AM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
 
