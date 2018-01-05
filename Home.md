@@ -1459,7 +1459,15 @@ This material is licensed under Apache 2.0. All rights reserved Splunk Inc 2005-
 
 Maintainer & revisions:<br>
 |------------|
-|$VERSION: [v1.1-90] $|
-|$DATE:    [Thu Jan 04,2018 - 01:13:50PM -0600] $|
+|$VERSION: [v1.1-93] $|
+|$DATE:    [Thu Jan 04,2018 - 06:18:01PM -0600] $|
 |$AUTHOR:  [mhassan2 <mhassan@splunk.com>] $|
+
+<div class="admonition note">
+<p class="first admonition-title">Note</p>
+<p class="last">Powerline developers should be aware that <code class="docutils literal"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--editable</span></code> does
+not currently fully work. Installation performed this way are missing
+<code class="docutils literal"><span class="pre">powerline</span></code> executable that needs to be symlinked. It will be located in
+<code class="docutils literal"><span class="pre">scripts/powerline</span></code>.</p>
+</div>
 
